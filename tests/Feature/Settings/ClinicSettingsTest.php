@@ -12,6 +12,7 @@ use App\Settings\ClinicSettings;
 use App\Support\Branding\ClinicBranding;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 
 require_once __DIR__.'/StaffTestHelpers.php';
@@ -127,4 +128,17 @@ it('saves the clinic settings from the settings page', function () {
 
     expect(app(ClinicSettings::class)->name)->toBe('Vet Prueba')
         ->and(app(ClinicSettings::class)->primary_color)->toBe('#112233');
+});
+
+it('serves the clinic logo from the host of the request instead of a fixed APP_URL', function () {
+    Storage::disk('public')->put('branding/logo.png', 'png-bytes');
+
+    app(UpdateClinicSettingsAction::class)->execute(
+        userWithRole(RoleName::Admin),
+        clinicData(['logoPath' => 'branding/logo.png']),
+    );
+
+    $html = $this->get('http://portal.test:8002/vet/login')->assertOk()->getContent();
+
+    expect($html)->toContain('src="http://portal.test:8002/storage/branding/logo.png"');
 });
