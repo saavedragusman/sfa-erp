@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Médico — Mi fila</title>
+<!-- Generado desde docs/design/prototypes/MedicoMovil.dc.html (estado inicial, datos ficticios). No editar a mano: regenerar con bake.js. -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Great+Vibes&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4A749C;text-decoration:none}a:hover{color:#2E5577}
+</style>
+<style>body{margin:0;min-height:100vh;display:flex;justify-content:center;align-items:flex-start;padding:24px 0;background:#DCE6EE}body>div{border-radius:36px;box-shadow:0 20px 60px rgba(17,22,27,.18)}</style>
+</head>
+<body>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6FBFE; font-family: Montserrat, sans-serif; color: #11161B; display: flex; flex-direction: column; overflow: hidden">
+
+  <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 24px 20px 20px; display: flex; flex-direction: column; gap: 18px">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <span style="width: 48px; height: 48px; border-radius: 16px; background: #F3E9F5; color: #74467D; display: flex; align-items: center; justify-content: center; font-weight: 700">VR</span>
+        <div>
+          <p style="margin: 0; font-size: 13px; color: #4B5563">Consultorio 2</p>
+          <p style="margin: 0; font-size: 18px; font-weight: 700">Dra. Valeria Rincón</p>
+        </div>
+      </div>
+      <span style="font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 999px; background: #E3F3F2; color: #24615E; display: flex; align-items: center; gap: 6px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #2F7A76"></span>En vivo</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <div style="background: #FFFFFF; border-radius: 16px; padding: 12px; box-shadow: 0 1px 2px rgba(17,22,27,0.06)"><p style="margin: 0; font-size: 22px; font-weight: 700">2</p><p style="margin: 2px 0 0; font-size: 12px; color: #4B5563">En espera</p></div>
+      <div style="background: #FFFFFF; border-radius: 16px; padding: 12px; box-shadow: 0 1px 2px rgba(17,22,27,0.06)"><p style="margin: 0; font-size: 22px; font-weight: 700">9</p><p style="margin: 2px 0 0; font-size: 12px; color: #4B5563">Atendidos</p></div>
+      <div style="background: #FFFFFF; border-radius: 16px; padding: 12px; box-shadow: 0 1px 2px rgba(17,22,27,0.06)"><p style="margin: 0; font-size: 22px; font-weight: 700">3</p><p style="margin: 2px 0 0; font-size: 12px; color: #4B5563">Citas más</p></div>
+    </div>
+
+    <section style="background: #4A749C; color: #FFFFFF; border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #DCEAF5">EN CONSULTA</span>
+        <span style="font-size: 13px; font-weight: 600; color: #FFFFFF; display: flex; align-items: center; gap: 6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>12 min</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px">
+        <span style="width: 52px; height: 52px; flex: none; border-radius: 18px; background: #FFFFFF; color: #2E5577; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="8" r="1.8"></circle><circle cx="12" cy="6" r="1.8"></circle><circle cx="17" cy="8" r="1.8"></circle><path d="M12 11c-3 0-6 4-6 6.5 0 1.6 1.3 2.5 3 2.5 1.2 0 2-.5 3-.5s1.8.5 3 .5c1.7 0 3-.9 3-2.5C18 15 15 11 12 11z"></path></svg></span>
+        <div>
+          <p style="margin: 0; font-size: 20px; font-weight: 700">Max</p>
+          <p style="margin: 2px 0 0; font-size: 13px; color: #E6EFF6">Labrador · 6 años · 31 kg · Luis Parra</p>
+        </div>
+      </div>
+      <div style="display: flex; gap: 8px">
+        <button type="button" style="flex: 1; height: 48px; border-radius: 14px; border: 0; background: #FFFFFF; color: #2E5577; font-family: Montserrat, sans-serif; font-weight: 700; font-size: 14px">Abrir expediente</button>
+        <button type="button" style="flex: 1; height: 48px; border-radius: 14px; border: 1.5px solid rgba(255,255,255,0.5); background: transparent; color: #FFFFFF; font-family: Montserrat, sans-serif; font-weight: 600; font-size: 14px">Finalizar atención</button>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 700">Siguen en mi fila</h2>
+        <span style="font-size: 12px; color: #4B5563">Por prioridad y llegada</span>
+      </div>
+      <article style="background: #FFFFFF; border: 2px solid #E8A39C; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; justify-content: space-between; align-items: center">
+          <span style="font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #FDECEA; color: #A8221A; display: flex; align-items: center; gap: 4px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4M12 17h.01"></path></svg>Urgencia</span>
+          <span style="font-size: 12px; font-weight: 600; color: #4B5563">espera 4 min</span>
+        </div>
+        <div>
+          <p style="margin: 0; font-size: 16px; font-weight: 700">Kira <span style="font-weight: 500; font-size: 13px; color: #4B5563">· Pastor alemán · 4 años</span></p>
+          <p style="margin: 4px 0 0; font-size: 13px; color: #5E3D66; background: #F3E9F5; border-radius: 10px; padding: 6px 10px">Vómitos desde anoche · sin cita</p>
+        </div>
+        <button type="button" disabled style="height: 48px; border-radius: 14px; border: 0; background: #D5DEE6; color: #4B5563; font-family: Montserrat, sans-serif; font-weight: 700; font-size: 14px; cursor: not-allowed">Llamar a consulta</button>
+        <p style="margin: 0; font-size: 12px; color: #4B5563">Finaliza la atención de Max para llamar al siguiente.</p>
+      </article>
+      <article style="background: #FFFFFF; border-radius: 18px; padding: 14px; display: flex; align-items: center; gap: 12px; box-shadow: 0 1px 2px rgba(17,22,27,0.06)">
+        <span style="font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #E4F3FA; color: #2E5577">Normal</span>
+        <div style="flex: 1; min-width: 0">
+          <p style="margin: 0; font-size: 15px; font-weight: 600">Toby <span style="font-weight: 500; font-size: 13px; color: #4B5563">· Poodle</span></p>
+          <p style="margin: 2px 0 0; font-size: 12px; color: #4B5563">Vacunación · espera 9 min</p>
+        </div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A749C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
+      </article>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 15px; font-weight: 700">Próximas citas de hoy</h2>
+      <div style="background: #FFFFFF; border-radius: 18px; box-shadow: 0 1px 2px rgba(17,22,27,0.06); overflow: hidden">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid #EEF2F5"><span style="width: 64px; font-size: 14px; font-weight: 700; color: #2E5577">11:30</span><span style="flex: 1; font-size: 14px"><strong>Bruno</strong> · control</span><span style="font-size: 11px; color: #4B5563">Web</span></div>
+        <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid #EEF2F5"><span style="width: 64px; font-size: 14px; font-weight: 700; color: #2E5577">2:00</span><span style="flex: 1; font-size: 14px"><strong>Pelusa</strong> · consulta</span><span style="font-size: 11px; color: #4B5563">WhatsApp</span></div>
+        <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px"><span style="width: 64px; font-size: 14px; font-weight: 700; color: #2E5577">3:30</span><span style="flex: 1; font-size: 14px"><strong>Zeus</strong> · ecografía</span><span style="font-size: 11px; color: #4B5563">Recepción</span></div>
+      </div>
+    </section>
+  </div>
+
+  <nav aria-label="Navegación del médico" style="flex: none; height: 84px; box-sizing: border-box; padding: 8px 12px 18px; background: #FFFFFF; border-top: 1px solid #E6EEF3; display: flex; justify-content: space-around; align-items: center">
+    <a href="#" aria-current="page" style="width: 72px; height: 56px; border-radius: 16px; background: #E4F3FA; color: #2E5577; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 700"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2.4.6 4 2.3 4 5.2"></path></svg>Mi fila</a>
+    <a href="#" style="width: 72px; height: 56px; border-radius: 16px; color: #4B5563; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg>Agenda</a>
+    <a href="#" style="width: 72px; height: 56px; border-radius: 16px; color: #4B5563; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>Pacientes</a>
+    <a href="#" style="width: 72px; height: 56px; border-radius: 16px; color: #4B5563; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>Más</a>
+  </nav>
+</div>
+</body>
+</html>

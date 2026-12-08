@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Médico — Consulta clínica</title>
+<!-- Generado desde docs/design/prototypes/Consulta.dc.html (estado inicial, datos ficticios). No editar a mano: regenerar con bake.js. -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Great+Vibes&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4A749C;text-decoration:none}a:hover{color:#2E5577}
+</style>
+</head>
+<body>
+<div style="min-height: 900px; background: #F6FBFE; font-family: Montserrat, sans-serif; color: #11161B; display: flex; flex-wrap: wrap">
+
+  <nav aria-label="Menú del ERP" style="flex: 0 0 76px; max-width: 100%; background: #11161B; padding: 20px 0; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 10px">
+    <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true" style="margin-bottom: 12px"><circle cx="32" cy="32" r="31" fill="#1C242C"></circle><circle cx="32" cy="32" r="25" fill="none" stroke="#53A5A1" stroke-width="1.5"></circle><path d="M20 18 L32 46 L44 18" fill="none" stroke="#BC92C3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M32 14 V50" stroke="#53A5A1" stroke-width="2.5" stroke-linecap="round"></path></svg>
+    <a href="05-recepcion-sala-espera.html" aria-label="Mi fila" style="width: 48px; height: 48px; border-radius: 14px; color: #D6DEE6; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2.4.6 4 2.3 4 5.2"></path></svg></a>
+    <a href="#" aria-label="Consultas" aria-current="page" style="width: 48px; height: 48px; border-radius: 14px; background: #4A749C; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v6a5 5 0 0 0 10 0V3"></path><path d="M10 14v2a5 5 0 0 0 10 0v-3"></path><circle cx="20" cy="11" r="2"></circle></svg></a>
+    <a href="#" aria-label="Agenda" style="width: 48px; height: 48px; border-radius: 14px; color: #D6DEE6; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg></a>
+    <a href="#" aria-label="Pacientes" style="width: 48px; height: 48px; border-radius: 14px; color: #D6DEE6; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="8" r="1.8"></circle><circle cx="12" cy="6" r="1.8"></circle><circle cx="17" cy="8" r="1.8"></circle><path d="M12 11c-3 0-6 4-6 6.5 0 1.6 1.3 2.5 3 2.5 1.2 0 2-.5 3-.5s1.8.5 3 .5c1.7 0 3-.9 3-2.5C18 15 15 11 12 11z"></path></svg></a>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 24px 32px 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+
+    <header style="background: #FFFFFF; border-radius: 20px; padding: 16px 20px; box-shadow: 0 1px 2px rgba(17,22,27,0.06); display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+      <div style="display: flex; align-items: center; gap: 14px; min-width: 0">
+        <span style="width: 56px; height: 56px; flex: none; border-radius: 18px; background: #E4F3FA; color: #2E5577; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="8" r="1.8"></circle><circle cx="12" cy="6" r="1.8"></circle><circle cx="17" cy="8" r="1.8"></circle><path d="M12 11c-3 0-6 4-6 6.5 0 1.6 1.3 2.5 3 2.5 1.2 0 2-.5 3-.5s1.8.5 3 .5c1.7 0 3-.9 3-2.5C18 15 15 11 12 11z"></path></svg></span>
+        <div style="min-width: 0">
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+            <h1 style="margin: 0; font-size: 22px; font-weight: 700">Max</h1>
+            <span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #FDECEA; color: #A8221A; display: flex; align-items: center; gap: 5px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4M12 17h.01"></path></svg>Alérgico a penicilina</span>
+          </div>
+          <p style="margin: 3px 0 0; font-size: 13px; color: #4B5563">Canino · Labrador · Macho · 6 años · Chip 941 000 087 220 114 · Tutor: Luis Parra</p>
+        </div>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+        <span style="font-size: 13px; font-weight: 600; color: #2E5577; display: flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>En consulta · 12 min</span>
+        <button type="button" style="height: 44px; padding: 0 16px; border-radius: 14px; border: 1.5px solid #C9DCEA; background: #FFFFFF; color: #2E5577; font-family: Montserrat, sans-serif; font-size: 14px; font-weight: 600">Guardar borrador</button>
+        <button type="button" style="height: 44px; padding: 0 18px; border-radius: 14px; border: 0; background: #4A749C; color: #FFFFFF; font-family: Montserrat, sans-serif; font-size: 14px; font-weight: 700">Cerrar y enviar a caja</button>
+      </div>
+    </header>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+
+      <aside aria-label="Antecedentes" style="flex: 1 1 250px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <section style="background: #FFFFFF; border-radius: 20px; padding: 18px; box-shadow: 0 1px 2px rgba(17,22,27,0.06); display: flex; flex-direction: column; gap: 12px">
+          <h2 style="margin: 0; font-size: 15px; font-weight: 700">Historial</h2>
+          <div style="display: flex; gap: 10px"><span style="width: 10px; height: 10px; flex: none; margin-top: 5px; border-radius: 50%; background: #4A749C"></span><div><p style="margin: 0; font-size: 13px; font-weight: 600">Consulta · 14 ago 2026</p><p style="margin: 2px 0 0; font-size: 12px; color: #4B5563">Dermatitis por pulgas · Dra. Rincón</p></div></div>
+          <div style="display: flex; gap: 10px"><span style="width: 10px; height: 10px; flex: none; margin-top: 5px; border-radius: 50%; background: #53A5A1"></span><div><p style="margin: 0; font-size: 13px; font-weight: 600">Vacunación · 02 mar 2026</p><p style="margin: 2px 0 0; font-size: 12px; color: #4B5563">Séxtuple + antirrábica</p></div></div>
+          <div style="display: flex; gap: 10px"><span style="width: 10px; height: 10px; flex: none; margin-top: 5px; border-radius: 50%; background: #BC92C3"></span><div><p style="margin: 0; font-size: 13px; font-weight: 600">Peluquería · 20 ene 2026</p><p style="margin: 2px 0 0; font-size: 12px; color: #4B5563">Inquieto al secado</p></div></div>
+          <a href="#" style="font-size: 13px; font-weight: 600">Ver expediente completo</a>
+        </section>
+        <section style="background: #FFFFFF; border-radius: 20px; padding: 18px; box-shadow: 0 1px 2px rgba(17,22,27,0.06); display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font-size: 15px; font-weight: 700">Adjuntos</h2>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 12px; background: #F6FBFE"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E5577" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6"></path></svg><span style="flex: 1; font-size: 13px; font-weight: 600">Hemograma.pdf</span><span style="font-size: 11px; color: #4B5563">14 ago</span></div>
+          <button type="button" style="height: 44px; border-radius: 12px; border: 1.5px dashed #B9CFDF; background: transparent; color: #2E5577; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 600">+ Subir PDF, foto o eco</button>
+        </section>
+      </aside>
+
+      <section aria-label="Registro de la consulta" style="flex: 2 1 440px; min-width: 0; background: #FFFFFF; border-radius: 20px; padding: 20px; box-shadow: 0 1px 2px rgba(17,22,27,0.06); display: flex; flex-direction: column; gap: 18px">
+        <div role="tablist" aria-label="Secciones de la consulta" style="display: flex; gap: 4px; background: #E9F1F6; padding: 4px; border-radius: 14px">
+          <button type="button" role="tab" aria-selected="false" style="flex: 1; height: 40px; border: 0; border-radius: 10px; background: transparent; color: #4B5563; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 600">1 · Anamnesis ✓</button>
+          <button type="button" role="tab" aria-selected="true" style="flex: 1; height: 40px; border: 0; border-radius: 10px; background: #FFFFFF; color: #11161B; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 700; box-shadow: 0 1px 3px rgba(17,22,27,0.1)">2 · Examen físico</button>
+          <button type="button" role="tab" aria-selected="false" style="flex: 1; height: 40px; border: 0; border-radius: 10px; background: transparent; color: #4B5563; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 600">3 · Diagnóstico y plan</button>
+        </div>
+
+        <div style="padding: 12px 14px; border-radius: 14px; background: #F6FBFE; border: 1px solid #E1EEF5">
+          <p style="margin: 0; font-size: 12px; font-weight: 600; color: #4B5563">Motivo de consulta</p>
+          <p style="margin: 4px 0 0; font-size: 14px">Decaimiento y tos seca desde hace 3 días. Come menos de lo habitual.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px">
+          <div style="display: flex; flex-direction: column; gap: 6px"><label for="v-peso" style="font-size: 13px; font-weight: 600">Peso (kg)</label><input id="v-peso" type="text" inputmode="decimal" value="31,0" style="height: 52px; border: 1.5px solid #E1EEF5; border-radius: 14px; padding: 0 14px; font-family: Montserrat, sans-serif; font-size: 18px; font-weight: 700; color: #11161B; box-sizing: border-box; width: 100%"><span style="font-size: 12px; color: #4B5563">Antes 30,2 · +0,8</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><label for="v-temp" style="font-size: 13px; font-weight: 600">Temperatura (°C)</label><input id="v-temp" type="text" inputmode="decimal" value="39,6" style="height: 52px; border: 2px solid #E0B44E; border-radius: 14px; padding: 0 14px; font-family: Montserrat, sans-serif; font-size: 18px; font-weight: 700; color: #11161B; box-sizing: border-box; width: 100%; background: #FFF8E8"><span style="font-size: 12px; font-weight: 600; color: #7A4F00">Sobre lo normal (37,5–39,2)</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><label for="v-fc" style="font-size: 13px; font-weight: 600">FC (lpm)</label><input id="v-fc" type="text" inputmode="numeric" value="112" style="height: 52px; border: 1.5px solid #E1EEF5; border-radius: 14px; padding: 0 14px; font-family: Montserrat, sans-serif; font-size: 18px; font-weight: 700; color: #11161B; box-sizing: border-box; width: 100%"><span style="font-size: 12px; color: #4B5563">Normal 60–140</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><label for="v-fr" style="font-size: 13px; font-weight: 600">FR (rpm)</label><input id="v-fr" type="text" inputmode="numeric" value="30" style="height: 52px; border: 1.5px solid #E1EEF5; border-radius: 14px; padding: 0 14px; font-family: Montserrat, sans-serif; font-size: 18px; font-weight: 700; color: #11161B; box-sizing: border-box; width: 100%"><span style="font-size: 12px; color: #4B5563">Normal 10–30</span></div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <p style="margin: 0; font-size: 13px; font-weight: 600">Hallazgos rápidos</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <button type="button" aria-pressed="true" style="height: 40px; padding: 0 14px; border-radius: 12px; border: 0; background: #4A749C; color: #FFFFFF; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 600">Tos al palpar tráquea</button>
+            <button type="button" aria-pressed="true" style="height: 40px; padding: 0 14px; border-radius: 12px; border: 0; background: #4A749C; color: #FFFFFF; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 600">Linfonodos aumentados</button>
+            <button type="button" aria-pressed="false" style="height: 40px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #E1EEF5; background: #FFFFFF; color: #11161B; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 600">Mucosas pálidas</button>
+            <button type="button" aria-pressed="false" style="height: 40px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #E1EEF5; background: #FFFFFF; color: #11161B; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 600">Deshidratación</button>
+            <button type="button" aria-pressed="false" style="height: 40px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #E1EEF5; background: #FFFFFF; color: #11161B; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 600">Dolor abdominal</button>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <label for="v-notes" style="font-size: 13px; font-weight: 600">Notas del examen</label>
+          <textarea id="v-notes" rows="3" style="border: 1.5px solid #E1EEF5; border-radius: 14px; padding: 12px 14px; font-family: Montserrat, sans-serif; font-size: 14px; color: #11161B; resize: vertical; line-height: 1.5">Mucosas rosadas, TLLC menor a 2 s. Auscultación con roce leve en campos craneales. Sin secreción nasal.</textarea>
+        </div>
+      </section>
+
+      <aside aria-label="Récipe y cargos" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <section style="background: #FFFFFF; border-radius: 20px; padding: 18px; box-shadow: 0 1px 2px rgba(17,22,27,0.06), 0 8px 24px rgba(74,116,156,0.08); display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; justify-content: space-between; align-items: center">
+            <h2 style="margin: 0; font-size: 15px; font-weight: 700">Récipe</h2>
+            <span style="font-size: 11px; color: #4B5563">Borrador</span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid #E1EEF5; border-radius: 14px; overflow: hidden; font-size: 12px">
+            <p style="margin: 0; padding: 8px 10px; background: #E4F3FA; font-weight: 700; color: #2E5577">RX</p>
+            <p style="margin: 0; padding: 8px 10px; background: #E4F3FA; font-weight: 700; color: #2E5577">INDICACIONES</p>
+            <p style="margin: 0; padding: 10px; border-top: 1px solid #EEF2F5; font-weight: 600">Doxiciclina 100 mg · 14 tab.</p>
+            <p style="margin: 0; padding: 10px; border-top: 1px solid #EEF2F5; color: #4B5563">1 tab. cada 12 h por 7 días, con comida</p>
+            <p style="margin: 0; padding: 10px; border-top: 1px solid #EEF2F5; font-weight: 600">Antitusivo jarabe · 1 fco.</p>
+            <p style="margin: 0; padding: 10px; border-top: 1px solid #EEF2F5; color: #4B5563">3 ml cada 8 h por 5 días</p>
+          </div>
+          <p style="margin: 0; font-size: 12px; color: #24615E; display: flex; align-items: center; gap: 6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Sin conflictos con la alergia registrada</p>
+          <button type="button" style="height: 44px; border-radius: 12px; border: 1.5px dashed #B9CFDF; background: transparent; color: #2E5577; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 600">+ Medicamento del inventario</button>
+          <button type="button" style="height: 48px; border-radius: 14px; border: 0; background: #11161B; color: #FFFFFF; font-family: Montserrat, sans-serif; font-size: 14px; font-weight: 700">Emitir récipe en PDF</button>
+        </section>
+
+        <section style="background: #E3F3F2; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font-size: 15px; font-weight: 700; color: #1D4F4C">Pasa a caja al cerrar</h2>
+          <div style="display: flex; justify-content: space-between; font-size: 13px; color: #1D4F4C"><span>Consulta general</span><strong>$ 25,00</strong></div>
+          <div style="display: flex; justify-content: space-between; font-size: 13px; color: #1D4F4C"><span>Doxiciclina 100 mg × 14</span><strong>$ 8,40</strong></div>
+          <div style="display: flex; justify-content: space-between; font-size: 13px; color: #1D4F4C"><span>Antitusivo jarabe</span><strong>$ 6,50</strong></div>
+          <div style="display: flex; justify-content: space-between; font-size: 15px; color: #1D4F4C; border-top: 1px solid #BFE0DD; padding-top: 10px"><span style="font-weight: 600">Total</span><strong>$ 39,90</strong></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+</body>
+</html>

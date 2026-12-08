@@ -1,6 +1,6 @@
 # 001 · Staff RBAC (BR-01)
 
-Rama: `feat/001-staff-rbac` · Zona roja: permisos (4R en el cierre de fase) · Estado: **cerrada el 2026-11-09 (fases 0 a 4); falta solo el push y el merge, que decide el humano**
+Rama: `feat/001-staff-rbac` · Zona roja: permisos (4R en el cierre de fase) · Estado: **cerrada el 2026-11-09 (fases 0 a 4) y mergeada en `main` por el PR #2 (`d26d0b7`)** · Reanudación 2026-12-08: suite completa verificada en verde, 180/180 (773 aserciones)
 
 ## 1. Spec
 Pedido del usuario, literal:
@@ -128,6 +128,8 @@ Cada tarea sigue TDD estricto (RED → GREEN → refactor) con nombres que empie
 | 2 | BR-56 (2) y BR-57 (2): suite 11/11 (dos corridas, valida `migrate:fresh`); pint y Larastan 8 verdes | `76f5b34`, `dec7216` | 4R sobre `d5aea1e^..HEAD` (fases 1 y 2): **aprobada**, sin bloqueantes y con 11 hallazgos informativos. Pedidos tuyos corregidos con su RED en `dec7216`: TRUNCATE bloqueado y `secret` redactado. Suite 13/13, pint y Larastan 8 verdes |
 | 3 | 52/52 verde (dos corridas); `pint` y Larastan 8 verdes; REDs observados antes de implementar (18 fallos por clases inexistentes y 9 por el fix previo); diferencial: `/vet/login` sigue en 200 tras habilitar `->passwordReset()` | `ceffde3` | 4R sobre `6c29e7a..HEAD`: **aprobada**, sin bloqueantes y con 4 hallazgos informativos (ver abajo) |
 | 4 | 74/74 verde (dos corridas); `pint` y Larastan 8 verdes; 18 tests de pantalla (HTTP y Livewire) contra el backend | `aec1738` | nativo medio y `under_budget` (579 líneas); **high** por zona roja (acceso al panel y permisos): 4R sobre `4a316bc..HEAD` **aprobada**, sin bloqueantes y con 3 hallazgos informativos (ver abajo) |
+| Correcciones (hallazgos de 4R y validación manual) | 56/56, 86/86 y 98/98 verdes tras cada corrección, con RED observado cuando lo hubo; `pint` y Larastan 8 verdes | `dec7216`, `a10ffb2`, `91f0dd7`, `f085797`, `6a7cbd8`, `4362b7d`, `7ed5bba` | no se vuelven a proponer: corrigen hallazgos y traen su test (§4.4.3) |
+| Merge a `main` | suite 180/180 en `main` con las tres features dentro | `d26d0b7` (PR #2) | — |
 
 **Hallazgos de la 4R (informativos) tras el commit `a10ffb2`:**
 - Corregidos con su test RED:
@@ -180,7 +182,7 @@ Cada tarea sigue TDD estricto (RED → GREEN → refactor) con nombres que empie
 - El personal necesita al menos un rol.
 - DEC-10 ratificada: varios roles, correo único, dos cuentas con correos distintos para quien sea empleado y tutor.
 
-**Pendientes abiertos al cierre:** `R2-update-staff-unused-member`, `R2-test-helper-duplication` y `R2-trait-unused-model-return-cast` (informativos); `pnpm run types:check` falla hasta F2 (no hay `vue-tsc`); las decisiones técnicas no están en Engram si el hook sigue activo.
+**Pendientes abiertos al cierre:** `R2-update-staff-unused-member`, `R2-test-helper-duplication` y `R2-trait-unused-model-return-cast` (informativos); `pnpm run types:check` falla hasta F2 (no hay `vue-tsc`). Las decisiones técnicas quedaron en Engram (proyecto `sfa-erp`, observaciones 177 a 183), así que ese pendiente está cerrado.
 
 **Bug encontrado en la validación manual (`6a7cbd8`):** `sail artisan db:seed` fallaba con `PermissionDoesNotExist: staff.manage` en la BD de desarrollo.
 - **Causa:** Spatie vacía su caché de permisos mediante el evento `saved` del modelo, y `DatabaseSeeder` usa `WithoutModelEvents`, que lo apaga. `syncPermissions` buscaba el permiso recién creado en una caché obsoleta.

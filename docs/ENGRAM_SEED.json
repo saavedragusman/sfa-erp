@@ -5,7 +5,7 @@
     "scope": "project",
     "topic_key": "architecture/base",
     "capture_prompt": false,
-    "content": "**What**: ERP veterinario self-hosted. 1 clínica = 1 VPS = 1 BD PostgreSQL 16+. Repo único, sin forks y sin tenant_id. Laravel 12, Filament v3, portal Inertia + Vue 3 TS. La identidad de cada clínica va en spatie/laravel-settings.\n**Why**: Licencia perpetua para clínicas sin DevOps. Caso semilla: Servicios Veterinarios San Francisco de Asís (Maracaibo).\n**Where**: AGENTS.md, CONSTITUTION.md, BUSINESS_RULES.md y ROADMAP.md en la raíz del repo.\n**Learned**: Caché, sesiones, colas y locks van en PostgreSQL. Prohibidos Redis y WebSockets. Las tablas cache y cache_locks son UNLOGGED. El polling usa wire:poll.5s.visible. Meta de rendimiento: p95 < 300 ms con k6."
+    "content": "**What**: ERP veterinario self-hosted. 1 clínica = 1 VPS = 1 BD PostgreSQL 16+. Repo único, sin forks y sin tenant_id. Laravel 13, Filament 5, portal Inertia + Vue 3 TS. La identidad de cada clínica va en spatie/laravel-settings.\n**Why**: Licencia perpetua para clínicas sin DevOps. Caso semilla: Servicios Veterinarios San Francisco de Asís (Maracaibo).\n**Where**: AGENTS.md, CONSTITUTION.md, BUSINESS_RULES.md y ROADMAP.md en la raíz del repo.\n**Learned**: Caché, sesiones, colas y locks van en PostgreSQL. Prohibidos Redis y WebSockets. Las tablas cache y cache_locks son UNLOGGED. El polling usa wire:poll.5s.visible. Meta de rendimiento: p95 < 300 ms con k6."
   },
   {
     "title": "Toda lógica de negocio en app/Actions",

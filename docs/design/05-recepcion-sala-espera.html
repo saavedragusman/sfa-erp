@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recepción — Sala de espera</title>
+<!-- Generado desde docs/design/prototypes/SalaEspera.dc.html (estado inicial, datos ficticios). No editar a mano: regenerar con bake.js. -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Great+Vibes&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4A749C;text-decoration:none}a:hover{color:#2E5577}
+</style>
+</head>
+<body>
+<div style="min-height: 900px; background: #F6FBFE; font-family: Montserrat, sans-serif; color: #11161B; display: flex; flex-wrap: wrap">
+
+  <nav aria-label="Menú del ERP" style="flex: 0 0 76px; max-width: 100%; background: #11161B; padding: 20px 0; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 10px">
+    <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true" style="margin-bottom: 12px"><circle cx="32" cy="32" r="31" fill="#1C242C"></circle><circle cx="32" cy="32" r="25" fill="none" stroke="#53A5A1" stroke-width="1.5"></circle><path d="M20 18 L32 46 L44 18" fill="none" stroke="#BC92C3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M32 14 V50" stroke="#53A5A1" stroke-width="2.5" stroke-linecap="round"></path></svg>
+    <a href="04-gerencia-dashboard.html" aria-label="Panel" style="width: 48px; height: 48px; border-radius: 14px; color: #D6DEE6; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg></a>
+    <a href="#" aria-label="Sala de espera" aria-current="page" style="width: 48px; height: 48px; border-radius: 14px; background: #4A749C; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2.4.6 4 2.3 4 5.2"></path></svg></a>
+    <a href="#" aria-label="Agenda" style="width: 48px; height: 48px; border-radius: 14px; color: #D6DEE6; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg></a>
+    <a href="#" aria-label="Tutores y pacientes" style="width: 48px; height: 48px; border-radius: 14px; color: #D6DEE6; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="8" r="1.8"></circle><circle cx="12" cy="6" r="1.8"></circle><circle cx="17" cy="8" r="1.8"></circle><path d="M12 11c-3 0-6 4-6 6.5 0 1.6 1.3 2.5 3 2.5 1.2 0 2-.5 3-.5s1.8.5 3 .5c1.7 0 3-.9 3-2.5C18 15 15 11 12 11z"></path></svg></a>
+    <a href="#" aria-label="Caja bimoneda" style="width: 48px; height: 48px; border-radius: 14px; color: #D6DEE6; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"></rect><path d="M3 10h18M16 15h2"></path></svg></a>
+    <a href="#" aria-label="Inventario" style="width: 48px; height: 48px; border-radius: 14px; color: #D6DEE6; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"></path><path d="M3 8l9 5 9-5M12 13v8"></path></svg></a>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+      <div>
+        <h1 style="margin: 0; font-size: 26px; font-weight: 700">Sala de espera</h1>
+        <p style="margin: 4px 0 0; font-size: 13px; color: #4B5563; display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #53A5A1; box-shadow: 0 0 0 4px rgba(83,165,161,0.2)"></span>En vivo · se actualiza cada 5 s</p>
+      </div>
+      <div role="tablist" aria-label="Filtrar por responsable" style="display: flex; gap: 4px; background: #E9F1F6; padding: 4px; border-radius: 14px; flex-wrap: wrap">
+        <button type="button" role="tab" aria-selected="true" style="height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: #FFFFFF; color: #11161B; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 600; box-shadow: 0 1px 3px rgba(17,22,27,0.1)">Todos · 8</button>
+        <button type="button" role="tab" aria-selected="false" style="height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: transparent; color: #4B5563; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 600">Dra. Rincón · 3</button>
+        <button type="button" role="tab" aria-selected="false" style="height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: transparent; color: #4B5563; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 600">Dr. Paz · 3</button>
+        <button type="button" role="tab" aria-selected="false" style="height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: transparent; color: #4B5563; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 600">Peluquería · 2</button>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+      <div style="flex: 3 1 600px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px">
+        
+          <section style="background: #EDF5FA; border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 2px 4px">
+              <h2 style="margin: 0; font-size: 14px; font-weight: 700">En espera</h2>
+              <span style="font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: #FFFFFF; color: #2E5577">4</span>
+            </div>
+            
+              <article style="background: #FFFFFF; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 1px 2px rgba(17,22,27,0.06); border: 2px solid #E8A39C;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+                  <span style="font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #FDECEA; color: #A8221A;">Urgencia</span>
+                  <span style="font-size: 12px; font-weight: 600; color: #4B5563">4 min</span>
+                </div>
+                <div>
+                  <p style="margin: 0; font-size: 15px; font-weight: 700">Kira <span style="font-weight: 500; color: #4B5563; font-size: 13px">· Pastor alemán</span></p>
+                  <p style="margin: 2px 0 0; font-size: 12px; color: #4B5563">Tutor: José Luis Fuenmayor</p>
+                </div>
+                <p style="margin: 0; font-size: 13px; font-weight: 600; color: #2E5577">Urgencia · Dra. Rincón</p>
+                
+                  <p style="margin: 0; font-size: 12px; color: #5E3D66; background: #F3E9F5; border-radius: 10px; padding: 6px 10px">Vómitos desde anoche</p>
+                
+                <button type="button" style="height: 40px; border-radius: 12px; border: 0; background: #A8221A; color: #FFFFFF; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 600;">Avisar a la doctora</button>
+              </article>
+            
+              <article style="background: #FFFFFF; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 1px 2px rgba(17,22,27,0.06); border: 2px solid transparent;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+                  <span style="font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #FFF3D6; color: #7A4F00;">Prioritario</span>
+                  <span style="font-size: 12px; font-weight: 600; color: #4B5563">11 min</span>
+                </div>
+                <div>
+                  <p style="margin: 0; font-size: 15px; font-weight: 700">Michi <span style="font-weight: 500; color: #4B5563; font-size: 13px">· Siamés</span></p>
+                  <p style="margin: 2px 0 0; font-size: 12px; color: #4B5563">Tutor: Carla Urdaneta</p>
+                </div>
+                <p style="margin: 0; font-size: 13px; font-weight: 600; color: #2E5577">Control post-op · Dr. Paz</p>
+                
+                <button type="button" style="height: 40px; border-radius: 12px; border: 0; background: #4A749C; color: #FFFFFF; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 600;">Llamar a consulta</button>
+              </article>
+            
+              <article style="background: #FFFFFF; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 1px 2px rgba(17,22,27,0.06); border: 2px solid transparent;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+                  <span style="font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #E4F3FA; color: #2E5577;">Normal</span>
+                  <span style="font-size: 12px; font-weight: 600; color: #4B5563">18 min</span>
+                </div>
+                <div>
+                  <p style="margin: 0; font-size: 15px; font-weight: 700">Rocky <span style="font-weight: 500; color: #4B5563; font-size: 13px">· Mestizo</span></p>
+                  <p style="margin: 2px 0 0; font-size: 12px; color: #4B5563">Tutor: Pedro Morales</p>
+                </div>
+                <p style="margin: 0; font-size: 13px; font-weight: 600; color: #2E5577">Vacunación · Dr. Paz</p>
+                
+                  <p style="margin: 0; font-size: 12px; color: #5E3D66; background: #F3E9F5; border-radius: 10px; padding: 6px 10px">Mascota nerviosa</p>
+                
+                <button type="button" style="height: 40px; border-radius: 12px; border: 0; background: #4A749C; color: #FFFFFF; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 600;">Llamar a consulta</button>
+              </article>
+            
+              <article style="background: #FFFFFF; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 1px 2px rgba(17,22,27,0.06); border: 2px solid transparent;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+                  <span style="font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #E4F3FA; color: #2E5577;">Normal</span>
+                  <span style="font-size: 12px; font-weight: 600; color: #4B5563">2 min</span>
+                </div>
+                <div>
+                  <p style="margin: 0; font-size: 15px; font-weight: 700">Coco <span style="font-weight: 500; color: #4B5563; font-size: 13px">· Shih tzu</span></p>
+                  <p style="margin: 2px 0 0; font-size: 12px; color: #4B5563">Tutor: María Atencio</p>
+                </div>
+                <p style="margin: 0; font-size: 13px; font-weight: 600; color: #2E5577">Baño y corte · Peluquería</p>
+                
+                <button type="button" style="height: 40px; border-radius: 12px; border: 0; background: #4A749C; color: #FFFFFF; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 600;">Iniciar sesión de spa</button>
+              </article>
+            
+          </section>
+        
+          <section style="background: #EDF5FA; border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 2px 4px">
+              <h2 style="margin: 0; font-size: 14px; font-weight: 700">En consulta</h2>
+              <span style="font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: #FFFFFF; color: #2E5577">2</span>
+            </div>
+            
+              <article style="background: #FFFFFF; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 1px 2px rgba(17,22,27,0.06); border: 2px solid transparent;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+                  <span style="font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #E4F3FA; color: #2E5577;">Normal</span>
+                  <span style="font-size: 12px; font-weight: 600; color: #4B5563">hace 12 min</span>
+                </div>
+                <div>
+                  <p style="margin: 0; font-size: 15px; font-weight: 700">Max <span style="font-weight: 500; color: #4B5563; font-size: 13px">· Labrador</span></p>
+                  <p style="margin: 2px 0 0; font-size: 12px; color: #4B5563">Tutor: Luis Parra</p>
+                </div>
+                <p style="margin: 0; font-size: 13px; font-weight: 600; color: #2E5577">Consulta · Dra. Rincón</p>
+                
+                <button type="button" style="height: 40px; border-radius: 12px; border: 1.5px solid #C9DCEA; background: #FFFFFF; color: #2E5577; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 600;">Ver expediente</button>
+              </article>
+            
+              <article style="background: #FFFFFF; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 1px 2px rgba(17,22,27,0.06); border: 2px solid transparent;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+                  <span style="font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #E4F3FA; color: #2E5577;">Normal</span>
+                  <span style="font-size: 12px; font-weight: 600; color: #4B5563">hace 25 min</span>
+                </div>
+                <div>
+                  <p style="margin: 0; font-size: 15px; font-weight: 700">Nala <span style="font-weight: 500; color: #4B5563; font-size: 13px">· Poodle</span></p>
+                  <p style="margin: 2px 0 0; font-size: 12px; color: #4B5563">Tutor: Sofía Villalobos</p>
+                </div>
+                <p style="margin: 0; font-size: 13px; font-weight: 600; color: #2E5577">Baño medicado · Peluquería</p>
+                
+                <button type="button" style="height: 40px; border-radius: 12px; border: 1.5px solid #C9DCEA; background: #FFFFFF; color: #2E5577; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 600;">Ver sesión</button>
+              </article>
+            
+          </section>
+        
+          <section style="background: #EDF5FA; border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 2px 4px">
+              <h2 style="margin: 0; font-size: 14px; font-weight: 700">Por cobrar</h2>
+              <span style="font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: #FFFFFF; color: #2E5577">2</span>
+            </div>
+            
+              <article style="background: #FFFFFF; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 1px 2px rgba(17,22,27,0.06); border: 2px solid transparent;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+                  <span style="font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #E4F3FA; color: #2E5577;">Normal</span>
+                  <span style="font-size: 12px; font-weight: 600; color: #4B5563">$ 35,00</span>
+                </div>
+                <div>
+                  <p style="margin: 0; font-size: 15px; font-weight: 700">Simba <span style="font-weight: 500; color: #4B5563; font-size: 13px">· Persa</span></p>
+                  <p style="margin: 2px 0 0; font-size: 12px; color: #4B5563">Tutor: Andrea Chirinos</p>
+                </div>
+                <p style="margin: 0; font-size: 13px; font-weight: 600; color: #2E5577">Consulta + Meloxicam · Dr. Paz</p>
+                
+                <button type="button" style="height: 40px; border-radius: 12px; border: 0; background: #E3F3F2; color: #24615E; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 700;">Cobrar · Bs. 8.278,20</button>
+              </article>
+            
+              <article style="background: #FFFFFF; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 1px 2px rgba(17,22,27,0.06); border: 2px solid transparent;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+                  <span style="font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #E4F3FA; color: #2E5577;">Normal</span>
+                  <span style="font-size: 12px; font-weight: 600; color: #4B5563">$ 18,00</span>
+                </div>
+                <div>
+                  <p style="margin: 0; font-size: 15px; font-weight: 700">Toby <span style="font-weight: 500; color: #4B5563; font-size: 13px">· Poodle</span></p>
+                  <p style="margin: 2px 0 0; font-size: 12px; color: #4B5563">Tutor: Ana María García</p>
+                </div>
+                <p style="margin: 0; font-size: 13px; font-weight: 600; color: #2E5577">Vacuna séxtuple · Dra. Rincón</p>
+                
+                <button type="button" style="height: 40px; border-radius: 12px; border: 0; background: #E3F3F2; color: #24615E; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 700;">Cobrar · Bs. 4.257,36</button>
+              </article>
+            
+          </section>
+        
+      </div>
+
+      <aside aria-label="Check-in rápido" style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border-radius: 20px; padding: 22px; box-shadow: 0 1px 2px rgba(17,22,27,0.06), 0 8px 24px rgba(74,116,156,0.08); display: flex; flex-direction: column; gap: 16px">
+        <div>
+          <h2 style="margin: 0; font-size: 16px; font-weight: 700">Check-in rápido</h2>
+          <p style="margin: 2px 0 0; font-size: 13px; color: #4B5563">Con o sin cita, en dos pasos</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <label for="ci-search" style="font-size: 13px; font-weight: 600">Tutor o mascota</label>
+          <input id="ci-search" type="search" value="García" style="height: 48px; border: 1.5px solid #4A749C; border-radius: 14px; padding: 0 14px; font-family: Montserrat, sans-serif; font-size: 15px; color: #11161B; box-sizing: border-box">
+          <div style="border: 1px solid #E1EEF5; border-radius: 14px; overflow: hidden">
+            <button type="button" style="width: 100%; min-height: 52px; padding: 8px 12px; border: 0; background: #E4F3FA; display: flex; align-items: center; gap: 10px; font-family: Montserrat, sans-serif; text-align: left; color: #11161B"><span style="width: 32px; height: 32px; border-radius: 10px; background: #F3E9F5; color: #74467D; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px">B</span><span style="flex: 1"><span style="display: block; font-size: 14px; font-weight: 600">Bruno · Beagle</span><span style="display: block; font-size: 12px; color: #4B5563">Ana María García · cita 10:30</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F7A76" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button>
+            <button type="button" style="width: 100%; min-height: 52px; padding: 8px 12px; border: 0; border-top: 1px solid #EEF2F5; background: #FFFFFF; display: flex; align-items: center; gap: 10px; font-family: Montserrat, sans-serif; text-align: left; color: #11161B"><span style="width: 32px; height: 32px; border-radius: 10px; background: #E3F3F2; color: #24615E; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px">L</span><span style="flex: 1"><span style="display: block; font-size: 14px; font-weight: 600">Luna · Mestiza</span><span style="display: block; font-size: 12px; color: #4B5563">Ana María García · sin cita</span></span></button>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <p style="margin: 0; font-size: 13px; font-weight: 600">Motivo</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px">
+            <button type="button" aria-pressed="true" style="height: 40px; padding: 0 14px; border-radius: 12px; border: 0; background: #4A749C; color: #FFFFFF; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 600">Consulta</button>
+            <button type="button" aria-pressed="false" style="height: 40px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #E1EEF5; background: #FFFFFF; color: #11161B; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 600">Vacuna</button>
+            <button type="button" aria-pressed="false" style="height: 40px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #E1EEF5; background: #FFFFFF; color: #11161B; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 600">Peluquería</button>
+            <button type="button" aria-pressed="false" style="height: 40px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #E1EEF5; background: #FFFFFF; color: #11161B; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 600">Laboratorio</button>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <p style="margin: 0; font-size: 13px; font-weight: 600">Prioridad</p>
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+            <button type="button" aria-pressed="true" style="height: 44px; border-radius: 12px; border: 2px solid #2E5577; background: #E4F3FA; color: #2E5577; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 700">Normal</button>
+            <button type="button" aria-pressed="false" style="height: 44px; border-radius: 12px; border: 1.5px solid #F2DDA6; background: #FFFFFF; color: #7A4F00; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 600">Prioritario</button>
+            <button type="button" aria-pressed="false" style="height: 44px; border-radius: 12px; border: 1.5px solid #F4C7C2; background: #FFFFFF; color: #A8221A; font-family: Montserrat, sans-serif; font-size: 13px; font-weight: 600">Urgencia</button>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <label for="ci-doc" style="font-size: 13px; font-weight: 600">Médico</label>
+          <select id="ci-doc" style="height: 48px; border: 1.5px solid #E1EEF5; border-radius: 14px; padding: 0 12px; font-family: Montserrat, sans-serif; font-size: 15px; color: #11161B; background: #FFFFFF"><option>Dra. Valeria Rincón (de la cita)</option><option>Dr. Andrés Paz</option></select>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <label for="ci-note" style="font-size: 13px; font-weight: 600">Observación <span style="font-weight: 400; color: #4B5563">(opcional)</span></label>
+          <textarea id="ci-note" rows="2" placeholder="Ej.: viene en ayunas, mascota nerviosa" style="border: 1.5px solid #E1EEF5; border-radius: 14px; padding: 10px 12px; font-family: Montserrat, sans-serif; font-size: 14px; color: #11161B; resize: none"></textarea>
+        </div>
+        <button type="button" style="height: 52px; border: 0; border-radius: 16px; background: #4A749C; color: #FFFFFF; font-family: Montserrat, sans-serif; font-size: 15px; font-weight: 700">Ingresar a sala</button>
+      </aside>
+    </div>
+  </main>
+</div>
+</body>
+</html>

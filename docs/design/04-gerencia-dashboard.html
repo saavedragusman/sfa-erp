@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerencia — Dashboard</title>
+<!-- Generado desde docs/design/prototypes/Dashboard.dc.html (estado inicial, datos ficticios). No editar a mano: regenerar con bake.js. -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Great+Vibes&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4A749C;text-decoration:none}a:hover{color:#2E5577}
+</style>
+</head>
+<body>
+<div style="min-height: 900px; background: #F6FBFE; font-family: Montserrat, sans-serif; color: #11161B; display: flex; flex-wrap: wrap">
+
+  <aside style="flex: 1 1 232px; max-width: 100%; background: #11161B; color: #D6DEE6; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+    <div style="display: flex; align-items: center; gap: 12px; padding: 0 8px">
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#1C242C"></circle><circle cx="32" cy="32" r="25" fill="none" stroke="#53A5A1" stroke-width="1.5"></circle><path d="M20 18 L32 46 L44 18" fill="none" stroke="#BC92C3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M32 14 V50" stroke="#53A5A1" stroke-width="2.5" stroke-linecap="round"></path></svg>
+      <div>
+        <p style="margin: 0; font-family: Cinzel, serif; font-weight: 700; font-size: 14px; color: #FFFFFF; line-height: 1.2">San Francisco<br>de Asís</p>
+      </div>
+    </div>
+    <nav aria-label="Menú del ERP" style="display: flex; flex-direction: column; gap: 4px">
+      <p style="margin: 0 0 4px; padding: 0 12px; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; color: #8C99A6">OPERACIÓN</p>
+      <a href="#" aria-current="page" style="height: 44px; padding: 0 12px; border-radius: 12px; background: #4A749C; color: #FFFFFF; display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>Panel</a>
+      <a href="05-recepcion-sala-espera.html" style="height: 44px; padding: 0 12px; border-radius: 12px; color: #D6DEE6; display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 500"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2.4.6 4 2.3 4 5.2"></path></svg><span style="flex: 1">Sala de espera</span><span style="font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #BC92C3; color: #11161B">5</span></a>
+      <a href="#" style="height: 44px; padding: 0 12px; border-radius: 12px; color: #D6DEE6; display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 500"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg>Agenda</a>
+      <a href="#" style="height: 44px; padding: 0 12px; border-radius: 12px; color: #D6DEE6; display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 500"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="8" r="1.8"></circle><circle cx="12" cy="6" r="1.8"></circle><circle cx="17" cy="8" r="1.8"></circle><path d="M12 11c-3 0-6 4-6 6.5 0 1.6 1.3 2.5 3 2.5 1.2 0 2-.5 3-.5s1.8.5 3 .5c1.7 0 3-.9 3-2.5C18 15 15 11 12 11z"></path></svg>Tutores y pacientes</a>
+      <p style="margin: 14px 0 4px; padding: 0 12px; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; color: #8C99A6">CLÍNICA</p>
+      <a href="#" style="height: 44px; padding: 0 12px; border-radius: 12px; color: #D6DEE6; display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 500"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v6a5 5 0 0 0 10 0V3"></path><path d="M10 14v2a5 5 0 0 0 10 0v-3"></path><circle cx="20" cy="11" r="2"></circle></svg>Consultas</a>
+      <a href="#" style="height: 44px; padding: 0 12px; border-radius: 12px; color: #D6DEE6; display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 500"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path></svg>Viajes INSAI</a>
+      <p style="margin: 14px 0 4px; padding: 0 12px; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; color: #8C99A6">ADMINISTRACIÓN</p>
+      <a href="#" style="height: 44px; padding: 0 12px; border-radius: 12px; color: #D6DEE6; display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 500"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"></rect><path d="M3 10h18M16 15h2"></path></svg>Caja bimoneda</a>
+      <a href="#" style="height: 44px; padding: 0 12px; border-radius: 12px; color: #D6DEE6; display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 500"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"></path><path d="M3 8l9 5 9-5M12 13v8"></path></svg>Inventario</a>
+      <a href="#" style="height: 44px; padding: 0 12px; border-radius: 12px; color: #D6DEE6; display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 500"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>Personal y nómina</a>
+    </nav>
+    <div style="margin-top: auto; background: #1C242C; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 4px">
+      <p style="margin: 0; font-size: 11px; color: #A7B3BF">Tasa BCV · hoy 9 nov</p>
+      <p style="margin: 0; font-size: 18px; font-weight: 700; color: #FFFFFF">Bs. 236,52</p>
+      <p style="margin: 0; font-size: 11px; color: #8FCFCB">Automática · 8:02 a. m.</p>
+    </div>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+      <div>
+        <p style="margin: 0; font-size: 13px; color: #4B5563">Lunes 9 de noviembre</p>
+        <h1 style="margin: 2px 0 0; font-size: 26px; font-weight: 700">Buen día, Gerencia</h1>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+        <label for="dash-search" style="height: 44px; width: 260px; max-width: 100%; border-radius: 14px; background: #FFFFFF; border: 1.5px solid #E1EEF5; display: flex; align-items: center; gap: 8px; padding: 0 12px; box-sizing: border-box; color: #4B5563">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+          <input id="dash-search" type="search" placeholder="Buscar tutor, mascota o cédula" style="border: 0; outline: none; flex: 1; min-width: 0; font-family: Montserrat, sans-serif; font-size: 14px; background: transparent; color: #11161B">
+        </label>
+        <a href="05-recepcion-sala-espera.html" style="height: 44px; padding: 0 18px; border-radius: 14px; background: #4A749C; color: #FFFFFF; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nuevo check-in</a>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px">
+      <div style="background: #FFFFFF; border-radius: 20px; padding: 18px; box-shadow: 0 1px 2px rgba(17,22,27,0.06); display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; justify-content: space-between; align-items: center"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #4B5563">Ingresos de hoy</p><span style="width: 36px; height: 36px; border-radius: 12px; background: #E3F3F2; color: #2F7A76; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"></rect><path d="M3 10h18M16 15h2"></path></svg></span></div>
+        <p style="margin: 0; font-size: 28px; font-weight: 700">$ 642,00</p>
+        <p style="margin: 0; font-size: 13px; color: #4B5563">Bs. 151.845,84</p>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 20px; padding: 18px; box-shadow: 0 1px 2px rgba(17,22,27,0.06); display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; justify-content: space-between; align-items: center"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #4B5563">Pacientes atendidos</p><span style="width: 36px; height: 36px; border-radius: 12px; background: #E4F3FA; color: #4A749C; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span></div>
+        <p style="margin: 0; font-size: 28px; font-weight: 700">18 <span style="font-size: 15px; font-weight: 500; color: #4B5563">de 24 citas</span></p>
+        <div style="height: 8px; border-radius: 999px; background: #E4F3FA; overflow: hidden"><div style="width: 75%; height: 100%; background: #4A749C; border-radius: 999px"></div></div>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 20px; padding: 18px; box-shadow: 0 1px 2px rgba(17,22,27,0.06); display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; justify-content: space-between; align-items: center"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #4B5563">En sala ahora</p><span style="width: 36px; height: 36px; border-radius: 12px; background: #F3E9F5; color: #8A5A93; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span></div>
+        <p style="margin: 0; font-size: 28px; font-weight: 700">5</p>
+        <p style="margin: 0; font-size: 13px; color: #A8221A; font-weight: 600; display: flex; align-items: center; gap: 6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4M12 17h.01"></path></svg>1 urgencia · espera media 14 min</p>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 20px; padding: 18px; box-shadow: 0 1px 2px rgba(17,22,27,0.06); display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; justify-content: space-between; align-items: center"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #4B5563">Inventario en alerta</p><span style="width: 36px; height: 36px; border-radius: 12px; background: #FFF3D6; color: #7A4F00; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"></path><path d="M3 8l9 5 9-5M12 13v8"></path></svg></span></div>
+        <p style="margin: 0; font-size: 28px; font-weight: 700">4 <span style="font-size: 15px; font-weight: 500; color: #4B5563">productos</span></p>
+        <p style="margin: 0; font-size: 13px; color: #4B5563">2 por stock mínimo · 2 por vencer</p>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px">
+      <div style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+        <section style="background: #FFFFFF; border-radius: 20px; padding: 22px; box-shadow: 0 1px 2px rgba(17,22,27,0.06); display: flex; flex-direction: column; gap: 18px">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px">
+            <div>
+              <h2 style="margin: 0; font-size: 16px; font-weight: 700">Ingresos de la semana</h2>
+              <p style="margin: 2px 0 0; font-size: 13px; color: #4B5563">En USD · Bs. a la tasa congelada de cada factura</p>
+            </div>
+            <div style="display: flex; gap: 14px; font-size: 12px; color: #4B5563">
+              <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #4A749C"></span>Consultas</span>
+              <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #53A5A1"></span>Vacunas y lab.</span>
+              <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #BC92C3"></span>Peluquería</span>
+            </div>
+          </div>
+          <div role="img" aria-label="Ingresos diarios de martes 3 a lunes 9 de noviembre, entre 410 y 780 dólares" style="height: 200px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px; align-items: end; border-bottom: 1px solid #E6EEF3; padding-bottom: 0">
+            
+              <div style="display: flex; flex-direction: column; align-items: stretch; gap: 6px; height: 100%; justify-content: flex-end">
+                <span style="font-size: 11px; font-weight: 600; color: #4B5563; text-align: center">$550</span>
+                <div style="display: flex; flex-direction: column; gap: 2px; border-radius: 10px 10px 4px 4px; overflow: hidden;">
+                  <div style="height: 18px; background: #BC92C3;"></div>
+                  <div style="height: 28px; background: #53A5A1;"></div>
+                  <div style="height: 64px; background: #4A749C;"></div>
+                </div>
+              </div>
+            
+              <div style="display: flex; flex-direction: column; align-items: stretch; gap: 6px; height: 100%; justify-content: flex-end">
+                <span style="font-size: 11px; font-weight: 600; color: #4B5563; text-align: center">$460</span>
+                <div style="display: flex; flex-direction: column; gap: 2px; border-radius: 10px 10px 4px 4px; overflow: hidden;">
+                  <div style="height: 12px; background: #BC92C3;"></div>
+                  <div style="height: 24px; background: #53A5A1;"></div>
+                  <div style="height: 56px; background: #4A749C;"></div>
+                </div>
+              </div>
+            
+              <div style="display: flex; flex-direction: column; align-items: stretch; gap: 6px; height: 100%; justify-content: flex-end">
+                <span style="font-size: 11px; font-weight: 600; color: #4B5563; text-align: center">$650</span>
+                <div style="display: flex; flex-direction: column; gap: 2px; border-radius: 10px 10px 4px 4px; overflow: hidden;">
+                  <div style="height: 22px; background: #BC92C3;"></div>
+                  <div style="height: 36px; background: #53A5A1;"></div>
+                  <div style="height: 72px; background: #4A749C;"></div>
+                </div>
+              </div>
+            
+              <div style="display: flex; flex-direction: column; align-items: stretch; gap: 6px; height: 100%; justify-content: flex-end">
+                <span style="font-size: 11px; font-weight: 600; color: #4B5563; text-align: center">$780</span>
+                <div style="display: flex; flex-direction: column; gap: 2px; border-radius: 10px 10px 4px 4px; overflow: hidden;">
+                  <div style="height: 34px; background: #BC92C3;"></div>
+                  <div style="height: 40px; background: #53A5A1;"></div>
+                  <div style="height: 82px; background: #4A749C;"></div>
+                </div>
+              </div>
+            
+              <div style="display: flex; flex-direction: column; align-items: stretch; gap: 6px; height: 100%; justify-content: flex-end">
+                <span style="font-size: 11px; font-weight: 600; color: #4B5563; text-align: center">$530</span>
+                <div style="display: flex; flex-direction: column; gap: 2px; border-radius: 10px 10px 4px 4px; overflow: hidden;">
+                  <div style="height: 42px; background: #BC92C3;"></div>
+                  <div style="height: 18px; background: #53A5A1;"></div>
+                  <div style="height: 46px; background: #4A749C;"></div>
+                </div>
+              </div>
+            
+              <div style="display: flex; flex-direction: column; align-items: stretch; gap: 6px; height: 100%; justify-content: flex-end">
+                <span style="font-size: 11px; font-weight: 600; color: #4B5563; text-align: center">$410</span>
+                <div style="display: flex; flex-direction: column; gap: 2px; border-radius: 10px 10px 4px 4px; overflow: hidden;">
+                  <div style="height: 12px; background: #BC92C3;"></div>
+                  <div style="height: 20px; background: #53A5A1;"></div>
+                  <div style="height: 50px; background: #4A749C;"></div>
+                </div>
+              </div>
+            
+              <div style="display: flex; flex-direction: column; align-items: stretch; gap: 6px; height: 100%; justify-content: flex-end">
+                <span style="font-size: 11px; font-weight: 600; color: #4B5563; text-align: center">$642</span>
+                <div style="display: flex; flex-direction: column; gap: 2px; border-radius: 10px 10px 4px 4px; overflow: hidden; outline: 2px solid #11161B; outline-offset: 2px;">
+                  <div style="height: 26px; background: #BC92C3;"></div>
+                  <div style="height: 36px; background: #53A5A1;"></div>
+                  <div style="height: 66px; background: #4A749C;"></div>
+                </div>
+              </div>
+            
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px; margin-top: -8px">
+            
+              <span style="text-align: center; font-size: 12px; color: #4B5563;">Mar 3</span>
+            
+              <span style="text-align: center; font-size: 12px; color: #4B5563;">Mié 4</span>
+            
+              <span style="text-align: center; font-size: 12px; color: #4B5563;">Jue 5</span>
+            
+              <span style="text-align: center; font-size: 12px; color: #4B5563;">Vie 6</span>
+            
+              <span style="text-align: center; font-size: 12px; color: #4B5563;">Sáb 7</span>
+            
+              <span style="text-align: center; font-size: 12px; color: #4B5563;">Lun 8</span>
+            
+              <span style="text-align: center; font-size: 12px; font-weight: 700; color: #11161B;">Hoy</span>
+            
+          </div>
+        </section>
+
+        <section style="background: #FFFFFF; border-radius: 20px; padding: 22px; box-shadow: 0 1px 2px rgba(17,22,27,0.06); display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; justify-content: space-between; align-items: center">
+            <h2 style="margin: 0; font-size: 16px; font-weight: 700">Sala de espera en vivo</h2>
+            <a href="05-recepcion-sala-espera.html" style="font-size: 13px; font-weight: 600">Ver todo</a>
+          </div>
+          <div style="display: flex; flex-direction: column">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #EEF2F5"><span style="font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #FDECEA; color: #A8221A">Urgencia</span><span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 600">Kira <span style="font-weight: 400; color: #4B5563">· Pastor alemán · vómitos</span></span><span style="font-size: 13px; color: #4B5563">Dra. Rincón</span><span style="font-size: 13px; font-weight: 600; width: 56px; text-align: right">4 min</span></div>
+            <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #EEF2F5"><span style="font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #FFF3D6; color: #7A4F00">Prioritario</span><span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 600">Michi <span style="font-weight: 400; color: #4B5563">· Siamés · control post-op</span></span><span style="font-size: 13px; color: #4B5563">Dr. Paz</span><span style="font-size: 13px; font-weight: 600; width: 56px; text-align: right">11 min</span></div>
+            <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0"><span style="font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #E4F3FA; color: #2E5577">Normal</span><span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 600">Rocky <span style="font-weight: 400; color: #4B5563">· Mestizo · vacunación</span></span><span style="font-size: 13px; color: #4B5563">Dr. Paz</span><span style="font-size: 13px; font-weight: 600; width: 56px; text-align: right">18 min</span></div>
+          </div>
+        </section>
+      </div>
+
+      <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+        <section style="background: #FFFFFF; border-radius: 20px; padding: 22px; box-shadow: 0 1px 2px rgba(17,22,27,0.06); display: flex; flex-direction: column; gap: 14px">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 700">Agenda de hoy por médico</h2>
+          <div style="display: flex; flex-direction: column; gap: 12px">
+            <div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 13px"><span style="font-weight: 600">Dra. Valeria Rincón</span><span style="color: #4B5563">9 de 12</span></div><div style="height: 8px; border-radius: 999px; background: #F3E9F5"><div style="width: 75%; height: 100%; border-radius: 999px; background: #BC92C3"></div></div></div>
+            <div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 13px"><span style="font-weight: 600">Dr. Andrés Paz</span><span style="color: #4B5563">6 de 8</span></div><div style="height: 8px; border-radius: 999px; background: #E4F3FA"><div style="width: 75%; height: 100%; border-radius: 999px; background: #4A749C"></div></div></div>
+            <div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 13px"><span style="font-weight: 600">Peluquería y spa</span><span style="color: #4B5563">3 de 4</span></div><div style="height: 8px; border-radius: 999px; background: #E3F3F2"><div style="width: 75%; height: 100%; border-radius: 999px; background: #53A5A1"></div></div></div>
+          </div>
+        </section>
+
+        <section style="background: #FFFFFF; border-radius: 20px; padding: 22px; box-shadow: 0 1px 2px rgba(17,22,27,0.06); display: flex; flex-direction: column; gap: 12px">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 700">Alertas de inventario</h2>
+          <div style="display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 14px; background: #FFF8E8"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7A4F00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><div><p style="margin: 0; font-size: 14px; font-weight: 600">Antirrábica · lote RB-2291</p><p style="margin: 2px 0 0; font-size: 12px; color: #5C3B00">Vence en 21 días · 14 dosis</p></div></div>
+          <div style="display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 14px; background: #FFF8E8"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7A4F00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M21 8 12 3 3 8v8l9 5 9-5z"></path></svg><div><p style="margin: 0; font-size: 14px; font-weight: 600">Meloxicam jarabe 1,5 mg</p><p style="margin: 2px 0 0; font-size: 12px; color: #5C3B00">3 unidades · mínimo 5</p></div></div>
+          <a href="#" style="font-size: 13px; font-weight: 600">Ver las 4 alertas</a>
+        </section>
+
+        <section style="background: #E4F3FA; border-radius: 20px; padding: 18px; display: flex; gap: 12px; align-items: center">
+          <span style="width: 40px; height: 40px; flex: none; border-radius: 14px; background: #FFFFFF; color: #2F7A76; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"></path></svg></span>
+          <div><p style="margin: 0; font-size: 14px; font-weight: 600">31 recordatorios en cola</p><p style="margin: 2px 0 0; font-size: 12px; color: #2E5577">Salen hoy de 9:00 a. m. a 7:00 p. m.</p></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

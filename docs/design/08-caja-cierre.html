@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caja — Cierre y arqueo</title>
+<!-- Generado desde docs/design/prototypes/CajaCierre.dc.html (estado inicial, datos ficticios). No editar a mano: regenerar con bake.js. -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Great+Vibes&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4A749C;text-decoration:none}a:hover{color:#2E5577}
+</style>
+<style>body{margin:0;min-height:100vh;display:flex;justify-content:center;align-items:flex-start;padding:24px 0;background:#DCE6EE}body>div{border-radius:36px;box-shadow:0 20px 60px rgba(17,22,27,.18)}</style>
+</head>
+<body>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6FBFE; font-family: Montserrat, sans-serif; color: #11161B; display: flex; flex-direction: column; overflow: hidden">
+
+  <div style="flex: none; padding: 20px 20px 10px; display: flex; align-items: center; gap: 12px">
+    <a href="07-caja-cobro.html" aria-label="Volver a caja" style="width: 48px; height: 48px; border-radius: 16px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(17,22,27,0.06); display: flex; align-items: center; justify-content: center; color: #11161B"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg></a>
+    <div style="flex: 1">
+      <p style="margin: 0; font-size: 20px; font-weight: 700">Cierre de caja</p>
+      <p style="margin: 2px 0 0; font-size: 13px; color: #4B5563">Mariana Pérez · 8:00 a. m. – 2:05 p. m.</p>
+    </div>
+  </div>
+
+  <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 6px 20px 20px; display: flex; flex-direction: column; gap: 16px">
+
+    <div style="background: #11161B; color: #FFFFFF; border-radius: 24px; padding: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+      <div><p style="margin: 0; font-size: 12px; color: #B8C4CF">Ingresos</p><p style="margin: 2px 0 0; font-size: 20px; font-weight: 700">$ 642,00</p><p style="margin: 0; font-size: 12px; color: #BFE6E3">21 facturas</p></div>
+      <div><p style="margin: 0; font-size: 12px; color: #B8C4CF">Egresos</p><p style="margin: 2px 0 0; font-size: 20px; font-weight: 700">$ 45,00</p><p style="margin: 0; font-size: 12px; color: #E2CBE7">2 movimientos</p></div>
+      <div style="grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 12px; display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 13px; color: #B8C4CF">Neto esperado</span><span style="text-align: right"><span style="display: block; font-size: 22px; font-weight: 700">$ 597,00</span><span style="display: block; font-size: 12px; color: #B8C4CF">Bs. 141.202,44 a tasas congeladas</span></span></div>
+    </div>
+
+    <p style="margin: 4px 0 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; color: #4A749C">ARQUEO POR MÉTODO</p>
+
+    <article style="background: #FFFFFF; border: 2px solid #F2DDA6; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <p style="margin: 0; font-size: 15px; font-weight: 700">Efectivo en dólares</p>
+        <span style="font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #FFF3D6; color: #7A4F00; display: flex; align-items: center; gap: 4px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4M12 17h.01"></path></svg>Faltan $ 2,00</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: end">
+        <div><p style="margin: 0; font-size: 12px; color: #4B5563">Esperado</p><p style="margin: 4px 0 0; font-size: 17px; font-weight: 700">$ 197,00</p></div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><label for="cnt-usd" style="font-size: 12px; color: #4B5563">Contado</label><input id="cnt-usd" type="text" inputmode="decimal" value="195,00" style="height: 44px; border: 1.5px solid #4A749C; border-radius: 12px; padding: 0 12px; font-family: Montserrat, sans-serif; font-size: 16px; font-weight: 700; color: #11161B; box-sizing: border-box; width: 100%"></div>
+      </div>
+    </article>
+
+    <article style="background: #FFFFFF; border-radius: 18px; padding: 14px; box-shadow: 0 1px 2px rgba(17,22,27,0.06); display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <p style="margin: 0; font-size: 15px; font-weight: 700">Efectivo en bolívares</p>
+        <span style="font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #E3F3F2; color: #24615E">✓ Cuadra</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: end">
+        <div><p style="margin: 0; font-size: 12px; color: #4B5563">Esperado</p><p style="margin: 4px 0 0; font-size: 17px; font-weight: 700">Bs. 11.826,00</p></div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><label for="cnt-ves" style="font-size: 12px; color: #4B5563">Contado</label><input id="cnt-ves" type="text" inputmode="decimal" value="11.826,00" style="height: 44px; border: 1.5px solid #E1EEF5; border-radius: 12px; padding: 0 12px; font-family: Montserrat, sans-serif; font-size: 16px; font-weight: 700; color: #11161B; box-sizing: border-box; width: 100%"></div>
+      </div>
+    </article>
+
+    <article style="background: #FFFFFF; border-radius: 18px; padding: 14px; box-shadow: 0 1px 2px rgba(17,22,27,0.06); display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <p style="margin: 0; font-size: 15px; font-weight: 700">Punto de venta</p>
+        <span style="font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #E3F3F2; color: #24615E">✓ Cuadra</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #4B5563">Esperado / cierre de lote</span><strong>Bs. 47.304,00</strong></div>
+    </article>
+
+    <article style="background: #FFFFFF; border-radius: 18px; padding: 14px; box-shadow: 0 1px 2px rgba(17,22,27,0.06); display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <p style="margin: 0; font-size: 15px; font-weight: 700">Pago móvil</p>
+        <span style="font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #E3F3F2; color: #24615E">✓ Cuadra</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #4B5563">7 referencias verificadas</span><strong>Bs. 35.478,00</strong></div>
+    </article>
+
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="close-note" style="font-size: 13px; font-weight: 600">Justificación de la diferencia <span style="font-weight: 400; color: #A8221A">(obligatoria)</span></label>
+      <textarea id="close-note" rows="2" style="border: 1.5px solid #E1EEF5; border-radius: 14px; padding: 10px 12px; font-family: Montserrat, sans-serif; font-size: 14px; color: #11161B; resize: none">Vuelto entregado de más en la factura 000398.</textarea>
+    </div>
+  </div>
+
+  <div style="flex: none; padding: 14px 20px 24px; background: #FFFFFF; border-top: 1px solid #E6EEF3; display: flex; flex-direction: column; gap: 8px">
+    <button type="button" style="height: 56px; border: 0; border-radius: 16px; background: #11161B; color: #FFFFFF; font-family: Montserrat, sans-serif; font-size: 16px; font-weight: 700">Cerrar caja</button>
+    <p style="margin: 0; font-size: 12px; color: #4B5563; text-align: center">Una vez cerrada, la caja no acepta más movimientos.</p>
+  </div>
+</div>
+</body>
+</html>

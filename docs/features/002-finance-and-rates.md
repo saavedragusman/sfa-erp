@@ -1,6 +1,6 @@
 # 002 · Permisos financieros y tasa de cambio (BR-02, BR-05)
 
-Rama: `feat/002-finance-and-rates` (apilada sobre `chore/f0-foundations`) · Zona roja: permisos y dinero/tasas (4R en el cierre de cada fase) · Estado: **cerrada el 2026-11-09 (fases 1 a 3 y cierre de F0); falta solo el push y el merge, que decide el humano**
+Rama: `feat/002-finance-and-rates` (apilada sobre `chore/f0-foundations`) · Zona roja: permisos y dinero/tasas (4R en el cierre de cada fase) · Estado: **cerrada el 2026-11-09 (fases 1 a 3 y cierre de F0) y mergeada en `main` por el PR #5 (`e032498`)**
 
 ## 1. Spec
 Pedido del usuario, literal:
@@ -86,7 +86,7 @@ Asunción técnica mía, sin decisión de negocio: en F0, BR-02 entrega catálog
 
 **Cierre de F0**
 - [x] 4.1 `docs/ROADMAP.md`: F0 = BR-01, 02, 05, 56, 57 y F1 suma BR-03 y BR-04. Se registran DEC-12 y DEC-13 en `BUSINESS_RULES.md`.
-- [ ] 4.2 Confirmación humana de F0 (push y merge de las tres ramas apiladas).
+- [x] 4.2 Confirmación humana de F0 (push y merge de las tres ramas apiladas). Hecho: mergeadas en `main` con los PRs #1 (`accb8cf`), #2 (`d26d0b7`) y #5 (`e032498`).
 
 ## 6. Evidencia
 | Fase | Commit | Pruebas | Revisión (`assess`) |
