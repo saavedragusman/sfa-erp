@@ -19,6 +19,9 @@ final class ClinicSettings extends Settings
 
     public ?string $phone;
 
+    /** Warm line printed under the clinic name on public pages. */
+    public ?string $slogan;
+
     /** Public email printed in documents and transactional mail. */
     public ?string $contact_email;
 

@@ -613,6 +613,18 @@ Desviación menor del diseño en la Fase 2: `InvalidServiceException` agrega la 
   `2026_12_09_000100_add_clinic_contact_fields`), ambos opcionales: el pie imprime solo lo que existe y el
   correo de contacto y el sitio se editan en Ajustes con validación de formato.
 
+### 6.9 Pantalla pública de contraseña (`docs/design/form-contrasena.jpeg`)
+
+- `resources/views/auth/owner-password-setup.blade.php` se rehizo según la referencia: barra superior con
+  logo, nombre y «Portal de Tutores», teléfono y ayuda; tarjeta con logo, nombre en Cinzel y lema; campos
+  con íconos, medidor de fuerza y botones de ojo; botón principal; aviso ámbar de enlace vencido; contacto
+  de recepción y pie legal.
+- Consume el contrato de tokens (`resources/css/tokens.css` como entrada de Vite) y las fuentes del
+  parcial `partials/design-tokens`, igual que el panel: la página no usa Tailwind.
+- `ClinicSettings` incorpora `slogan` (opcional, editable en Ajustes); si está vacío no se imprime.
+- La insignia «Tutor registrado» solo aparece cuando el token **y** el correo corresponden a una cuenta de
+  tutor, para no reintroducir el oráculo de cuentas que se corrigió en la Fase 3.
+
 ### 6.6 Notas del cierre de Fase 4 (`assess` high + 4R: `review-3809ee8ebebe3071`)
 
 Corregido en `39ef81e` (con RED observado antes del cambio):

@@ -28,6 +28,7 @@ final class UpdateClinicSettingsAction
         // Direct callers skip the DTO, so a blank optional value is normalized here too.
         $contactEmail = $this->text($data->contactEmail);
         $website = $this->text($data->website);
+        $slogan = $this->text($data->slogan);
 
         Validator::make([
             'name' => $data->name,
@@ -35,15 +36,17 @@ final class UpdateClinicSettingsAction
             'timezone' => $data->timezone,
             'contact_email' => $contactEmail,
             'website' => $website,
+            'slogan' => $slogan,
         ], [
             'name' => ['required', 'string', 'max:255'],
             'primary_color' => ['required', 'regex:/^#[0-9a-fA-F]{6}$/'],
             'timezone' => ['required', Rule::in(DateTimeZone::listIdentifiers())],
             'contact_email' => ['nullable', 'email', 'max:120'],
             'website' => ['nullable', 'url', 'max:120'],
+            'slogan' => ['nullable', 'string', 'max:120'],
         ])->validate();
 
-        return DB::transaction(function () use ($actor, $data, $contactEmail, $website): ClinicSettings {
+        return DB::transaction(function () use ($actor, $data, $contactEmail, $website, $slogan): ClinicSettings {
             $before = $this->snapshot();
 
             $this->settings->name = $data->name;
@@ -53,6 +56,7 @@ final class UpdateClinicSettingsAction
             $this->settings->logo_path = $data->logoPath;
             $this->settings->contact_email = $contactEmail;
             $this->settings->website = $website;
+            $this->settings->slogan = $slogan;
             $this->settings->primary_color = $data->primaryColor;
             $this->settings->timezone = $data->timezone;
             $this->settings->save();

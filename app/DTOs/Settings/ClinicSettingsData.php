@@ -16,6 +16,7 @@ final readonly class ClinicSettingsData
         public ?string $logoPath,
         public ?string $contactEmail = null,
         public ?string $website = null,
+        public ?string $slogan = null,
     ) {}
 
     /**
@@ -35,6 +36,7 @@ final readonly class ClinicSettingsData
             logoPath: $text('logo_path'),
             contactEmail: $text('contact_email'),
             website: $text('website'),
+            slogan: $text('slogan'),
         );
     }
 }

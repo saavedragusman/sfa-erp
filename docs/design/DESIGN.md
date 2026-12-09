@@ -164,6 +164,11 @@ Los importes usan cifras tabulares (`font-variant-numeric: tabular-nums`).
 | 09 | Médico · Consulta | Filament (escritorio) | M4 · F3 | BR-24–26, 28, 29, 66 | `09-consulta-escritorio.html` | 
 | 10 | Médico · Consulta | Filament (móvil) | M4 · F3 | BR-24 | `10-consulta-movil.html` | 
 
+**Páginas públicas de autenticación:** referencia `docs/design/form-contrasena.jpeg`. La página
+`/cuenta/definir-contrasena` sigue ese modelo (barra superior con logo, nombre y «Portal de Tutores»,
+tarjeta con logo, nombre y lema, campos con íconos, medidor de fuerza, aviso ámbar y pie) y consume los
+tokens desde `resources/css/tokens.css`, porque no usa Tailwind.
+
 **Correo transaccional (desde F1):** referencia `docs/design/email.jpeg`. El logotipo de la clínica
 (`docs/design/logo.png`) ya contiene el nombre y el lema, así que el correo **no los repite** debajo del
 logo: saluda con «Bienvenido». Los clientes de correo no soportan variables CSS, así que esos templates

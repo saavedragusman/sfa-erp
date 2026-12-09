@@ -65,6 +65,10 @@ class ManageClinicSettings extends Page
                 TextInput::make('name')->label('Nombre de la clínica')->required()->maxLength(255),
                 TextInput::make('rif')->label('RIF')->maxLength(30),
                 TextInput::make('phone')->label('Teléfono')->tel()->maxLength(30),
+                TextInput::make('slogan')
+                    ->label('Lema')
+                    ->maxLength(120)
+                    ->helperText('Se imprime bajo el nombre en las páginas públicas.'),
                 TextInput::make('contact_email')
                     ->label('Correo de contacto')
                     ->email()

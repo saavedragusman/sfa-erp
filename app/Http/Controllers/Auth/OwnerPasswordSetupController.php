@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Support\Branding\ClinicBranding;
 use Illuminate\Auth\Passwords\PasswordBroker;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -17,9 +18,9 @@ use Illuminate\Validation\Rules\Password as PasswordRule;
 
 /**
  * BR-08: the public, minimal page where a tutor defines the password of their owner account from the
- * emailed link. It uses the dedicated `owners` broker and the app's default password rule
- * (`PasswordPolicy`, through `PasswordRule::defaults()`) and never signs the user in: an owner has no
- * access to the staff panel.
+ * emailed link (design: docs/design/form-contrasena.jpeg). It uses the dedicated `owners` broker and the
+ * app's default password rule (`PasswordPolicy`, through `PasswordRule::defaults()`) and never signs the
+ * user in: an owner has no access to the staff panel.
  *
  * The page only serves accounts that actually belong to a tutor, and every failure answers the same
  * message: a staff reset token is not a voucher here, and the endpoint never confirms whether an
@@ -33,10 +34,22 @@ final class OwnerPasswordSetupController extends Controller
 
     public function show(Request $request, string $token): View
     {
+        $email = (string) $request->query('email', '');
+        $branding = app(ClinicBranding::class);
+        $owner = $this->ownerAccount($email);
+
         return view('auth.owner-password-setup', [
             'token' => $token,
-            'email' => (string) $request->query('email', ''),
+            'email' => $email,
+            // Only a token that really belongs to this tutor earns the "Tutor registrado" badge; an
+            // arbitrary email with an arbitrary token stays neutral, so the page cannot enumerate.
+            'emailConfirmed' => $owner !== null && Password::broker(self::BROKER)->tokenExists($owner, $token),
             'status' => $request->session()->get('status'),
+            'clinicName' => $branding->name(),
+            'clinicSlogan' => $branding->slogan(),
+            'logoUrl' => $branding->logoUrl(),
+            'contactEmail' => $branding->contactEmail(),
+            'phone' => $branding->phone(),
         ]);
     }
 
