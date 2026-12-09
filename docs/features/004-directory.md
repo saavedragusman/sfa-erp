@@ -241,9 +241,11 @@ Todas las migraciones son nuevas (nunca se editan migraciones ya aplicadas en `m
 | `owners` | `owners_document_id_format_check` | formato distinto a `V-`/`E-`/`J-` + dígitos | `23514` |
 | `owners` | `owners_whatsapp_e164_check` | WhatsApp fuera de E.164 | `23514` |
 | `owners` | `owners_full_name_not_blank_check` | `full_name` vacío o solo espacios | `23514` |
-| `owners` | `owners_user_id_foreign` | borrar `user` vinculado o `user_id` inexistente | `23503` |
+| `owners` | `owners_user_id_foreign` | borrar el `user` vinculado (`ON DELETE RESTRICT`) | `23001` |
+| `owners` | `owners_user_id_foreign` | `user_id` inexistente | `23503` |
 | `patients` | `owner_id NOT NULL` | insertar paciente sin `owner_id` | `23502` |
-| `patients` | `patients_owner_id_foreign` | `owner_id` inexistente o borrar `owner` con mascotas (`RESTRICT`) | `23503` |
+| `patients` | `patients_owner_id_foreign` | `owner_id` inexistente | `23503` |
+| `patients` | `patients_owner_id_foreign` | borrar un `owner` con mascotas (`ON DELETE RESTRICT`) | `23001` |
 | `patients` | `patients_microchip_unique` | microchip duplicado (no nulo) | `23505` |
 | `patients` | `patients_microchip_format_check` | microchip que no tiene 15 dígitos numéricos | `23514` |
 | `patients` | `patients_birthdate_not_future_check` | `birthdate > CURRENT_DATE` | `23514` |
@@ -588,6 +590,10 @@ Para reanudar, por este orden:
 Deuda técnica declarada de la Fase 1: la serialización de la guarda de último admin (`pg_advisory_xact_lock`) no tiene un test determinista de dos conexiones porque el arnés usa `RefreshDatabase` transaccional; los tests de las tres guardas y de atomicidad cubren el comportamiento normal.
 
 Desviación menor del diseño en la Fase 2: `InvalidServiceException` agrega la fábrica `malformedPrice()` (además de `negativePrice`, `nonPositiveDuration` y `duplicateName`) para un precio que no es un decimal válido; §4.2 solo enumeraba tres.
+
+### 6.4 Corrección del mapa de SQLSTATE (`RESTRICT` vs `NO ACTION`)
+
+El mapa de §4.1 estaba mal en las filas de FK con `ON DELETE RESTRICT`: PostgreSQL responde `23001` (`restrict_violation`) cuando la fila padre se borra con `RESTRICT`, y `23503` (`foreign_key_violation`) solo con `NO ACTION` o cuando el valor hijo no existe. Como `CONSTITUTION.md` §6 exige `restrict` por defecto en datos clínicos y financieros —y `audit_logs.actor_id` ya lo usa—, el esquema se queda con `RESTRICT` y los tests afirman `23001`. Corregidas las filas `owners_user_id_foreign` y `patients_owner_id_foreign`.
 
 ### 6.2 Notas del cierre de Fase 2 (`assess` medium, sin 4R)
 

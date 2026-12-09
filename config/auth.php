@@ -100,6 +100,14 @@ return [
             'expire' => 60,
             'throttle' => 60,
         ],
+
+        // BR-08: tutors define their password with their own link, valid for 24 hours.
+        'owners' => [
+            'provider' => 'users',
+            'table' => env('AUTH_PASSWORD_RESET_TOKEN_TABLE', 'password_reset_tokens'),
+            'expire' => 1440,
+            'throttle' => 60,
+        ],
     ],
 
     /*
