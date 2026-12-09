@@ -6,11 +6,22 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js'],
+            input: [
+                'resources/css/app.css',
+                'resources/css/filament/vet/theme.css',
+                'resources/js/app.js',
+            ],
             refresh: true,
             fonts: [
                 bunny('Instrument Sans', {
                     weights: [400, 500, 600],
+                }),
+                // DESIGN.md §2.4: Montserrat for the UI, Cinzel only for the clinic name.
+                bunny('Montserrat', {
+                    weights: [400, 500, 600, 700],
+                }),
+                bunny('Cinzel', {
+                    weights: [600, 700],
                 }),
             ],
         }),
