@@ -464,13 +464,13 @@ Ninguna pantalla de `004-directory` tiene prototipo HTML propio en `docs/design/
 ### Fase 1 · Permisos del catálogo y desactivación de personal (`BR-61`, `BR-57`) *(zona roja: permisos, autenticación y auditoría)*
 *Dependencias: aprobación de la Puerta.*
 
-- [ ] **1.1 RED · Permisos y seeder sobre BD vacía (`BR-01`, `BR-07`, `BR-63`):**
+- [x] **1.1 RED · Permisos y seeder sobre BD vacía (`BR-01`, `BR-07`, `BR-63`):**
   - `it('BR-07 seeds owners.create and patients.create to reception, manager and admin')`
   - `it('BR-63 seeds catalog.manage only to admin and manager')`
   - `it('BR-01 db:seed seeds all directory and catalog permissions on an empty database')` (en `DbSeedCommandTest`, sin `beforeEach`)
   - Ajustar `BR-01 grants no staff permission to reception, doctor or owner` en `RolesAndPermissionsSeederTest` para verificar ausencia de permisos `staff.*` sin exigir array vacío.
-- [ ] **1.2 GREEN · `Permission` y `RolesAndPermissionsSeeder`:** agregar los casos en `App\Enums\Permission` y actualizar el mapa en `RolesAndPermissionsSeeder` manteniendo `forgetCachedPermissions()`.
-- [ ] **1.3 RED · Desactivación de personal (`BR-61`, `BR-57`):**
+- [x] **1.2 GREEN · `Permission` y `RolesAndPermissionsSeeder`:** agregar los casos en `App\Enums\Permission` y actualizar el mapa en `RolesAndPermissionsSeeder` manteniendo `forgetCachedPermissions()`.
+- [x] **1.3 RED · Desactivación de personal (`BR-61`, `BR-57`):**
   - `it('BR-61 blocks login and new assignments for deactivated staff')` *(test exacto del catálogo)*
   - `it('BR-61 forbids deactivating staff without staff.manage')`
   - `it('BR-61 forbids manager from deactivating an admin without staff.manage_admins')`
@@ -479,10 +479,10 @@ Ninguna pantalla de `004-directory` tiene prototipo HTML propio en `docs/design/
   - `it('BR-61 preserves user record and audit history without deleting rows')`
   - `it('BR-61 rejects self-deactivation, last active admin and already deactivated staff')`
   - `it('BR-57 audits staff deactivation with before and after values and rolls back on audit failure')`
-- [ ] **1.4 GREEN · Esquema, Auth, Action, Query y UI de `BR-61`:**
+- [x] **1.4 GREEN · Esquema, Auth, Action, Query y UI de `BR-61`:**
   - Migración `add_deactivated_at_to_users_table` (con test de `migrate:rollback` + `migrate`).
   - `User::isActive()`, `scopeActive()`, `canAccessPanel()`, `ActiveEloquentUserProvider` + `config/auth.php`, `UserPolicy::deactivateStaff` (con las 8 habilidades estándar explícitas), `CannotDeactivateStaffException`, `DeactivateStaffMemberAction`, `ActiveStaffQuery`, `AuditActionLabel`, acción `Desactivar` y badge en `StaffResource` + `ResolvesNumericRecord` en `EditStaff`.
-- [ ] **1.5 Cierre Fase 1:** `./vendor/bin/sail artisan test --filter=BR-61` · `./vendor/bin/sail artisan test` · `./vendor/bin/sail composer types:check` · `./vendor/bin/sail pint --test` · commit `feat(staff): deactivate staff members and block access [BR-61]` · `assess` + 4R.
+- [x] **1.5 Cierre Fase 1:** `./vendor/bin/sail artisan test --filter=BR-61` · `./vendor/bin/sail artisan test` · `./vendor/bin/sail composer types:check` · `./vendor/bin/sail pint --test` · commit `feat(staff): deactivate staff members and block access [BR-61]` · `assess` + 4R.
 
 ### Fase 2 · Catálogo base de servicios (`BR-63`) *(depende de Fase 1)*
 - [ ] **2.1 RED · Tabla `services` y constraints PostgreSQL (`BR-63`):**
@@ -560,8 +560,17 @@ Ninguna pantalla de `004-directory` tiene prototipo HTML propio en `docs/design/
 
 | Fase | Test → resultado | Commit | Revisión (`assess` / 4R) |
 |---|---|---|---|
-| 1 · Permisos y `BR-61` | *Pendiente (esperando aprobación de Puerta)* | — | — |
+| 1 · Permisos y `BR-61` | `--filter=BR-61`: 13 passed (55 assertions) · suite: **197 passed / 852 assertions** · `types:check`: 0 errores · `pint --test`: passed | `b11f09f` (fase) + `b47eac4` (corrección de la guarda de último admin) | `assess` = **high** (item 2) → 4R nativa **aprobada**, lineage `review-a589e8d4bf989082`; verificador independiente: **CUMPLE** sin bloqueadores |
 | 2 · Servicios `BR-63` | *Pendiente* | — | — |
 | 3 · Tutores `BR-06`, `BR-08` | *Pendiente* | — | — |
 | 4 · Mascotas, alta rápida y ownership `BR-09`, `BR-07`, `BR-03` | *Pendiente* | — | — |
 | 5 · Pantallas Filament Directorio | *Pendiente* | — | — |
+
+### 6.1 Notas del cierre de Fase 1 (`assess` high + 4R)
+
+Hallazgos **no bloqueantes** de la 4R nativa (`review-a589e8d4bf989082`, lentes `risk` + `reliability`) y su disposición:
+
+- **R1-last-admin-toctou / R3-002 (WARNING, concurrencia):** la guarda de «último admin activo» solo bloqueaba la fila objetivo, así que dos desactivaciones simultáneas de los dos últimos admins podían leer `count = 2` y dejar la clínica sin ningún admin activo. **Corregido en `b47eac4`** con `pg_advisory_xact_lock` transaccional (`CONSTITUTION.md` §2: la concurrencia se resuelve en PostgreSQL). *Deuda declarada:* el arnés de pruebas es transaccional (`RefreshDatabase`), así que la serialización no tiene un test determinista de dos conexiones; los tests de las tres guardas y de atomicidad siguen verdes.
+- **R3-001 (WARNING, falso positivo):** afirmaba que `admin` o `manager` quedaba sin los permisos nuevos. Verificado: `admin` recibe `Permission::cases()` (todos) y `manager` los siete explícitamente; el verificador independiente confirmó la matriz completa contra §4.2.
+- **R3-003 (SUGGESTION, sesiones):** el borrado de sesiones depende del driver `database`; es contractual (`CONSTITUTION.md` §2 prohíbe Redis), no una configuración opcional.
+- **Verificador (advisory):** el caso de rollback por fallo de auditoría no precarga sesiones del segundo objetivo, y `StaffRoles::assertMemberIsStaff` solo rechaza `owner` (un usuario sin roles pasaría; hoy ninguna ruta crea usuarios sin rol). Ambas quedan como deuda menor, no como bloqueo.
