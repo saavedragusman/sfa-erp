@@ -58,6 +58,24 @@
             </p>
         </div>
 
+        {{-- Tarjetas de beneficios: todavía sin enlace, para recordar agregarlo cuando cada módulo exista. --}}
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:20px 24px 0;width:calc(100% - 48px);border-collapse:separate;border-spacing:8px 0;">
+            <tr>
+                <td width="33.33%" valign="top" style="padding:14px 12px;background-color:#e3f3f2;border-radius:12px;text-align:center;">
+                    <p style="margin:0 0 6px;font-size:13px;line-height:18px;font-weight:700;color:#11161b;">Gestión de Citas</p>
+                    <p style="margin:0;font-size:12px;line-height:17px;color:#4b5563;">Programa y consulta tus visitas</p>
+                </td>
+                <td width="33.33%" valign="top" style="padding:14px 12px;background-color:#e3f3f2;border-radius:12px;text-align:center;">
+                    <p style="margin:0 0 6px;font-size:13px;line-height:18px;font-weight:700;color:#11161b;">Historial Médico</p>
+                    <p style="margin:0;font-size:12px;line-height:17px;color:#4b5563;">Expedientes y recetas digitales</p>
+                </td>
+                <td width="33.33%" valign="top" style="padding:14px 12px;background-color:#e3f3f2;border-radius:12px;text-align:center;">
+                    <p style="margin:0 0 6px;font-size:13px;line-height:18px;font-weight:700;color:#11161b;">Carnet Sanitario</p>
+                    <p style="margin:0;font-size:12px;line-height:17px;color:#4b5563;">Control de vacunas de tu mascota</p>
+                </td>
+            </tr>
+        </table>
+
         <div style="padding:20px 24px 0;text-align:center;">
             <p style="margin:0;font-size:13px;line-height:20px;color:#11161b;">
                 Atentamente, El Equipo de {{ $clinicName }}
@@ -66,11 +84,16 @@
 
         {{-- Pie con los datos de la clínica que hoy existen en ClinicSettings. --}}
         <div style="margin-top:20px;padding:20px 24px 24px;background-color:#eef2f5;text-align:center;">
-            @if ($address !== null || $phone !== null)
+            @if ($address !== null || $phone !== null || $contactEmail !== null || $website !== null)
                 <p style="margin:0 0 8px;font-size:12px;line-height:18px;color:#4b5563;">
                     @if ($address !== null){{ $address }}@endif
                     @if ($address !== null && $phone !== null) &nbsp;|&nbsp; @endif
                     @if ($phone !== null){{ $phone }}@endif
+                </p>
+                <p style="margin:0 0 8px;font-size:12px;line-height:18px;color:#4b5563;">
+                    @if ($contactEmail !== null){{ $contactEmail }}@endif
+                    @if ($contactEmail !== null && $website !== null) &nbsp;|&nbsp; @endif
+                    @if ($website !== null){{ $website }}@endif
                 </p>
             @endif
 

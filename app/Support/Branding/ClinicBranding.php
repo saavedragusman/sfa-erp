@@ -37,6 +37,16 @@ final class ClinicBranding
         return $this->read(fn (ClinicSettings $s): ?string => $s->phone, null);
     }
 
+    public function contactEmail(): ?string
+    {
+        return $this->read(fn (ClinicSettings $s): ?string => $s->contact_email, null);
+    }
+
+    public function website(): ?string
+    {
+        return $this->read(fn (ClinicSettings $s): ?string => $s->website, null);
+    }
+
     public function logoUrl(): ?string
     {
         $path = $this->read(fn (ClinicSettings $s): ?string => $s->logo_path, null);

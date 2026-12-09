@@ -25,17 +25,25 @@ final class UpdateClinicSettingsAction
     {
         Gate::forUser($actor)->authorize('manage', ClinicSettings::class);
 
+        // Direct callers skip the DTO, so a blank optional value is normalized here too.
+        $contactEmail = $this->text($data->contactEmail);
+        $website = $this->text($data->website);
+
         Validator::make([
             'name' => $data->name,
             'primary_color' => $data->primaryColor,
             'timezone' => $data->timezone,
+            'contact_email' => $contactEmail,
+            'website' => $website,
         ], [
             'name' => ['required', 'string', 'max:255'],
             'primary_color' => ['required', 'regex:/^#[0-9a-fA-F]{6}$/'],
             'timezone' => ['required', Rule::in(DateTimeZone::listIdentifiers())],
+            'contact_email' => ['nullable', 'email', 'max:120'],
+            'website' => ['nullable', 'url', 'max:120'],
         ])->validate();
 
-        return DB::transaction(function () use ($actor, $data): ClinicSettings {
+        return DB::transaction(function () use ($actor, $data, $contactEmail, $website): ClinicSettings {
             $before = $this->snapshot();
 
             $this->settings->name = $data->name;
@@ -43,6 +51,8 @@ final class UpdateClinicSettingsAction
             $this->settings->address = $data->address;
             $this->settings->phone = $data->phone;
             $this->settings->logo_path = $data->logoPath;
+            $this->settings->contact_email = $contactEmail;
+            $this->settings->website = $website;
             $this->settings->primary_color = $data->primaryColor;
             $this->settings->timezone = $data->timezone;
             $this->settings->save();
@@ -51,6 +61,13 @@ final class UpdateClinicSettingsAction
 
             return $this->settings;
         });
+    }
+
+    private function text(?string $value): ?string
+    {
+        $trimmed = trim((string) $value);
+
+        return $trimmed === '' ? null : $trimmed;
     }
 
     /**

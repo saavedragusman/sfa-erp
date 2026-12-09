@@ -22,6 +22,8 @@ beforeEach(function () {
     $settings->phone = '+58 424 256 0089';
     $settings->primary_color = '#4A749C';
     $settings->logo_path = 'clinic/logo.png';
+    $settings->contact_email = 'contacto@vetsanfranciscodeasis.com';
+    $settings->website = 'https://vetsanfranciscodeasis.com';
     $settings->save();
 });
 
@@ -50,6 +52,11 @@ it('BR-08 sends the activation mail with the clinic design', function () {
             && str_contains($html, '#4A749C')
             && str_contains($html, 'clinic/logo.png')
             && str_contains($html, 'Av. 16, Sector Delicias, Maracaibo, Zulia')
+            && str_contains($html, 'contacto@vetsanfranciscodeasis.com')
+            && str_contains($html, 'https://vetsanfranciscodeasis.com')
+            && str_contains($html, 'Gestión de Citas')
+            && str_contains($html, 'Historial Médico')
+            && str_contains($html, 'Carnet Sanitario')
             && ! str_contains($html, 'Manos que sanan');
     });
 });

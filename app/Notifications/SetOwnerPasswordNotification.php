@@ -44,6 +44,8 @@ final class SetOwnerPasswordNotification extends Notification implements ShouldQ
             'primaryColor' => $branding->primaryColor(),
             'address' => $branding->address(),
             'phone' => $branding->phone(),
+            'contactEmail' => $branding->contactEmail(),
+            'website' => $branding->website(),
             'actionUrl' => route('owner.password.reset', [
                 'token' => $this->token,
                 'email' => $notifiable->getEmailForPasswordReset(),

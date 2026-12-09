@@ -168,8 +168,9 @@ Los importes usan cifras tabulares (`font-variant-numeric: tabular-nums`).
 (`docs/design/logo.png`) ya contiene el nombre y el lema, así que el correo **no los repite** debajo del
 logo: saluda con «Bienvenido». Los clientes de correo no soportan variables CSS, así que esos templates
 interpolan los valores de `ClinicSettings` (color primario, logo, dirección, teléfono) con estilos inline,
-tomando las formas y los colores de §2 y §4. Los módulos que aún no existen (citas, historial, carnet) no
-se anuncian en el correo.
+tomando las formas y los colores de §2 y §4. Las tarjetas de beneficios (citas, historial, carnet) se
+muestran **sin enlace** hasta que el módulo exista: es más fácil agregar el `href` después que recordar
+que faltaba la tarjeta.
 
 **Pantallas administrativas sin prototipo:** toda pantalla CRUD de Filament que no figure en esta tabla (Directorio de tutores y mascotas, Personal, Visor de auditoría, Catálogo de servicios/productos, Inventario, INSAI y Nómina) utiliza el **layout estándar de Filament 5 estilizado con el tema del panel (§2 y §4)**. No se construyen vistas Livewire artesanales innecesarias.
 

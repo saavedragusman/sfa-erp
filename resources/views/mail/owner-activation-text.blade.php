@@ -13,3 +13,6 @@ Este es un correo automático, por favor no respondas a este mensaje.
 @if ($address !== null || $phone !== null)
 {{ $address ?? '' }}@if ($address !== null && $phone !== null) | @endif{{ $phone ?? '' }}
 @endif
+@if ($contactEmail !== null || $website !== null)
+{{ $contactEmail ?? '' }}@if ($contactEmail !== null && $website !== null) | @endif{{ $website ?? '' }}
+@endif

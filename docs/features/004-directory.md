@@ -605,10 +605,13 @@ Desviación menor del diseño en la Fase 2: `InvalidServiceException` agrega la 
   héroe con el botón, aviso de expiración de 24 h, URL de respaldo y pie con dirección y teléfono.
 - Los valores salen de `ClinicSettings` a través de `ClinicBranding` (se agregaron `address()` y `phone()`),
   así que la clínica cambia su correo sin tocar código.
-- **Pendiente de decisión:** las tres tarjetas de beneficios de la referencia (Gestión de Citas, Historial
-  Médico, Carnet Sanitario) se omitieron porque anuncian módulos que todavía no existen (F2b y F3). También
-  falta agregar correo de contacto y sitio web a `ClinicSettings` si se quiere el pie completo de la
-  referencia.
+- Las tres tarjetas de beneficios de la referencia (Gestión de Citas, Historial Médico, Carnet Sanitario) se
+  muestran **sin enlace**: decisión del humano (2026-12-09), porque agregar el `href` cuando exista el módulo
+  es más simple que recordar que faltaba la tarjeta. Sin íconos, porque los clientes de correo no renderizan
+  SVG de forma confiable.
+- `ClinicSettings` incorpora `contact_email` y `website` (migración de settings
+  `2026_12_09_000100_add_clinic_contact_fields`), ambos opcionales: el pie imprime solo lo que existe y el
+  correo de contacto y el sitio se editan en Ajustes con validación de formato.
 
 ### 6.6 Notas del cierre de Fase 4 (`assess` high + 4R: `review-3809ee8ebebe3071`)
 

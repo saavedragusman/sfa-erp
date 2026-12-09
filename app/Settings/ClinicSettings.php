@@ -19,6 +19,12 @@ final class ClinicSettings extends Settings
 
     public ?string $phone;
 
+    /** Public email printed in documents and transactional mail. */
+    public ?string $contact_email;
+
+    /** Clinic website, printed in documents and transactional mail. */
+    public ?string $website;
+
     /** Path on the public disk, or null to show the clinic name instead of a logo. */
     public ?string $logo_path;
 
