@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Notifications;
 
+use App\Support\Branding\ClinicBranding;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Auth\CanResetPassword;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -35,16 +36,24 @@ final class SetOwnerPasswordNotification extends Notification implements ShouldQ
 
     public function toMail(CanResetPassword $notifiable): MailMessage
     {
-        $hours = intdiv((int) config('auth.passwords.owners.expire'), 60);
+        $branding = app(ClinicBranding::class);
 
-        return (new MailMessage)
-            ->subject('Define tu contraseña')
-            ->line('Se creó tu cuenta de tutor en el sistema de la clínica.')
-            ->line('Define tu contraseña con el botón de abajo para entrar a tu cuenta.')
-            ->action('Definir contraseña', route('owner.password.reset', [
+        $data = [
+            'clinicName' => $branding->name(),
+            'logoUrl' => $branding->logoUrl(),
+            'primaryColor' => $branding->primaryColor(),
+            'address' => $branding->address(),
+            'phone' => $branding->phone(),
+            'actionUrl' => route('owner.password.reset', [
                 'token' => $this->token,
                 'email' => $notifiable->getEmailForPasswordReset(),
-            ]))
-            ->line("El enlace expira en {$hours} horas.");
+            ]),
+            'expiresInHours' => intdiv((int) config('auth.passwords.owners.expire'), 60),
+        ];
+
+        return (new MailMessage)
+            ->subject("Activa tu cuenta de Tutor — {$data['clinicName']}")
+            ->view('mail.owner-activation', $data)
+            ->text('mail.owner-activation-text', $data);
     }
 }

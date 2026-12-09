@@ -598,6 +598,18 @@ Desviación menor del diseño en la Fase 2: `InvalidServiceException` agrega la 
 - `DuplicateOwnerException` y `DuplicateMicrochipException` comparten el mensaje «Ya existe un registro con ese dato.» porque las excepciones no exponen un motivo; distinguir documento de correo requiere exponerlo, y queda para cuando la UI necesite ese detalle.
 - El relation manager muestra las mascotas con la misma `PatientPolicy` que `PatientResource`: no hay regla propia, porque la Policy es la autoridad.
 
+### 6.8 Correo de activación del tutor (`docs/design/email.jpeg`)
+
+- El template `resources/views/mail/owner-activation.blade.php` (+ versión de texto) sigue la referencia:
+  logo de la clínica, saludo «Bienvenido» (el logo ya trae nombre y lema, así que no se repiten), tarjeta
+  héroe con el botón, aviso de expiración de 24 h, URL de respaldo y pie con dirección y teléfono.
+- Los valores salen de `ClinicSettings` a través de `ClinicBranding` (se agregaron `address()` y `phone()`),
+  así que la clínica cambia su correo sin tocar código.
+- **Pendiente de decisión:** las tres tarjetas de beneficios de la referencia (Gestión de Citas, Historial
+  Médico, Carnet Sanitario) se omitieron porque anuncian módulos que todavía no existen (F2b y F3). También
+  falta agregar correo de contacto y sitio web a `ClinicSettings` si se quiere el pie completo de la
+  referencia.
+
 ### 6.6 Notas del cierre de Fase 4 (`assess` high + 4R: `review-3809ee8ebebe3071`)
 
 Corregido en `39ef81e` (con RED observado antes del cambio):

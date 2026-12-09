@@ -164,6 +164,13 @@ Los importes usan cifras tabulares (`font-variant-numeric: tabular-nums`).
 | 09 | Médico · Consulta | Filament (escritorio) | M4 · F3 | BR-24–26, 28, 29, 66 | `09-consulta-escritorio.html` | 
 | 10 | Médico · Consulta | Filament (móvil) | M4 · F3 | BR-24 | `10-consulta-movil.html` | 
 
+**Correo transaccional (desde F1):** referencia `docs/design/email.jpeg`. El logotipo de la clínica
+(`docs/design/logo.png`) ya contiene el nombre y el lema, así que el correo **no los repite** debajo del
+logo: saluda con «Bienvenido». Los clientes de correo no soportan variables CSS, así que esos templates
+interpolan los valores de `ClinicSettings` (color primario, logo, dirección, teléfono) con estilos inline,
+tomando las formas y los colores de §2 y §4. Los módulos que aún no existen (citas, historial, carnet) no
+se anuncian en el correo.
+
 **Pantallas administrativas sin prototipo:** toda pantalla CRUD de Filament que no figure en esta tabla (Directorio de tutores y mascotas, Personal, Visor de auditoría, Catálogo de servicios/productos, Inventario, INSAI y Nómina) utiliza el **layout estándar de Filament 5 estilizado con el tema del panel (§2 y §4)**. No se construyen vistas Livewire artesanales innecesarias.
 
 **Dónde mirar y cómo leer un prototipo:** abre `docs/design/index.html` para navegar las 10 pantallas estáticas con datos de ejemplo. Cada `.html` es referencia visual con estilos inline para medir espaciados, jerarquía, copy y colores; **no se copia el markup literal** al código, sino que se reimplementa como componentes Vue o vistas de Filament usando los tokens de §2.
