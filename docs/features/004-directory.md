@@ -507,13 +507,13 @@ Ninguna pantalla de `004-directory` tiene prototipo HTML propio en `docs/design/
 - [x] **2.5 Cierre Fase 2:** `./vendor/bin/sail artisan test --filter=BR-63` · `./vendor/bin/sail artisan test` · `./vendor/bin/sail composer types:check` · `./vendor/bin/sail pint --test` · commit `feat(catalog): add base veterinary services catalog [BR-63]` · `assess`.
 
 ### Fase 3 · Tutores y aprovisionamiento de cuenta post-commit (`BR-06`, `BR-08`) *(zona roja: autenticación y correo post-commit; depende de Fase 1)*
-- [ ] **3.1 RED · Tabla `owners` y constraints PostgreSQL (`BR-06`):**
+- [x] **3.1 RED · Tabla `owners` y constraints PostgreSQL (`BR-06`):**
   - `it('BR-06 rejects duplicate normalized document_id at database level')` *(SQLSTATE `23505`)*
   - `it('BR-06 rejects duplicate email case-insensitively via citext')` *(SQLSTATE `23505`)*
   - `it('BR-06 allows multiple owners without email')`
   - `it('BR-06 rejects malformed document_id and non-E.164 whatsapp at database level')` *(SQLSTATE `23514`)*
   - `it('BR-06 restricts deleting a user linked to an owner')` *(SQLSTATE `23503`)*
-- [ ] **3.2 RED · `RegisterOwnerAction`, `UpdateOwnerAction` y `BR-08`:**
+- [x] **3.2 RED · `RegisterOwnerAction`, `UpdateOwnerAction` y `BR-08`:**
   - `it('BR-06 rejects a second owner with the same document id')` *(test exacto del catálogo)*
   - `it('BR-06 normalizes Venezuelan document id and validates E.164 whatsapp')`
   - `it('BR-06 rejects owner email that collides with an existing owner or staff user')`
@@ -522,8 +522,8 @@ Ninguna pantalla de `004-directory` tiene prototipo HTML propio en `docs/design/
   - `it('BR-08 does not send set-password link when transaction rolls back')`
   - `it('BR-08 creates owner without user account when email is omitted')`
   - `it('BR-08 lets an owner set their password via the emailed link without granting vet panel access')`
-- [ ] **3.3 GREEN · Migración `owners`, normalizadores, `Owner`, `OwnerData`, `OwnerPolicy`, excepciones `BR-06`, `RegisterOwnerAction`, `UpdateOwnerAction`, `SetOwnerPasswordNotification`, broker `owners` y ruta `owner.password.reset`.**
-- [ ] **3.4 Cierre Fase 3:** `./vendor/bin/sail artisan test --filter="BR-06|BR-08"` · `./vendor/bin/sail artisan test` · `./vendor/bin/sail composer types:check` · `./vendor/bin/sail pint --test` · commit `feat(directory): register owners with post-commit account setup [BR-06][BR-08]` · `assess` + 4R.
+- [x] **3.3 GREEN · Migración `owners`, normalizadores, `Owner`, `OwnerData`, `OwnerPolicy`, excepciones `BR-06`, `RegisterOwnerAction`, `UpdateOwnerAction`, `SetOwnerPasswordNotification`, broker `owners` y ruta `owner.password.reset`.**
+- [x] **3.4 Cierre Fase 3:** `./vendor/bin/sail artisan test --filter="BR-06|BR-08"` · `./vendor/bin/sail artisan test` · `./vendor/bin/sail composer types:check` · `./vendor/bin/sail pint --test` · commit `feat(directory): register owners with post-commit account setup [BR-06][BR-08]` · `assess` + 4R.
 
 ### Fase 4 · Mascotas, alta rápida atómica y ownership (`BR-09`, `BR-07`, `BR-03`) *(zona roja: permisos y ownership; depende de Fase 3)*
 - [ ] **4.1 RED · Tabla `patients` y constraints PostgreSQL (`BR-09`):**
@@ -564,7 +564,7 @@ Ninguna pantalla de `004-directory` tiene prototipo HTML propio en `docs/design/
 |---|---|---|---|
 | 1 · Permisos y `BR-61` | `--filter=BR-61`: 13 passed (55 assertions) · suite: **197 passed / 852 assertions** · `types:check`: 0 errores · `pint --test`: passed | `b11f09f` (fase) + `b47eac4` (corrección de la guarda de último admin) | `assess` = **high** (item 2) → 4R nativa **aprobada**, lineage `review-a589e8d4bf989082`; verificador independiente: **CUMPLE** sin bloqueadores |
 | 2 · Servicios `BR-63` | `--filter=BR-63`: 35 passed (87 assertions) · suite: **231 passed / 934 assertions** · `types:check`: 0 errores · `pint --test`: passed | `b20e070` | `assess` = **medium**, `reviewDue: false` (fuera de zona roja, sin 4R) |
-| 3 · Tutores `BR-06`, `BR-08` | *Pendiente* | — | — |
+| 3 · Tutores `BR-06`, `BR-08` | `--filter="BR-06\|BR-08"`: 35 passed (89 assertions) · suite: **266 passed / 1023 assertions** · `types:check`: 0 errores · `pint --test`: passed | `f2e2977` (fase) + `0c3ca3d` (endurecimiento del enlace y validaciones) | `assess` = **high** (item 2) → 4R nativa **aprobada**, lineage `review-c5ed732b5bf6b092`; verificador independiente: **PASS** con B1/B2 y avisos A1/A2, todos corregidos en `0c3ca3d` |
 | 4 · Mascotas, alta rápida y ownership `BR-09`, `BR-07`, `BR-03` | *Pendiente* | — | — |
 | 5 · Pantallas Filament Directorio | *Pendiente* | — | — |
 
@@ -590,6 +590,22 @@ Para reanudar, por este orden:
 Deuda técnica declarada de la Fase 1: la serialización de la guarda de último admin (`pg_advisory_xact_lock`) no tiene un test determinista de dos conexiones porque el arnés usa `RefreshDatabase` transaccional; los tests de las tres guardas y de atomicidad cubren el comportamiento normal.
 
 Desviación menor del diseño en la Fase 2: `InvalidServiceException` agrega la fábrica `malformedPrice()` (además de `negativePrice`, `nonPositiveDuration` y `duplicateName`) para un precio que no es un decimal válido; §4.2 solo enumeraba tres.
+
+### 6.5 Notas del cierre de Fase 3 (`assess` high + 4R: `review-c5ed732b5bf6b092`)
+
+Corregido en `0c3ca3d` (los tres con RED observado contra el código anterior de la fase):
+
+- **R1-001 (broker compartido):** la ruta pública solo sirve cuentas con fila `owners`, así que un token de personal ya no es canjeable ahí y su ventana de 24 h no extiende el enlace de 60 min del panel.
+- **R1-002 (oráculo de cuentas) + R1-003 (sin límite):** un único mensaje de error para todo fallo y `throttle:6,1` en el POST público.
+- **R3-001 (RIF):** el normalizador acepta el dígito de control que el propio §4.2 documenta (`j-12345678-9` → `J-123456789`).
+- **R3-002 (lazy load):** la edición lee la cuenta con la fila bloqueada (`with('user')` + `lockForUpdate`).
+- **R3-003 (forma del fallo):** `full_name` vacío y email malformado ahora lanzan `InvalidOwnerDataException` (RULE `BR-06`) antes de tocar la base de datos; la columna `citext` no valida formato por sí sola.
+
+Deuda declarada, no bloqueante:
+
+- **R2-001:** la provisión de cuenta (usuario + rol + token + notificación post-commit) está duplicada en `RegisterOwnerAction` y `UpdateOwnerAction`. Extraerla cuando la F2b toque el portal, para no mover código dos veces.
+- **R4-postcommit-link-no-recovery:** el enlace es *fire-and-forget* tras el commit; si el envío falla, el tutor queda con una cuenta sin contraseña conocida y no hay reenvío. El reenvío pertenece a F2b (portal del tutor); hoy la clínica lo resuelve reeditando el correo o por base de datos.
+- **R2-004:** los helpers globales de Pest de `tests/Feature/Directory/` pueden colisionar con los de otro archivo si alguien repite el nombre.
 
 ### 6.4 Corrección del mapa de SQLSTATE (`RESTRICT` vs `NO ACTION`)
 
