@@ -374,8 +374,7 @@
     </main>
 
     <footer class="footer">
-        <p style="margin:0 0 2px;">&copy; {{ now()->year }} {{ $clinicName }}. Todos los derechos reservados.</p>
-        <p style="margin:0;">Clínica Veterinaria Integral · San Francisco de Asís</p>
+        <p style="margin:0;">&copy; {{ now()->year }} {{ $clinicName }}. Todos los derechos reservados.</p>
     </footer>
 </div>
 
