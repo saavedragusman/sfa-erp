@@ -485,24 +485,24 @@ Ninguna pantalla de `004-directory` tiene prototipo HTML propio en `docs/design/
 - [x] **1.5 Cierre Fase 1:** `./vendor/bin/sail artisan test --filter=BR-61` · `./vendor/bin/sail artisan test` · `./vendor/bin/sail composer types:check` · `./vendor/bin/sail pint --test` · commit `feat(staff): deactivate staff members and block access [BR-61]` · `assess` + 4R.
 
 ### Fase 2 · Catálogo base de servicios (`BR-63`) *(depende de Fase 1)*
-- [ ] **2.1 RED · Tabla `services` y constraints PostgreSQL (`BR-63`):**
+- [x] **2.1 RED · Tabla `services` y constraints PostgreSQL (`BR-63`):**
   - `it('BR-63 rejects negative price_usd at database level')` *(SQLSTATE `23514`)*
   - `it('BR-63 rejects non-positive duration_minutes at database level')` *(SQLSTATE `23514`)*
   - `it('BR-63 rejects unknown service category at database level')` *(SQLSTATE `23514`)*
   - `it('BR-63 rejects duplicate active service name case-insensitively')` *(SQLSTATE `23505`)*
   - `it('BR-63 allows reusing a service name after soft-deleting the previous one')`
-- [ ] **2.2 RED · Action, Policy y Query de servicios (`BR-63`):**
+- [x] **2.2 RED · Action, Policy y Query de servicios (`BR-63`):**
   - `it('BR-63 rejects service with non-positive duration or negative price')` *(test exacto del catálogo)*
   - `it('BR-63 forbids managing services without catalog.manage')`
   - `it('BR-63 stores price_usd with brick/math scale 2 and zero price allowed')`
   - `it('BR-63 soft-deletes and restores a service without force deleting history')`
   - `it('BR-63 excludes soft-deleted services from ActiveServicesQuery')`
-- [ ] **2.3 GREEN · Migración, `ServiceCategory`, `Service`, `ServiceData`, `ServicePolicy`, `InvalidServiceException`, `UpsertServiceAction`, `DeactivateServiceAction`, `RestoreServiceAction`, `ActiveServicesQuery`.**
-- [ ] **2.4 RED + GREEN · Pantalla `ServiceResource` (`BR-63`):**
+- [x] **2.3 GREEN · Migración, `ServiceCategory`, `Service`, `ServiceData`, `ServicePolicy`, `InvalidServiceException`, `UpsertServiceAction`, `DeactivateServiceAction`, `RestoreServiceAction`, `ActiveServicesQuery`.**
+- [x] **2.4 RED + GREEN · Pantalla `ServiceResource` (`BR-63`):**
   - `it('BR-63 exposes services screen only to users with catalog.manage')` (200/403 HTTP)
   - `it('BR-63 returns 404 for non-numeric service record keys')`
   - `it('BR-63 creates, edits and archives a service through Filament using the Actions')`
-- [ ] **2.5 Cierre Fase 2:** `./vendor/bin/sail artisan test --filter=BR-63` · `./vendor/bin/sail artisan test` · `./vendor/bin/sail composer types:check` · `./vendor/bin/sail pint --test` · commit `feat(catalog): add base veterinary services catalog [BR-63]` · `assess`.
+- [x] **2.5 Cierre Fase 2:** `./vendor/bin/sail artisan test --filter=BR-63` · `./vendor/bin/sail artisan test` · `./vendor/bin/sail composer types:check` · `./vendor/bin/sail pint --test` · commit `feat(catalog): add base veterinary services catalog [BR-63]` · `assess`.
 
 ### Fase 3 · Tutores y aprovisionamiento de cuenta post-commit (`BR-06`, `BR-08`) *(zona roja: autenticación y correo post-commit; depende de Fase 1)*
 - [ ] **3.1 RED · Tabla `owners` y constraints PostgreSQL (`BR-06`):**
@@ -561,10 +561,14 @@ Ninguna pantalla de `004-directory` tiene prototipo HTML propio en `docs/design/
 | Fase | Test → resultado | Commit | Revisión (`assess` / 4R) |
 |---|---|---|---|
 | 1 · Permisos y `BR-61` | `--filter=BR-61`: 13 passed (55 assertions) · suite: **197 passed / 852 assertions** · `types:check`: 0 errores · `pint --test`: passed | `b11f09f` (fase) + `b47eac4` (corrección de la guarda de último admin) | `assess` = **high** (item 2) → 4R nativa **aprobada**, lineage `review-a589e8d4bf989082`; verificador independiente: **CUMPLE** sin bloqueadores |
-| 2 · Servicios `BR-63` | *Pendiente* | — | — |
+| 2 · Servicios `BR-63` | `--filter=BR-63`: 35 passed (87 assertions) · suite: **231 passed / 934 assertions** · `types:check`: 0 errores · `pint --test`: passed | `b20e070` | `assess` = **medium**, `reviewDue: false` (fuera de zona roja, sin 4R) |
 | 3 · Tutores `BR-06`, `BR-08` | *Pendiente* | — | — |
 | 4 · Mascotas, alta rápida y ownership `BR-09`, `BR-07`, `BR-03` | *Pendiente* | — | — |
 | 5 · Pantallas Filament Directorio | *Pendiente* | — | — |
+
+### 6.3 Forma de entrega al publicar
+
+La rama `feat/004-directory` supera las 2.400 líneas autoradas repartidas en commits de fase de ~400–800 líneas; al abrir el PR conviene cortarla en slices de revisión por fase (1 · personal, 2 · servicios, 3 · tutores, 4 · mascotas, 5 · pantallas) en vez de un diff único. Ver `chained-pr`.
 
 ### 6.0 Pausa del 2026-12-08 (reanudación)
 
@@ -584,6 +588,11 @@ Para reanudar, por este orden:
 Deuda técnica declarada de la Fase 1: la serialización de la guarda de último admin (`pg_advisory_xact_lock`) no tiene un test determinista de dos conexiones porque el arnés usa `RefreshDatabase` transaccional; los tests de las tres guardas y de atomicidad cubren el comportamiento normal.
 
 Desviación menor del diseño en la Fase 2: `InvalidServiceException` agrega la fábrica `malformedPrice()` (además de `negativePrice`, `nonPositiveDuration` y `duplicateName`) para un precio que no es un decimal válido; §4.2 solo enumeraba tres.
+
+### 6.2 Notas del cierre de Fase 2 (`assess` medium, sin 4R)
+
+- La Fase 2 no es zona roja según el encabezado de este documento (permisos, autenticación/sesiones, auditoría y correo post-commit), así que `assess` = `medium` con `reviewDue: false` no dispara 4R. El precio queda blindado igualmente por `numeric(14,2)` + `brick/math` y por los `CHECK` de la tabla.
+- El GREEN lo redactó un worker en segundo plano y se cortó por un `ECONNRESET`; al retomar revisé los 20 archivos del diff y corregí dos desvíos: `ActiveServicesQuery` ordenaba `category` descendente (el diseño fija `category, name` ascendente) y el formulario aceptaba un precio negativo que la Action rechazaba después.
 
 ### 6.1 Notas del cierre de Fase 1 (`assess` high + 4R)
 
