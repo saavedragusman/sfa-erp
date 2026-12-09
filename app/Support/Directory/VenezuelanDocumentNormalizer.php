@@ -9,20 +9,27 @@ use App\Exceptions\Domain\InvalidDocumentIdException;
 /**
  * BR-06: the document id of an owner is stored in a single canonical form (`V-12345678`), so the same
  * person typed as `v-12.345.678` is recognised as a duplicate instead of creating a second owner.
+ *
+ * A RIF check digit is part of the same number: `j-12345678-9` is stored as `J-123456789`, exactly as
+ * the feature document specifies.
  */
 final class VenezuelanDocumentNormalizer
 {
-    private const PATTERN = '/^[VEJ]-[0-9]+$/';
-
     public function normalize(string $raw): string
     {
         $cleaned = mb_strtoupper(str_replace([' ', '.'], '', trim($raw)));
 
-        if (preg_match(self::PATTERN, $cleaned) !== 1) {
+        if (preg_match('/^([VEJ])-(.+)$/', $cleaned, $matches) !== 1) {
             throw InvalidDocumentIdException::forValue($raw);
         }
 
-        return $cleaned;
+        $digits = (string) preg_replace('/\D/', '', $matches[2]);
+
+        if ($digits === '') {
+            throw InvalidDocumentIdException::forValue($raw);
+        }
+
+        return $matches[1].'-'.$digits;
     }
 
     /**

@@ -13,5 +13,7 @@ Route::get('/', function () {
 Route::get('/cuenta/definir-contrasena/{token}', [OwnerPasswordSetupController::class, 'show'])
     ->name('owner.password.reset');
 
+// The public form is unauthenticated, so it is throttled like any other password endpoint.
 Route::post('/cuenta/definir-contrasena', [OwnerPasswordSetupController::class, 'store'])
+    ->middleware('throttle:6,1')
     ->name('owner.password.update');

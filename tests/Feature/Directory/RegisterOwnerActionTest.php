@@ -9,6 +9,7 @@ use App\Enums\RoleName;
 use App\Exceptions\Domain\CannotRemoveOwnerEmailException;
 use App\Exceptions\Domain\DuplicateOwnerException;
 use App\Exceptions\Domain\InvalidDocumentIdException;
+use App\Exceptions\Domain\InvalidOwnerDataException;
 use App\Exceptions\Domain\InvalidWhatsAppNumberException;
 use App\Models\Owner;
 use App\Models\User;
@@ -19,6 +20,7 @@ use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Password;
 
 require_once dirname(__DIR__).'/Settings/StaffTestHelpers.php';
 
@@ -187,6 +189,76 @@ it('BR-08 lets an owner set their password via the emailed link without granting
 
     expect(Hash::check('nueva-clave-123', (string) $user?->fresh()?->password))->toBeTrue()
         ->and($user?->fresh()?->canAccessPanel(Panel::make()->id(VetPanelProvider::ID)))->toBeFalse();
+});
+
+it('BR-06 normalizes a RIF check digit into the document id', function () {
+    $admin = userWithRole(RoleName::Admin);
+
+    $owner = app(RegisterOwnerAction::class)->execute($admin, ownerData(documentId: 'j-12345678-9'));
+
+    expect($owner->document_id)->toBe('J-123456789');
+});
+
+it('BR-06 rejects a blank full name and a malformed email before touching the database', function () {
+    $admin = userWithRole(RoleName::Admin);
+    $action = app(RegisterOwnerAction::class);
+
+    expect(fn () => $action->execute($admin, ownerData(fullName: '   ')))
+        ->toThrow(InvalidOwnerDataException::class)
+        ->and(fn () => $action->execute($admin, ownerData(documentId: 'V-22222222', email: 'no-es-un-correo')))
+        ->toThrow(InvalidOwnerDataException::class);
+
+    expect(Owner::count())->toBe(0)
+        ->and(InvalidOwnerDataException::RULE)->toBe('BR-06');
+});
+
+it('BR-08 refuses a staff reset token on the public owner page', function () {
+    $staff = userWithRole(RoleName::Doctor);
+    $staffToken = Password::broker()->createToken($staff);
+    $before = (string) $staff->fresh()?->password;
+
+    $this->post('/cuenta/definir-contrasena', [
+        'token' => $staffToken,
+        'email' => $staff->email,
+        'password' => 'intento-de-toma-123',
+        'password_confirmation' => 'intento-de-toma-123',
+    ])->assertRedirect();
+
+    expect((string) $staff->fresh()?->password)->toBe($before)
+        ->and(Hash::check('intento-de-toma-123', (string) $staff->fresh()?->password))->toBeFalse();
+});
+
+it('BR-08 answers the same message for an unknown email and an invalid token', function () {
+    $admin = userWithRole(RoleName::Admin);
+    $owner = app(RegisterOwnerAction::class)->execute($admin, ownerData(email: 'tutor@example.com'));
+
+    expect($owner->user)->not->toBeNull();
+
+    $this->post('/cuenta/definir-contrasena', [
+        'token' => 'token-que-no-existe',
+        'email' => 'tutor@example.com',
+        'password' => 'nueva-clave-123',
+        'password_confirmation' => 'nueva-clave-123',
+    ])->assertSessionHasErrors('email');
+
+    $existing = session('errors')?->first('email');
+
+    $this->post('/cuenta/definir-contrasena', [
+        'token' => 'token-que-no-existe',
+        'email' => 'desconocido@example.com',
+        'password' => 'nueva-clave-123',
+        'password_confirmation' => 'nueva-clave-123',
+    ])->assertSessionHasErrors('email');
+
+    expect(session('errors')?->first('email'))->toBe($existing);
+});
+
+it('BR-08 throttles the public owner password endpoint', function () {
+    $route = collect(app('router')->getRoutes()->getRoutes())->first(
+        fn ($route): bool => $route->getName() === 'owner.password.update',
+    );
+
+    expect($route?->middleware())->toContain('throttle:6,1');
 });
 
 it('BR-06 updates an owner and keeps the linked account email in sync', function () {

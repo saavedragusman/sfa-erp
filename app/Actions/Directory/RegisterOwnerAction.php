@@ -7,6 +7,7 @@ namespace App\Actions\Directory;
 use App\DTOs\Directory\OwnerData;
 use App\Enums\RoleName;
 use App\Exceptions\Domain\DuplicateOwnerException;
+use App\Exceptions\Domain\InvalidOwnerDataException;
 use App\Models\Owner;
 use App\Models\User;
 use App\Notifications\SetOwnerPasswordNotification;
@@ -43,8 +44,8 @@ final class RegisterOwnerAction
 
         $documentId = $this->documents->normalize($data->documentId);
         $whatsapp = $this->whatsapps->normalize($data->whatsapp);
-        $fullName = trim($data->fullName);
-        $email = self::normalizeEmail($data->email);
+        $fullName = $this->assertFullName($data->fullName);
+        $email = $this->assertEmail($data->email);
 
         try {
             return DB::transaction(function () use ($documentId, $fullName, $whatsapp, $email, $data): Owner {
@@ -103,7 +104,22 @@ final class RegisterOwnerAction
         return User::query()->whereRaw('lower(email) = ?', [$email])->exists();
     }
 
-    private static function normalizeEmail(?string $email): ?string
+    private function assertFullName(string $fullName): string
+    {
+        $trimmed = trim($fullName);
+
+        if ($trimmed === '') {
+            throw InvalidOwnerDataException::blankName();
+        }
+
+        return $trimmed;
+    }
+
+    /**
+     * The email is optional; when it exists it is lowercased, trimmed and validated, because the citext
+     * column would happily store anything.
+     */
+    private function assertEmail(?string $email): ?string
     {
         if ($email === null) {
             return null;
@@ -111,6 +127,14 @@ final class RegisterOwnerAction
 
         $normalized = mb_strtolower(trim($email));
 
-        return $normalized === '' ? null : $normalized;
+        if ($normalized === '') {
+            return null;
+        }
+
+        if (filter_var($normalized, FILTER_VALIDATE_EMAIL) === false) {
+            throw InvalidOwnerDataException::malformedEmail($normalized);
+        }
+
+        return $normalized;
     }
 }
