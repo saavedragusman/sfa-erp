@@ -6,6 +6,7 @@ namespace App\Filament\Resources\Staff\Pages;
 
 use App\Actions\Settings\UpdateStaffMemberAction;
 use App\DTOs\Settings\StaffMemberData;
+use App\Filament\Resources\Concerns\ResolvesNumericRecord;
 use App\Filament\Resources\Staff\Pages\Concerns\HandlesStaffActionErrors;
 use App\Filament\Resources\Staff\StaffResource;
 use App\Models\User;
@@ -16,6 +17,7 @@ use Illuminate\Database\Eloquent\Model;
 class EditStaff extends EditRecord
 {
     use HandlesStaffActionErrors;
+    use ResolvesNumericRecord;
 
     protected static string $resource = StaffResource::class;
 

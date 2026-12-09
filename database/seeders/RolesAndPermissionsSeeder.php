@@ -29,9 +29,26 @@ class RolesAndPermissionsSeeder extends Seeder
                 Permission::PayrollManage,
                 Permission::CashViewAll,
                 Permission::ExchangeRatesManage,
+                Permission::OwnersView,
+                Permission::OwnersCreate,
+                Permission::OwnersUpdate,
+                Permission::PatientsView,
+                Permission::PatientsCreate,
+                Permission::PatientsUpdate,
+                Permission::CatalogManage,
             ],
-            RoleName::Reception->value => [],
-            RoleName::Doctor->value => [],
+            RoleName::Reception->value => [
+                Permission::OwnersView,
+                Permission::OwnersCreate,
+                Permission::OwnersUpdate,
+                Permission::PatientsView,
+                Permission::PatientsCreate,
+                Permission::PatientsUpdate,
+            ],
+            RoleName::Doctor->value => [
+                Permission::OwnersView,
+                Permission::PatientsView,
+            ],
             RoleName::Owner->value => [],
         ];
     }

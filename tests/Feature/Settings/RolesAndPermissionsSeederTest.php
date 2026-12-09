@@ -32,8 +32,34 @@ it('BR-01 seeds staff.manage_admins only to admin', function () {
 });
 
 it('BR-01 grants no staff permission to reception, doctor or owner', function () {
+    $staffPermissions = [
+        Permission::StaffManage->value,
+        Permission::StaffManageAdmins->value,
+    ];
+
     foreach ([RoleName::Reception, RoleName::Doctor, RoleName::Owner] as $role) {
-        expect(permissionsOf($role))->toBe([]);
+        expect(array_intersect(permissionsOf($role), $staffPermissions))->toBe([]);
+    }
+});
+
+it('BR-07 seeds owners.create and patients.create to reception, manager and admin', function () {
+    foreach ([RoleName::Admin, RoleName::Manager, RoleName::Reception] as $role) {
+        expect(permissionsOf($role))->toContain(Permission::OwnersCreate->value)
+            ->and(permissionsOf($role))->toContain(Permission::PatientsCreate->value);
+    }
+
+    foreach ([RoleName::Doctor, RoleName::Owner] as $role) {
+        expect(permissionsOf($role))->not->toContain(Permission::OwnersCreate->value)
+            ->and(permissionsOf($role))->not->toContain(Permission::PatientsCreate->value);
+    }
+});
+
+it('BR-63 seeds catalog.manage only to admin and manager', function () {
+    expect(permissionsOf(RoleName::Admin))->toContain(Permission::CatalogManage->value)
+        ->and(permissionsOf(RoleName::Manager))->toContain(Permission::CatalogManage->value);
+
+    foreach ([RoleName::Reception, RoleName::Doctor, RoleName::Owner] as $role) {
+        expect(permissionsOf($role))->not->toContain(Permission::CatalogManage->value);
     }
 });
 
