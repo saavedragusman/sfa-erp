@@ -526,13 +526,13 @@ Ninguna pantalla de `004-directory` tiene prototipo HTML propio en `docs/design/
 - [x] **3.4 Cierre Fase 3:** `./vendor/bin/sail artisan test --filter="BR-06|BR-08"` · `./vendor/bin/sail artisan test` · `./vendor/bin/sail composer types:check` · `./vendor/bin/sail pint --test` · commit `feat(directory): register owners with post-commit account setup [BR-06][BR-08]` · `assess` + 4R.
 
 ### Fase 4 · Mascotas, alta rápida atómica y ownership (`BR-09`, `BR-07`, `BR-03`) *(zona roja: permisos y ownership; depende de Fase 3)*
-- [ ] **4.1 RED · Tabla `patients` y constraints PostgreSQL (`BR-09`):**
+- [x] **4.1 RED · Tabla `patients` y constraints PostgreSQL (`BR-09`):**
   - `it('BR-09 rejects patient without owner_id at database level')` *(SQLSTATE `23502`)*
   - `it('BR-09 restricts deleting an owner who has patients')` *(SQLSTATE `23503`)*
   - `it('BR-09 rejects duplicate microchip at database level')` *(SQLSTATE `23505`)*
   - `it('BR-09 rejects invalid microchip format and future birthdate at database level')` *(SQLSTATE `23514`)*
   - `it('BR-09 allows multiple patients without microchip')`
-- [ ] **4.2 RED · `RegisterPatientAction`, `RegisterOwnerWithPatientAction` y `PatientPolicy` (`BR-09`, `BR-07`, `BR-03`):**
+- [x] **4.2 RED · `RegisterPatientAction`, `RegisterOwnerWithPatientAction` y `PatientPolicy` (`BR-09`, `BR-07`, `BR-03`):**
   - `it('BR-09 rejects microchip that is not 15 numeric digits')` *(test exacto del catálogo)*
   - `it('BR-09 rejects duplicate microchip with DuplicateMicrochipException')`
   - `it('BR-09 rejects patient birthdate in the future using clinic timezone')`
@@ -542,8 +542,8 @@ Ninguna pantalla de `004-directory` tiene prototipo HTML propio en `docs/design/
   - `it('BR-03 prevents an owner from viewing another owner patient')` *(test exacto del catálogo)*
   - `it('BR-03 allows an owner to view only their own patients via Policy and OwnerPatientsQuery')`
   - `it('BR-03 denies every write ability on PatientPolicy to an owner')`
-- [ ] **4.3 GREEN · Migración `patients`, `PatientSpecies`, `PatientSex`, `MicrochipNormalizer`, `Patient`, DTOs, excepciones `BR-09`, `PatientPolicy`, `OwnerPatientsQuery`, `RegisterPatientAction`, `UpdatePatientAction`, `RegisterOwnerWithPatientAction`.**
-- [ ] **4.4 Cierre Fase 4:** `./vendor/bin/sail artisan test --filter="BR-03|BR-07|BR-09"` · `./vendor/bin/sail artisan test` · `./vendor/bin/sail composer types:check` · `./vendor/bin/sail pint --test` · commit `feat(directory): add patients, atomic quick registration and ownership [BR-03][BR-07][BR-09]` · `assess` + 4R.
+- [x] **4.3 GREEN · Migración `patients`, `PatientSpecies`, `PatientSex`, `MicrochipNormalizer`, `Patient`, DTOs, excepciones `BR-09`, `PatientPolicy`, `OwnerPatientsQuery`, `RegisterPatientAction`, `UpdatePatientAction`, `RegisterOwnerWithPatientAction`.**
+- [x] **4.4 Cierre Fase 4:** `./vendor/bin/sail artisan test --filter="BR-03|BR-07|BR-09"` · `./vendor/bin/sail artisan test` · `./vendor/bin/sail composer types:check` · `./vendor/bin/sail pint --test` · commit `feat(directory): add patients, atomic quick registration and ownership [BR-03][BR-07][BR-09]` · `assess` + 4R.
 
 ### Fase 5 · Pantallas Filament 5 del Directorio (`BR-06`, `BR-07`, `BR-09`) *(depende de Fases 3 y 4)*
 - [ ] **5.1 RED · HTTP, Livewire, rutas no numéricas y sin N+1:**
@@ -565,7 +565,7 @@ Ninguna pantalla de `004-directory` tiene prototipo HTML propio en `docs/design/
 | 1 · Permisos y `BR-61` | `--filter=BR-61`: 13 passed (55 assertions) · suite: **197 passed / 852 assertions** · `types:check`: 0 errores · `pint --test`: passed | `b11f09f` (fase) + `b47eac4` (corrección de la guarda de último admin) | `assess` = **high** (item 2) → 4R nativa **aprobada**, lineage `review-a589e8d4bf989082`; verificador independiente: **CUMPLE** sin bloqueadores |
 | 2 · Servicios `BR-63` | `--filter=BR-63`: 35 passed (87 assertions) · suite: **231 passed / 934 assertions** · `types:check`: 0 errores · `pint --test`: passed | `b20e070` | `assess` = **medium**, `reviewDue: false` (fuera de zona roja, sin 4R) |
 | 3 · Tutores `BR-06`, `BR-08` | `--filter="BR-06\|BR-08"`: 35 passed (89 assertions) · suite: **266 passed / 1023 assertions** · `types:check`: 0 errores · `pint --test`: passed | `f2e2977` (fase) + `0c3ca3d` (endurecimiento del enlace y validaciones) | `assess` = **high** (item 2) → 4R nativa **aprobada**, lineage `review-c5ed732b5bf6b092`; verificador independiente: **PASS** con B1/B2 y avisos A1/A2, todos corregidos en `0c3ca3d` |
-| 4 · Mascotas, alta rápida y ownership `BR-09`, `BR-07`, `BR-03` | *Pendiente* | — | — |
+| 4 · Mascotas, alta rápida y ownership `BR-09`, `BR-07`, `BR-03` | `--filter="BR-03\|BR-07\|BR-09"`: 41 passed (95 assertions) · suite: **306 passed / 1108 assertions** · `types:check`: 0 errores · `pint --test`: passed | `3b8afa7` (fase) + `39ef81e` (reglas compartidas y payloads) | `assess` = **high** (item 2) → 4R nativa **aprobada**, lineage `review-3809ee8ebebe3071`; verificador independiente: **PASS** (avisos A1–A4 no bloqueantes) |
 | 5 · Pantallas Filament Directorio | *Pendiente* | — | — |
 
 ### 6.3 Forma de entrega al publicar
@@ -590,6 +590,20 @@ Para reanudar, por este orden:
 Deuda técnica declarada de la Fase 1: la serialización de la guarda de último admin (`pg_advisory_xact_lock`) no tiene un test determinista de dos conexiones porque el arnés usa `RefreshDatabase` transaccional; los tests de las tres guardas y de atomicidad cubren el comportamiento normal.
 
 Desviación menor del diseño en la Fase 2: `InvalidServiceException` agrega la fábrica `malformedPrice()` (además de `negativePrice`, `nonPositiveDuration` y `duplicateName`) para un precio que no es un decimal válido; §4.2 solo enumeraba tres.
+
+### 6.6 Notas del cierre de Fase 4 (`assess` high + 4R: `review-3809ee8ebebe3071`)
+
+Corregido en `39ef81e` (con RED observado antes del cambio):
+
+- **R2-001 / R3-002 (duplicación):** la guarda de nombre y el límite de `birthdate` contra la zona de la clínica se movieron a `App\Support\Directory\PatientRules`, compartido por `RegisterPatientAction` y `UpdatePatientAction`.
+- **R3-001 / R4-002 (forma del fallo en el payload):** `NewPatientData::fromForm()` ya no filtra `ValueError` (especie o sexo fuera del Enum) ni `InvalidFormatException` (fecha inválida); lanza `InvalidPatientDataException` con `RULE = 'BR-09'`.
+
+Deuda declarada:
+
+- **R3-003 (cobertura):** el camino de error de la edición (microchip duplicado al editar, fecha futura al editar, nombre en blanco al editar) está cubierto solo por la simetría con el alta y por los helpers compartidos; falta su test explícito.
+- **R3-004 / R4-003:** los helpers globales de Pest en `tests/Feature/Directory/` siguen siendo un riesgo de colisión al agregar archivos (mismo patrón ya anotado en la Fase 3).
+- **R4-001:** `MicrochipConflict` reemplaza la `QueryException` original por la excepción de dominio sin registrar el SQLSTATE; un operador no ve rastro de base de datos ante una tormenta de conflictos. Loguearlo pertenece a la capa de observabilidad, no a esta fase.
+- **Verificador A1/A2/A3/A4:** no hay test positivo de que `patients.view` conceda la lectura al personal (la rama existe y está revisada por inspección), el `UpdatePatientAction` no tiene test de permiso, y el test de zona horaria no fuerza un caso donde UTC y la clínica difieran de fecha.
 
 ### 6.5 Notas del cierre de Fase 3 (`assess` high + 4R: `review-c5ed732b5bf6b092`)
 
