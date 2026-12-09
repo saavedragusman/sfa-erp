@@ -566,6 +566,25 @@ Ninguna pantalla de `004-directory` tiene prototipo HTML propio en `docs/design/
 | 4 · Mascotas, alta rápida y ownership `BR-09`, `BR-07`, `BR-03` | *Pendiente* | — | — |
 | 5 · Pantallas Filament Directorio | *Pendiente* | — | — |
 
+### 6.0 Pausa del 2026-12-08 (reanudación)
+
+Estado exacto al pausar:
+
+- **Rama:** `feat/004-directory`, basada en `main` `0bd5174`.
+- **Fase 1: cerrada** en `b11f09f` (implementación), `b47eac4` (corrección de la guarda de último admin), `382cc33` (evidencia). 4R nativa aprobada (`review-a589e8d4bf989082`).
+- **Fase 2 (`BR-63`): RED ya escrito y fallando** en `tests/Feature/Catalog/ServiceTableTest.php`, `ServiceCatalogTest.php` y `ServiceResourceTest.php`. La implementación GREEN se delegó a un worker en segundo plano y **todavía no está commiteada**; al reanudar, `git status` mostrará ese trabajo en curso y hay que revisarlo (o descartarlo y rehacerlo) antes de continuar.
+- **Fases 3, 4 y 5: sin empezar.**
+
+Para reanudar, por este orden:
+
+1. `./vendor/bin/sail up -d` · `git status` · revisar el diff pendiente de la Fase 2.
+2. Cerrar la Fase 2 con el checklist de §4.4: `--filter=BR-63` → suite completa → `composer types:check` → `pint --test` → commit `feat(catalog): add base veterinary services catalog [BR-63]` → `assess` sobre el rango de la fase.
+3. Seguir con la Fase 3 (zona roja: autenticación y correo post-commit; su cierre exige `assess` + 4R).
+
+Deuda técnica declarada de la Fase 1: la serialización de la guarda de último admin (`pg_advisory_xact_lock`) no tiene un test determinista de dos conexiones porque el arnés usa `RefreshDatabase` transaccional; los tests de las tres guardas y de atomicidad cubren el comportamiento normal.
+
+Desviación menor del diseño en la Fase 2: `InvalidServiceException` agrega la fábrica `malformedPrice()` (además de `negativePrice`, `nonPositiveDuration` y `duplicateName`) para un precio que no es un decimal válido; §4.2 solo enumeraba tres.
+
 ### 6.1 Notas del cierre de Fase 1 (`assess` high + 4R)
 
 Hallazgos **no bloqueantes** de la 4R nativa (`review-a589e8d4bf989082`, lentes `risk` + `reliability`) y su disposición:
