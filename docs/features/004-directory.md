@@ -546,15 +546,15 @@ Ninguna pantalla de `004-directory` tiene prototipo HTML propio en `docs/design/
 - [x] **4.4 Cierre Fase 4:** `./vendor/bin/sail artisan test --filter="BR-03|BR-07|BR-09"` · `./vendor/bin/sail artisan test` · `./vendor/bin/sail composer types:check` · `./vendor/bin/sail pint --test` · commit `feat(directory): add patients, atomic quick registration and ownership [BR-03][BR-07][BR-09]` · `assess` + 4R.
 
 ### Fase 5 · Pantallas Filament 5 del Directorio (`BR-06`, `BR-07`, `BR-09`) *(depende de Fases 3 y 4)*
-- [ ] **5.1 RED · HTTP, Livewire, rutas no numéricas y sin N+1:**
+- [x] **5.1 RED · HTTP, Livewire, rutas no numéricas y sin N+1:**
   - `it('BR-06 restricts OwnerResource routes by owners permissions and returns 404 for non-numeric keys')`
   - `it('BR-06 creates and edits an owner through OwnerResource with Venezuelan formatting')`
   - `it('BR-07 executes quick owner+patient registration from OwnerResource header action')`
   - `it('BR-07 hides quick registration action when actor lacks patients.create')`
   - `it('BR-09 restricts PatientResource routes by patients permissions and returns 404 for non-numeric keys')`
   - `it('BR-09 registers and lists patients without N+1 queries')`
-- [ ] **5.2 GREEN · `OwnerResource` (con `PatientsRelationManager` y acción de alta rápida), `PatientResource`, traductores de errores de dominio y `ResolvesNumericRecord`.**
-- [ ] **5.3 Cierre Fase 5:** `./vendor/bin/sail artisan test` · `./vendor/bin/sail composer types:check` · `./vendor/bin/sail pint --test` · commit `feat(directory): add Filament resources for owners and patients [BR-06][BR-07][BR-09]` · `assess`.
+- [x] **5.2 GREEN · `OwnerResource` (con `PatientsRelationManager` y acción de alta rápida), `PatientResource`, traductores de errores de dominio y `ResolvesNumericRecord`.**
+- [x] **5.3 Cierre Fase 5:** `./vendor/bin/sail artisan test` · `./vendor/bin/sail composer types:check` · `./vendor/bin/sail pint --test` · commit `feat(directory): add Filament resources for owners and patients [BR-06][BR-07][BR-09]` · `assess`.
 
 ---
 
@@ -566,7 +566,7 @@ Ninguna pantalla de `004-directory` tiene prototipo HTML propio en `docs/design/
 | 2 · Servicios `BR-63` | `--filter=BR-63`: 35 passed (87 assertions) · suite: **231 passed / 934 assertions** · `types:check`: 0 errores · `pint --test`: passed | `b20e070` | `assess` = **medium**, `reviewDue: false` (fuera de zona roja, sin 4R) |
 | 3 · Tutores `BR-06`, `BR-08` | `--filter="BR-06\|BR-08"`: 35 passed (89 assertions) · suite: **266 passed / 1023 assertions** · `types:check`: 0 errores · `pint --test`: passed | `f2e2977` (fase) + `0c3ca3d` (endurecimiento del enlace y validaciones) | `assess` = **high** (item 2) → 4R nativa **aprobada**, lineage `review-c5ed732b5bf6b092`; verificador independiente: **PASS** con B1/B2 y avisos A1/A2, todos corregidos en `0c3ca3d` |
 | 4 · Mascotas, alta rápida y ownership `BR-09`, `BR-07`, `BR-03` | `--filter="BR-03\|BR-07\|BR-09"`: 41 passed (95 assertions) · suite: **306 passed / 1108 assertions** · `types:check`: 0 errores · `pint --test`: passed | `3b8afa7` (fase) + `39ef81e` (reglas compartidas y payloads) | `assess` = **high** (item 2) → 4R nativa **aprobada**, lineage `review-3809ee8ebebe3071`; verificador independiente: **PASS** (avisos A1–A4 no bloqueantes) |
-| 5 · Pantallas Filament Directorio | *Pendiente* | — | — |
+| 5 · Pantallas Filament Directorio | `DirectoryScreensTest`: 8 passed (42 assertions) · suite: **314 passed / 1150 assertions** · `types:check`: 0 errores · `pint --test`: passed | `be18df6` | `assess` = **medium**, `reviewDue: false` (fuera de zona roja, sin 4R) |
 
 ### 6.3 Forma de entrega al publicar
 
@@ -590,6 +590,13 @@ Para reanudar, por este orden:
 Deuda técnica declarada de la Fase 1: la serialización de la guarda de último admin (`pg_advisory_xact_lock`) no tiene un test determinista de dos conexiones porque el arnés usa `RefreshDatabase` transaccional; los tests de las tres guardas y de atomicidad cubren el comportamiento normal.
 
 Desviación menor del diseño en la Fase 2: `InvalidServiceException` agrega la fábrica `malformedPrice()` (además de `negativePrice`, `nonPositiveDuration` y `duplicateName`) para un precio que no es un decimal válido; §4.2 solo enumeraba tres.
+
+### 6.7 Notas del cierre de Fase 5 (`assess` medium, sin 4R)
+
+- El GREEN lo redactó un worker; revisé los 15 archivos y agregué dos tests que faltaban: el alta desde `CreatePatient` y el alta desde `PatientsRelationManager` (ese camino usa `CreateAction::using()`/`EditAction::using()`, el punto de extensión real de Filament 5, y no estaba ejercitado por ningún test).
+- **Corregí una aserción mía** en `DirectoryScreensTest`: tras revocar `patients.create` al rol, el test volvía a crear un usuario del mismo rol y esperaba ver la acción; ahora devuelve el permiso antes de la segunda mitad, que es exactamente el límite que hay que probar.
+- `DuplicateOwnerException` y `DuplicateMicrochipException` comparten el mensaje «Ya existe un registro con ese dato.» porque las excepciones no exponen un motivo; distinguir documento de correo requiere exponerlo, y queda para cuando la UI necesite ese detalle.
+- El relation manager muestra las mascotas con la misma `PatientPolicy` que `PatientResource`: no hay regla propia, porque la Policy es la autoridad.
 
 ### 6.6 Notas del cierre de Fase 4 (`assess` high + 4R: `review-3809ee8ebebe3071`)
 
