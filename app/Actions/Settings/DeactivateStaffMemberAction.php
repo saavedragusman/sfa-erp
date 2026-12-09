@@ -49,8 +49,14 @@ final class DeactivateStaffMemberAction
                 throw CannotDeactivateStaffException::alreadyDeactivated();
             }
 
-            if ($this->roles->holdsAdmin($locked) && $this->activeAdmins() <= 1) {
-                throw CannotDeactivateStaffException::lastActiveAdmin();
+            if ($this->roles->holdsAdmin($locked)) {
+                // Serialize the last-admin guard: locking only the target row lets two concurrent
+                // deactivations of the last two admins each read a count of 2 and leave zero admins.
+                DB::statement("SELECT pg_advisory_xact_lock(hashtext('staff.deactivation.admin_guard'))");
+
+                if ($this->activeAdmins() <= 1) {
+                    throw CannotDeactivateStaffException::lastActiveAdmin();
+                }
             }
 
             $before = $this->snapshot($locked);
