@@ -18,4 +18,19 @@ final class InvalidPatientDataException extends DomainException
     {
         return new self('The patient needs a name.');
     }
+
+    public static function unknownSpecies(string $species): self
+    {
+        return new self("Unknown patient species: \"{$species}\".");
+    }
+
+    public static function unknownSex(string $sex): self
+    {
+        return new self("Unknown patient sex: \"{$sex}\".");
+    }
+
+    public static function malformedBirthdate(string $birthdate): self
+    {
+        return new self("The patient birthdate is not a valid date: \"{$birthdate}\".");
+    }
 }

@@ -5,15 +5,12 @@ declare(strict_types=1);
 namespace App\Actions\Directory;
 
 use App\DTOs\Directory\PatientData;
-use App\Exceptions\Domain\InvalidPatientBirthdateException;
-use App\Exceptions\Domain\InvalidPatientDataException;
 use App\Models\Owner;
 use App\Models\Patient;
 use App\Models\User;
-use App\Settings\ClinicSettings;
 use App\Support\Directory\MicrochipConflict;
 use App\Support\Directory\MicrochipNormalizer;
-use Carbon\CarbonImmutable;
+use App\Support\Directory\PatientRules;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
@@ -27,16 +24,16 @@ final class UpdatePatientAction
     public function __construct(
         private readonly MicrochipNormalizer $microchips,
         private readonly MicrochipConflict $conflicts,
-        private readonly ClinicSettings $settings,
+        private readonly PatientRules $rules,
     ) {}
 
     public function execute(User $actor, Patient $patient, PatientData $data): Patient
     {
         Gate::forUser($actor)->authorize('update', $patient);
 
-        $name = $this->assertName($data->name);
+        $name = $this->rules->assertName($data->name);
         $microchip = $this->microchips->normalize($data->microchip);
-        $birthdate = $this->assertBirthdate($data->birthdate);
+        $birthdate = $this->rules->assertBirthdate($data->birthdate);
 
         try {
             return DB::transaction(function () use ($patient, $data, $name, $microchip, $birthdate): Patient {
@@ -63,34 +60,5 @@ final class UpdatePatientAction
         } catch (QueryException $exception) {
             throw $this->conflicts->translate($exception, $microchip);
         }
-    }
-
-    private function assertName(string $name): string
-    {
-        $trimmed = trim($name);
-
-        if ($trimmed === '') {
-            throw InvalidPatientDataException::blankName();
-        }
-
-        return $trimmed;
-    }
-
-    /**
-     * BR-09: "today" is the clinic day, because the server stores dates whose boundary is Venezuela.
-     */
-    private function assertBirthdate(?CarbonImmutable $birthdate): ?CarbonImmutable
-    {
-        if ($birthdate === null) {
-            return null;
-        }
-
-        $today = CarbonImmutable::today($this->settings->timezone);
-
-        if ($birthdate->startOfDay()->greaterThan($today)) {
-            throw InvalidPatientBirthdateException::inFuture($birthdate->toDateString());
-        }
-
-        return $birthdate;
     }
 }

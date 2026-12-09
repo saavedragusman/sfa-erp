@@ -6,7 +6,9 @@ namespace App\DTOs\Directory;
 
 use App\Enums\PatientSex;
 use App\Enums\PatientSpecies;
+use App\Exceptions\Domain\InvalidPatientDataException;
 use Carbon\CarbonImmutable;
+use Carbon\Exceptions\InvalidFormatException;
 use DateTimeInterface;
 
 /**
@@ -62,14 +64,40 @@ final readonly class NewPatientData
 
         return new self(
             name: (string) ($data['name'] ?? ''),
-            species: $species instanceof PatientSpecies ? $species : PatientSpecies::from((string) $species),
+            species: self::species($species),
             breed: $breed === null || $breed === '' ? null : (string) $breed,
-            sex: $sex instanceof PatientSex ? $sex : ($sex === null || $sex === '' ? PatientSex::Unknown : PatientSex::from((string) $sex)),
+            sex: self::sex($sex),
             birthdate: self::birthdate($birthdate),
             color: $color === null || $color === '' ? null : (string) $color,
             microchip: $microchip === null || $microchip === '' ? null : (string) $microchip,
             notes: $notes === null || $notes === '' ? null : (string) $notes,
         );
+    }
+
+    private static function species(mixed $species): PatientSpecies
+    {
+        if ($species instanceof PatientSpecies) {
+            return $species;
+        }
+
+        $value = (string) $species;
+
+        return PatientSpecies::tryFrom($value) ?? throw InvalidPatientDataException::unknownSpecies($value);
+    }
+
+    private static function sex(mixed $sex): PatientSex
+    {
+        if ($sex instanceof PatientSex) {
+            return $sex;
+        }
+
+        if ($sex === null || $sex === '') {
+            return PatientSex::Unknown;
+        }
+
+        $value = (string) $sex;
+
+        return PatientSex::tryFrom($value) ?? throw InvalidPatientDataException::unknownSex($value);
     }
 
     private static function birthdate(mixed $birthdate): ?CarbonImmutable
@@ -86,7 +114,11 @@ final readonly class NewPatientData
             return null;
         }
 
-        // A date from a form is a calendar day; the timezone belongs to the clinic, not to the payload.
-        return CarbonImmutable::parse($birthdate)->startOfDay();
+        try {
+            // A date from a form is a calendar day; the timezone belongs to the clinic, not to the payload.
+            return CarbonImmutable::parse($birthdate)->startOfDay();
+        } catch (InvalidFormatException) {
+            throw InvalidPatientDataException::malformedBirthdate($birthdate);
+        }
     }
 }
