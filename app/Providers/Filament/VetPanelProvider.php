@@ -13,8 +13,10 @@ use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
+use Filament\View\PanelsRenderHook;
 use Filament\Widgets\AccountWidget;
 use Filament\Widgets\FilamentInfoWidget;
+use Illuminate\Contracts\View\View;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -37,6 +39,14 @@ class VetPanelProvider extends PanelProvider
             ->brandName(fn (): string => app(ClinicBranding::class)->name())
             ->brandLogo(fn (): ?string => app(ClinicBranding::class)->logoUrl())
             ->colors(fn (): array => ['primary' => app(ClinicBranding::class)->primaryColor()])
+            // DESIGN.md §3: own panel theme, and the clinic's tokens are injected in <head>.
+            ->viteTheme('resources/css/filament/vet/theme.css')
+            ->renderHook(
+                PanelsRenderHook::STYLES_AFTER,
+                fn (): View => view('partials.design-tokens', [
+                    'primary' => app(ClinicBranding::class)->primaryColor(),
+                ]),
+            )
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->pages([

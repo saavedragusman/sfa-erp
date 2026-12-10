@@ -7,13 +7,18 @@ export default defineConfig({
     plugins: [
         laravel({
             // tokens.css is the single design-token contract, shared by the panel and the public pages.
-            input: ['resources/css/app.css', 'resources/css/tokens.css', 'resources/js/app.js'],
+            input: [
+                'resources/css/app.css',
+                'resources/css/tokens.css',
+                'resources/css/filament/vet/theme.css',
+                'resources/js/app.js',
+            ],
             refresh: true,
             fonts: [
                 bunny('Instrument Sans', {
                     weights: [400, 500, 600],
                 }),
-                // DESIGN.md §2.4: Montserrat for the UI, Cinzel for the clinic name.
+                // DESIGN.md §2.4: Montserrat for the UI, Cinzel only for the clinic name.
                 bunny('Montserrat', {
                     weights: [400, 500, 600, 700],
                 }),

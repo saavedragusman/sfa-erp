@@ -1,0 +1,89 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+@import '../../tokens.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+@source '../../../../resources/views/partials/**/*';
+
+/*
+ * Filament reads `--font-family` for the whole UI (DESIGN.md §2.4: Montserrat) and
+ * `--font-family-serif` for the clinic name (Cinzel, only in the menu and PDF headers).
+ */
+@theme {
+    --font-family: 'Montserrat', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Symbol';
+    --font-family-serif: 'Cinzel', ui-serif, Georgia, Cambria, 'Times New Roman', serif;
+}
+
+/*
+ * Unlayered rules win over Filament's `layer(components)`, so the panel shell is restyled here
+ * instead of per resource: DESIGN.md §3 asks for a menu in --brand-ink with the active item in
+ * --brand-primary, and cards from §4.
+ */
+body {
+    background-color: var(--bg-app);
+    color: var(--text);
+}
+
+/* Menú lateral (§3) */
+.fi-sidebar {
+    background-color: var(--brand-ink);
+}
+
+.fi-sidebar-header {
+    background-color: var(--brand-ink);
+    border-color: color-mix(in srgb, var(--brand-calm) 14%, transparent);
+}
+
+.fi-sidebar .fi-logo {
+    color: #fff;
+    font-family: var(--font-family-serif);
+    letter-spacing: 0.02em;
+}
+
+.fi-sidebar-item-btn {
+    color: var(--brand-calm);
+}
+
+.fi-sidebar-item-btn > .fi-icon {
+    color: color-mix(in srgb, var(--brand-calm) 82%, transparent);
+}
+
+.fi-sidebar-item-btn:hover,
+.fi-sidebar-item-btn:focus-visible {
+    background-color: color-mix(in srgb, var(--brand-primary) 32%, transparent);
+    color: #fff;
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn,
+.fi-sidebar-item-active > .fi-sidebar-item-btn {
+    background-color: var(--brand-primary);
+    color: #fff;
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-icon,
+.fi-sidebar-item-active > .fi-sidebar-item-btn > .fi-icon {
+    color: #fff;
+}
+
+.fi-sidebar-group-label {
+    color: color-mix(in srgb, var(--brand-calm) 72%, transparent);
+}
+
+/* Cabecera (§3, §4) */
+.fi-topbar {
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+}
+
+/* Tarjetas y secciones (§2.5, §4) */
+.fi-section {
+    border-color: var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-rest);
+}
+
+/* Importes: cifras tabulares (§2.4) */
+.fi-ta-text-item,
+.fi-in-text-item {
+    font-variant-numeric: tabular-nums;
+}
