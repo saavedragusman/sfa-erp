@@ -14,6 +14,9 @@ final readonly class ClinicSettingsData
         public string $primaryColor,
         public string $timezone,
         public ?string $logoPath,
+        public ?string $contactEmail = null,
+        public ?string $website = null,
+        public ?string $slogan = null,
     ) {}
 
     /**
@@ -31,6 +34,9 @@ final readonly class ClinicSettingsData
             primaryColor: (string) ($state['primary_color'] ?? ''),
             timezone: (string) ($state['timezone'] ?? ''),
             logoPath: $text('logo_path'),
+            contactEmail: $text('contact_email'),
+            website: $text('website'),
+            slogan: $text('slogan'),
         );
     }
 }

@@ -27,6 +27,31 @@ final class ClinicBranding
         return $this->read(fn (ClinicSettings $s): string => $s->primary_color, self::DEFAULT_COLOR);
     }
 
+    public function address(): ?string
+    {
+        return $this->read(fn (ClinicSettings $s): ?string => $s->address, null);
+    }
+
+    public function phone(): ?string
+    {
+        return $this->read(fn (ClinicSettings $s): ?string => $s->phone, null);
+    }
+
+    public function slogan(): ?string
+    {
+        return $this->read(fn (ClinicSettings $s): ?string => $s->slogan, null);
+    }
+
+    public function contactEmail(): ?string
+    {
+        return $this->read(fn (ClinicSettings $s): ?string => $s->contact_email, null);
+    }
+
+    public function website(): ?string
+    {
+        return $this->read(fn (ClinicSettings $s): ?string => $s->website, null);
+    }
+
     public function logoUrl(): ?string
     {
         $path = $this->read(fn (ClinicSettings $s): ?string => $s->logo_path, null);

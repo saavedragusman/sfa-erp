@@ -18,4 +18,11 @@ enum Permission: string
     case CashViewAll = 'cash.view_all';
     case ExchangeRatesManage = 'exchange_rates.manage';
     case AuditView = 'audit.view';
+    case OwnersView = 'owners.view';
+    case OwnersCreate = 'owners.create';
+    case OwnersUpdate = 'owners.update';
+    case PatientsView = 'patients.view';
+    case PatientsCreate = 'patients.create';
+    case PatientsUpdate = 'patients.update';
+    case CatalogManage = 'catalog.manage';
 }

@@ -14,6 +14,7 @@ use Filament\Actions\Action;
 use Filament\Forms\Components\ColorPicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
@@ -63,8 +64,22 @@ class ManageClinicSettings extends Page
             ->components([
                 TextInput::make('name')->label('Nombre de la clínica')->required()->maxLength(255),
                 TextInput::make('rif')->label('RIF')->maxLength(30),
-                TextInput::make('address')->label('Dirección')->maxLength(255),
                 TextInput::make('phone')->label('Teléfono')->tel()->maxLength(30),
+                TextInput::make('slogan')
+                    ->label('Lema')
+                    ->maxLength(120)
+                    ->helperText('Se imprime bajo el nombre en las páginas públicas.'),
+                TextInput::make('contact_email')
+                    ->label('Correo de contacto')
+                    ->email()
+                    ->maxLength(120)
+                    ->helperText('Se imprime en los documentos y en los correos a los tutores.'),
+                TextInput::make('website')
+                    ->label('Sitio web')
+                    ->url()
+                    ->maxLength(120)
+                    ->placeholder('https://…'),
+                Textarea::make('address')->label('Dirección')->maxLength(255),
                 FileUpload::make('logo_path')
                     ->label('Logo')
                     ->image()

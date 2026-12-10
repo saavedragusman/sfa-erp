@@ -12,6 +12,7 @@ final class AuditActionLabel
     private const LABELS = [
         'staff.created' => 'Personal creado',
         'staff.updated' => 'Personal editado',
+        'staff.deactivated' => 'Personal desactivado',
         'settings.updated' => 'Ajustes de la clínica editados',
         'exchange_rate.created' => 'Tasa de cambio cargada',
         'exchange_rate.updated' => 'Tasa de cambio editada',

@@ -6,8 +6,10 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
     plugins: [
         laravel({
+            // tokens.css is the single design-token contract, shared by the panel and the public pages.
             input: [
                 'resources/css/app.css',
+                'resources/css/tokens.css',
                 'resources/css/filament/vet/theme.css',
                 'resources/js/app.js',
             ],
