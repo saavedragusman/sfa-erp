@@ -1,6 +1,6 @@
 # 003 · Visor de auditoría (BR-60, nueva)
 
-Rama: `feat/003-audit-viewer` (apilada sobre `feat/002-finance-and-rates`) · Zona roja: permisos y auditoría (4R en el cierre de fase) · Estado: **cerrada el 2026-11-09 (fases 1 a 3), parte de F0 (ROADMAP actualizado); falta solo el push y el merge, que decide el humano**
+Rama: `feat/003-audit-viewer` (apilada sobre `feat/002-finance-and-rates`) · Zona roja: permisos y auditoría (4R en el cierre de fase) · Estado: **cerrada el 2026-11-09 (fases 1 a 3), parte de F0 (ROADMAP actualizado) y mergeada en `main` por el PR #1 (`accb8cf`)**
 
 ## 1. Spec
 Pedido del usuario, literal:
@@ -51,6 +51,7 @@ Asunciones técnicas mías, sin decisión de negocio:
   - Sin acciones de fila ni masivas, y paginada.
   - Todas las habilidades de escritura devuelven `Response::deny()` de forma explícita.
 - **Navegación:** grupo "Ajustes" junto a Personal y Ajustes de la clínica; oculto sin `audit.view`.
+  - **Pendiente de UI (verificado el 2026-12-08):** ningún recurso declara `$navigationGroup`; `ManageClinicSettings` solo define `$navigationLabel = 'Ajustes'`. La pantalla se entrega y los permisos funcionan, pero la agrupación de la navegación quedó sin implementar.
 
 **Invariantes de seguridad:** sin `hasRole` ni `Gate::before`; la denegación sale por Policy; un `admin` sin `audit.view` queda denegado; ninguna ruta de la pantalla puede escribir en `audit_logs`.
 
@@ -74,7 +75,7 @@ Asunciones técnicas mías, sin decisión de negocio:
 - [x] 3.2 `AuditLogResource`, páginas, tabla, filtros y detalle.
 
 **Cierre**
-- [ ] 4.1 Confirmación humana (push y merge).
+- [x] 4.1 Confirmación humana (push y merge). Hecho: mergeada en `main` por el PR #1 (`accb8cf`).
 
 ## 6. Evidencia
 | Fase | Commit | Pruebas | Revisión (`assess`) |

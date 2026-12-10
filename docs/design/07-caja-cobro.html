@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caja — Cobro bimoneda</title>
+<!-- Generado desde docs/design/prototypes/CajaCobro.dc.html (estado inicial, datos ficticios). No editar a mano: regenerar con bake.js. -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Great+Vibes&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4A749C;text-decoration:none}a:hover{color:#2E5577}
+</style>
+</head>
+<body>
+<div style="min-height: 900px; background: #F6FBFE; font-family: Montserrat, sans-serif; color: #11161B; display: flex; flex-wrap: wrap">
+
+  <nav aria-label="Menú del ERP" style="flex: 0 0 76px; max-width: 100%; background: #11161B; padding: 20px 0; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 10px">
+    <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true" style="margin-bottom: 12px"><circle cx="32" cy="32" r="31" fill="#1C242C"></circle><circle cx="32" cy="32" r="25" fill="none" stroke="#53A5A1" stroke-width="1.5"></circle><path d="M20 18 L32 46 L44 18" fill="none" stroke="#BC92C3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M32 14 V50" stroke="#53A5A1" stroke-width="2.5" stroke-linecap="round"></path></svg>
+    <a href="04-gerencia-dashboard.html" aria-label="Panel" style="width: 48px; height: 48px; border-radius: 14px; color: #D6DEE6; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg></a>
+    <a href="05-recepcion-sala-espera.html" aria-label="Sala de espera" style="width: 48px; height: 48px; border-radius: 14px; color: #D6DEE6; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2.4.6 4 2.3 4 5.2"></path></svg></a>
+    <a href="#" aria-label="Agenda" style="width: 48px; height: 48px; border-radius: 14px; color: #D6DEE6; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg></a>
+    <a href="#" aria-label="Caja bimoneda" aria-current="page" style="width: 48px; height: 48px; border-radius: 14px; background: #4A749C; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"></rect><path d="M3 10h18M16 15h2"></path></svg></a>
+    <a href="#" aria-label="Inventario" style="width: 48px; height: 48px; border-radius: 14px; color: #D6DEE6; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"></path><path d="M3 8l9 5 9-5M12 13v8"></path></svg></a>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+      <div>
+        <h1 style="margin: 0; font-size: 26px; font-weight: 700">Caja</h1>
+        <p style="margin: 4px 0 0; font-size: 13px; color: #4B5563; display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #53A5A1; box-shadow: 0 0 0 4px rgba(83,165,161,0.2)"></span>Caja abierta · Mariana Pérez · desde 8:00 a. m.</p>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+        <span style="height: 44px; padding: 0 14px; border-radius: 14px; background: #FFFFFF; border: 1.5px solid #E1EEF5; display: flex; align-items: center; gap: 8px; font-size: 13px"><span style="color: #4B5563">Tasa BCV 9 nov</span><strong>Bs. 236,52</strong></span>
+        <button type="button" style="height: 44px; padding: 0 16px; border-radius: 14px; border: 1.5px solid #C9DCEA; background: #FFFFFF; color: #2E5577; font-family: Montserrat, sans-serif; font-size: 14px; font-weight: 600">Registrar egreso</button>
+        <a href="08-caja-cierre.html" style="height: 44px; padding: 0 16px; border-radius: 14px; background: #11161B; color: #FFFFFF; display: flex; align-items: center; font-size: 14px; font-weight: 600">Cierre de caja</a>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+
+      <section aria-label="Atenciones por cobrar" style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 0 4px">
+          <h2 style="margin: 0; font-size: 14px; font-weight: 700">Por cobrar</h2>
+          <span style="font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: #E3F3F2; color: #24615E">3</span>
+        </div>
+        <button type="button" aria-pressed="true" style="text-align: left; padding: 14px; border-radius: 16px; border: 2px solid #4A749C; background: #FFFFFF; box-shadow: 0 4px 14px rgba(74,116,156,0.15); font-family: Montserrat, sans-serif; color: #11161B; display: flex; flex-direction: column; gap: 4px">
+          <span style="display: flex; justify-content: space-between; width: 100%"><span style="font-size: 15px; font-weight: 700">Simba</span><span style="font-size: 15px; font-weight: 700">$ 35,00</span></span>
+          <span style="font-size: 12px; color: #4B5563">Andrea Chirinos · Consulta + farmacia</span>
+          <span style="font-size: 12px; color: #4B5563">Dr. Andrés Paz · hace 3 min</span>
+        </button>
+        <button type="button" aria-pressed="false" style="text-align: left; padding: 14px; border-radius: 16px; border: 2px solid transparent; background: #FFFFFF; box-shadow: 0 1px 2px rgba(17,22,27,0.06); font-family: Montserrat, sans-serif; color: #11161B; display: flex; flex-direction: column; gap: 4px">
+          <span style="display: flex; justify-content: space-between; width: 100%"><span style="font-size: 15px; font-weight: 700">Toby</span><span style="font-size: 15px; font-weight: 700">$ 18,00</span></span>
+          <span style="font-size: 12px; color: #4B5563">Ana María García · Vacuna séxtuple</span>
+          <span style="font-size: 12px; color: #4B5563">Dra. Valeria Rincón · hace 8 min</span>
+        </button>
+        <button type="button" aria-pressed="false" style="text-align: left; padding: 14px; border-radius: 16px; border: 2px solid transparent; background: #FFFFFF; box-shadow: 0 1px 2px rgba(17,22,27,0.06); font-family: Montserrat, sans-serif; color: #11161B; display: flex; flex-direction: column; gap: 4px">
+          <span style="display: flex; justify-content: space-between; width: 100%"><span style="font-size: 15px; font-weight: 700">Coco</span><span style="font-size: 15px; font-weight: 700">$ 22,00</span></span>
+          <span style="font-size: 12px; color: #4B5563">María Atencio · Baño y corte</span>
+          <span style="font-size: 12px; color: #4B5563">Peluquería · hace 15 min</span>
+        </button>
+        <button type="button" style="height: 48px; border-radius: 14px; border: 1.5px dashed #B9CFDF; background: transparent; color: #2E5577; font-family: Montserrat, sans-serif; font-size: 14px; font-weight: 600">+ Venta directa de mostrador</button>
+      </section>
+
+      <section aria-label="Detalle de la factura" style="flex: 2 1 420px; min-width: 0; background: #FFFFFF; border-radius: 20px; box-shadow: 0 1px 2px rgba(17,22,27,0.06); display: flex; flex-direction: column; overflow: hidden">
+        <div style="padding: 20px 22px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 1px solid #EEF2F5">
+          <div>
+            <p style="margin: 0; font-size: 12px; color: #4B5563">Factura borrador</p>
+            <p style="margin: 2px 0 0; font-size: 18px; font-weight: 700">Andrea Chirinos</p>
+            <p style="margin: 2px 0 0; font-size: 13px; color: #4B5563">V-14.882.301 · Simba (Persa)</p>
+          </div>
+          <span style="flex: none; font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px; background: #FFF3D6; color: #7A4F00;">Pago parcial</span>
+        </div>
+        <div style="overflow-x: auto">
+          <table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 420px">
+            <thead>
+              <tr style="text-align: left; color: #4B5563; font-size: 12px">
+                <th scope="col" style="padding: 12px 22px; font-weight: 600">Concepto</th>
+                <th scope="col" style="padding: 12px 8px; font-weight: 600; text-align: right">Cant.</th>
+                <th scope="col" style="padding: 12px 8px; font-weight: 600; text-align: right">USD</th>
+                <th scope="col" style="padding: 12px 22px; font-weight: 600; text-align: right">Bs.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-top: 1px solid #EEF2F5">
+                <td style="padding: 14px 22px"><span style="display: block; font-weight: 600">Consulta general</span><span style="display: block; font-size: 12px; color: #4B5563">Dr. Andrés Paz</span></td>
+                <td style="padding: 14px 8px; text-align: right">1</td>
+                <td style="padding: 14px 8px; text-align: right; font-weight: 600">25,00</td>
+                <td style="padding: 14px 22px; text-align: right; color: #4B5563">5.913,00</td>
+              </tr>
+              <tr style="border-top: 1px solid #EEF2F5">
+                <td style="padding: 14px 22px"><span style="display: block; font-weight: 600">Meloxicam jarabe 1,5 mg</span><span style="display: block; font-size: 12px; color: #4B5563">Lote ML-0912 · vence 08/2027 · descuento FEFO</span></td>
+                <td style="padding: 14px 8px; text-align: right">1</td>
+                <td style="padding: 14px 8px; text-align: right; font-weight: 600">10,00</td>
+                <td style="padding: 14px 22px; text-align: right; color: #4B5563">2.365,20</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top: auto; padding: 18px 22px; background: #F6FBFE; border-top: 1px solid #EEF2F5; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap">
+          <p style="margin: 0; font-size: 12px; color: #4B5563; max-width: 260px">La tasa y los montos en bolívares se congelan por línea al emitir la factura.</p>
+          <div style="text-align: right">
+            <p style="margin: 0; font-size: 13px; color: #4B5563">Total</p>
+            <p style="margin: 0; font-size: 30px; font-weight: 700">$ 35,00</p>
+            <p style="margin: 0; font-size: 15px; font-weight: 600; color: #2E5577">Bs. 8.278,20</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="Pagos" style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border-radius: 20px; padding: 20px; box-shadow: 0 1px 2px rgba(17,22,27,0.06), 0 8px 24px rgba(74,116,156,0.08); display: flex; flex-direction: column; gap: 16px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 700">Pagos</h2>
+
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          
+            <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: #E3F3F2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#24615E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+              <span style="flex: 1; font-size: 13px; font-weight: 600; color: #1D4F4C">Efectivo en dólares</span>
+              <span style="font-size: 13px; font-weight: 700; color: #1D4F4C">$ 20,00</span>
+            </div>
+          
+        </div>
+
+        <div style="border-radius: 16px; padding: 14px; background: #11161B; color: #FFFFFF; display: flex; justify-content: space-between; align-items: center">
+          <span style="font-size: 13px; color: #B8C4CF">Falta por cobrar</span>
+          <span style="text-align: right"><span style="display: block; font-size: 20px; font-weight: 700">$ 15,00</span><span style="display: block; font-size: 13px; color: #BFE6E3">Bs. 3.547,80</span></span>
+        </div>
+
+        
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <p style="margin: 0; font-size: 13px; font-weight: 600">Método del siguiente pago</p>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+              
+                <button type="button" aria-pressed="false" style="min-height: 56px; padding: 8px 10px; border-radius: 14px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; font-family: Montserrat, sans-serif; color: #11161B; cursor: pointer; background: #FFFFFF; border: 2px solid #E1EEF5;">
+                  <span style="font-size: 13px; font-weight: 600">Efectivo</span>
+                  <span style="font-size: 11px; color: #4B5563">Dólares</span>
+                </button>
+              
+                <button type="button" aria-pressed="false" style="min-height: 56px; padding: 8px 10px; border-radius: 14px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; font-family: Montserrat, sans-serif; color: #11161B; cursor: pointer; background: #FFFFFF; border: 2px solid #E1EEF5;">
+                  <span style="font-size: 13px; font-weight: 600">Efectivo</span>
+                  <span style="font-size: 11px; color: #4B5563">Bolívares</span>
+                </button>
+              
+                <button type="button" aria-pressed="false" style="min-height: 56px; padding: 8px 10px; border-radius: 14px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; font-family: Montserrat, sans-serif; color: #11161B; cursor: pointer; background: #FFFFFF; border: 2px solid #E1EEF5;">
+                  <span style="font-size: 13px; font-weight: 600">Punto de venta</span>
+                  <span style="font-size: 11px; color: #4B5563">Bolívares</span>
+                </button>
+              
+                <button type="button" aria-pressed="true" style="min-height: 56px; padding: 8px 10px; border-radius: 14px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; font-family: Montserrat, sans-serif; color: #11161B; cursor: pointer; background: #FFFFFF; border: 2px solid #4A749C; box-shadow: 0 4px 14px rgba(74,116,156,0.15);">
+                  <span style="font-size: 13px; font-weight: 600">Pago móvil</span>
+                  <span style="font-size: 11px; color: #4B5563">Bolívares</span>
+                </button>
+              
+            </div>
+            
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <label for="pay-ref" style="font-size: 13px; font-weight: 600">Referencia bancaria</label>
+                <input id="pay-ref" type="text" value="0412-58931" style="height: 48px; border: 1.5px solid #E1EEF5; border-radius: 14px; padding: 0 14px; font-family: Montserrat, sans-serif; font-size: 15px; color: #11161B; box-sizing: border-box">
+              </div>
+            
+            <button type="button" style="height: 52px; border: 0; border-radius: 16px; background: #4A749C; color: #FFFFFF; font-family: Montserrat, sans-serif; font-size: 15px; font-weight: 700">Registrar Bs. 3.547,80 y emitir</button>
+          </div>
+        
+
+        
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

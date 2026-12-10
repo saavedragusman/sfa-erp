@@ -31,7 +31,10 @@ final class ClinicBranding
     {
         $path = $this->read(fn (ClinicSettings $s): ?string => $s->logo_path, null);
 
-        return $path === null ? null : Storage::disk('public')->url($path);
+        // The disk returns a root-relative path, so url() resolves it against the host of the
+        // current request. A logo pinned to APP_URL breaks whenever the panel is opened from
+        // another host, port or device on the clinic network.
+        return $path === null ? null : url(Storage::disk('public')->url($path));
     }
 
     /**

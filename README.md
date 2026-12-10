@@ -1,58 +1,66 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# ERP Veterinario Independiente
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+ERP *self-hosted* para una sola clínica veterinaria: **1 clínica = 1 VPS = 1 base PostgreSQL**, un único repositorio maestro y sin forks. Está prohibido `tenant_id` y cualquier abstracción multi-tenant: lo que cambia entre clínicas se resuelve con settings. La clínica semilla es Servicios Veterinarios San Francisco de Asís (Maracaibo).
 
-## About Laravel
+El orden de las fases está en `docs/ROADMAP.md`; las reglas de negocio, en `docs/business/BUSINESS_RULES.md`.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Estado
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+| Fase | Entrega | Estado |
+|---|---|---|
+| **F0 · Cimientos** | Stack, settings de la clínica, catálogo de permisos, personal (RBAC), auditoría con pantalla de consulta | **Cerrada y mergeada en `main`** (2026-11-09) |
+| **F1 · Directorio + Sala de espera** | Tutores, mascotas, check-in y fila con polling | Siguiente, sin empezar |
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Lo que hoy se puede usar en el panel (`/vet`): login con roles, alta y edición de personal con link de contraseña, ajustes de la clínica (logo, colores, zona horaria), y el visor de auditoría de solo lectura. La tasa de cambio existe a nivel de tabla y Action, pero **todavía no tiene pantalla**.
 
-## Learning Laravel
+Lo que todavía **no** existe: tutores, mascotas, citas, sala de espera, consultas, vacunas, récipe, caja, facturación, inventario por lotes, viajes INSAI, nómina, WhatsApp, portal del tutor y web pública.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Stack
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Laravel 13 · PHP 8.5 · Filament 5 (Livewire 4) para el ERP · PostgreSQL 18 · Pest · Pint · Larastan nivel 8 · Sail sobre Docker. El portal con Inertia + Vue 3 + TypeScript llega en la fase F2.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Puesta en marcha
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+cp .env.example .env                        # solo la primera vez
+./vendor/bin/sail up -d
+./vendor/bin/sail composer install
+./vendor/bin/sail pnpm install
+./vendor/bin/sail artisan key:generate
+./vendor/bin/sail artisan migrate --seed
+./vendor/bin/sail artisan app:create-admin  # primer administrador (con auditoría)
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+El panel queda en `/vet`. Invocá siempre `./vendor/bin/sail`: el alias `sail` no existe en shells no interactivos.
 
-## Contributing
+## Comandos del día a día
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+./vendor/bin/sail artisan test --filter=BR-10   # pruebas de una regla
+./vendor/bin/sail artisan test                  # suite completa (BD testing en PostgreSQL)
+./vendor/bin/sail composer types:check          # Larastan nivel 8
+./vendor/bin/sail pint --test                   # formato
+./vendor/bin/sail pnpm run types:check          # vue-tsc (aplica desde F2)
+./vendor/bin/sail pnpm build
+./vendor/bin/sail artisan migrate:fresh --seed  # SOLO en local
+```
 
-## Code of Conduct
+## Documentación
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+| Nivel | Archivo | Autoridad sobre |
+|---|---|---|
+| 1 | `docs/CONSTITUTION.md` | Arquitectura y principios |
+| 2 | `docs/business/BUSINESS_RULES.md` | Invariantes `BR-xx` y decisiones `DEC-xx` |
+| 3 | `docs/features/NNN-slug.md` | Alcance, diseño, tareas y evidencia de una feature |
+| 4 | Código y pruebas | Implementación |
 
-## Security Vulnerabilities
+`AGENTS.md` dice **cómo se trabaja**; `CLAUDE.md` es su equivalente para otros agentes.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Convenciones
 
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- Código, identificadores, nombres de test y mensajes de commit en inglés; textos de UI en español.
+- Gestor JS: **pnpm**, nunca npm ni yarn.
+- Las pruebas usan siempre PostgreSQL (`testing`), nunca SQLite.
+- Sin lógica de negocio fuera de `app/Actions` y `app/Queries`.
+- Cada `BR-xx` tiene su test RED con el nombre exacto del catálogo, y las zonas rojas (agenda, dinero y tasas, FEFO, permisos y auditoría, migraciones de datos) exigen Feature Document con puerta de aprobación.
+- Un commit por fase, con el ID de la regla (`feat(agenda): reject overlapping appointments [BR-10]`). El agente no hace push ni merge sin que se le pida.

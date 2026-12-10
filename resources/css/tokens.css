@@ -1,0 +1,53 @@
+/*
+ * Single token contract (DESIGN.md §2). The defaults below are the SFA palette; a Blade partial
+ * overrides the clinic-dependent ones from `ClinicSettings` in <head>. No component may hardcode a
+ * brand hex: always read the token.
+ */
+:root {
+    /* Marca (§2.1) */
+    --brand-primary: #4a749c;
+    --brand-primary-strong: #2e5577;
+    --brand-health: #53a5a1;
+    --brand-health-strong: #2f7a76;
+    --brand-health-soft: #e3f3f2;
+    --brand-affection: #bc92c3;
+    --brand-affection-strong: #8a5a93;
+    --brand-affection-soft: #f3e9f5;
+    --brand-calm: #e4f3fa;
+    --brand-ink: #11161b;
+
+    /* Neutros y fondos (§2.2) */
+    --bg-app: #f6fbfe;
+    --bg-card: #ffffff;
+    --bg-subtle: #e9f1f6;
+    --border: #e1eef5;
+    --border-strong: #c9dcea;
+    --divider: #eef2f5;
+    --text: #11161b;
+    --text-muted: #4b5563;
+    --disabled-bg: #d5dee6;
+    --disabled-text: #4b5563;
+
+    /* Estados, fijos para toda la clínica (§2.3) */
+    --state-urgent-bg: #fdecea;
+    --state-urgent-text: #a8221a;
+    --state-urgent-border: #e8a39c;
+    --state-warning-bg: #fff3d6;
+    --state-warning-text: #7a4f00;
+    --state-warning-border: #e0b44e;
+    --state-info-text: var(--brand-primary-strong);
+    --state-ok-text: #24615e;
+    --state-reminder-text: #74467d;
+
+    /* Radios (§2.5) */
+    --radius-chip: 12px;
+    --radius-control: 14px;
+    --radius-card: 16px;
+    --radius-hero: 26px;
+    --radius-pill: 999px;
+
+    /* Sombras (§2.5) */
+    --shadow-rest: 0 1px 2px rgb(17 22 27 / 6%);
+    --shadow-raised: 0 8px 24px rgb(74 116 156 / 8%);
+    --shadow-selected: 0 4px 14px rgb(74 116 156 / 18%);
+}
