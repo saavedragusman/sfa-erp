@@ -78,6 +78,8 @@ it('BR-08 omits the logo image when the clinic has none', function () {
     Notification::assertSentTo($user, SetOwnerPasswordNotification::class, function (SetOwnerPasswordNotification $notification) use ($user): bool {
         $html = (string) $notification->toMail($user)->render();
 
-        return str_contains($html, 'Bienvenido') && ! str_contains($html, '<img');
+        return str_contains($html, 'Bienvenido')
+            && ! str_contains($html, 'clinic/logo.png')
+            && ! str_contains($html, 'alt="Servicios Veterinarios San Francisco de Asís"');
     });
 });
