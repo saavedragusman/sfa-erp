@@ -51,6 +51,8 @@ services:
             timeout: 5s
     mailpit:
         image: 'axllent/mailpit:latest'
+        # Host 1025/8025 are taken by another project on the development machine, so mailpit is
+        # published on 1030 (SMTP) and 8030 (dashboard), which is where Mailpit listens inside.
         ports:
             - '${FORWARD_MAILPIT_PORT:-1030}:1025'
             - '${FORWARD_MAILPIT_DASHBOARD_PORT:-8030}:8025'

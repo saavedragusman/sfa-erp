@@ -46,6 +46,7 @@ final class OwnerPasswordSetupController extends Controller
             'emailConfirmed' => $owner !== null && Password::broker(self::BROKER)->tokenExists($owner, $token),
             'status' => $request->session()->get('status'),
             'clinicName' => $branding->name(),
+            'primaryColor' => $branding->primaryColor(),
             'clinicSlogan' => $branding->slogan(),
             'logoUrl' => $branding->logoUrl(),
             'contactEmail' => $branding->contactEmail(),

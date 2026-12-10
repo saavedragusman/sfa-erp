@@ -53,7 +53,8 @@ it('BR-08 renders the owner password form with the clinic design', function () {
         ->assertSee('Define tu contraseña')
         ->assertSee('Activación de cuenta de tutor')
         ->assertSee('Servicios Veterinarios San Francisco de Asís')
-        ->assertSee('Manos que sanan, Corazones que aman')
+        ->assertSee('Bienvenido')
+        ->assertDontSee('Manos que sanan')
         ->assertSee('Tutor registrado')
         ->assertSee('Mínimo 8 caracteres.')
         ->assertSee('Si el enlace ya expiró, pide uno nuevo en la clínica.')
@@ -80,9 +81,8 @@ it('BR-08 does not confirm the account for an email that has no tutor', function
         ->assertDontSee('Tutor registrado');
 });
 
-it('BR-08 hides the slogan and the contact email when the clinic has none', function () {
+it('BR-08 hides the contact email when the clinic has none', function () {
     $settings = app(ClinicSettings::class);
-    $settings->slogan = null;
     $settings->contact_email = null;
     $settings->save();
 

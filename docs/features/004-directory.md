@@ -621,9 +621,29 @@ Desviación menor del diseño en la Fase 2: `InvalidServiceException` agrega la 
   de recepción y pie legal.
 - Consume el contrato de tokens (`resources/css/tokens.css` como entrada de Vite) y las fuentes del
   parcial `partials/design-tokens`, igual que el panel: la página no usa Tailwind.
-- `ClinicSettings` incorpora `slogan` (opcional, editable en Ajustes); si está vacío no se imprime.
+- `ClinicSettings` incorpora `slogan` (opcional, editable en Ajustes); si está vacío no se imprime. El
+  default de la migración es `null`: una clínica nueva no hereda el lema de otra. La clínica semilla lo
+  escribe una vez en Ajustes.
 - La insignia «Tutor registrado» solo aparece cuando el token **y** el correo corresponden a una cuenta de
   tutor, para no reintroducir el oráculo de cuentas que se corrigió en la Fase 3.
+
+### 6.10 Correcciones de la 4R del bloque de diseño (`review-c07ee98bead9b731`)
+
+- **R3-001 (regresión real):** el correo del formulario quedó `readonly`, así que un enlace sin query
+  string (cliente de correo que la corta, un copiar/pegar parcial) dejaba el formulario inutilizable. Ahora
+  el campo es editable salvo cuando la cuenta ya está confirmada, y hay un test que envía sin `?email=`.
+- **R2-001:** el pie agrupaba cuatro condiciones en una sola guarda y podía imprimir una línea vacía;
+  ahora cada párrafo tiene su guarda (también en el correo).
+- **R2-002:** el color primario lo pasa el controlador; la vista ya no resuelve `ClinicBranding` desde el
+  contenedor.
+- **R3-003:** el default del lema pasó a `null` (una instalación nueva no imprime el lema de otra clínica).
+- **R3-004:** se agregó el test del lema a través de `UpdateClinicSettingsAction` (incluye blanco → `null`).
+- **R4-get-db-load:** el GET público, que ahora resuelve la cuenta para la insignia, quedó con
+  `throttle:30,1` además del `throttle:6,1` del POST.
+- **R2-003 / R3-005 / R4-dev-port-drift:** el mapeo de Mailpit (1030/8030) quedó documentado en `compose.yaml`.
+- **R4-mail-branding-db-coupling:** no requiere cambio: `ClinicBranding::read()` ya captura cualquier
+  fallo del store de settings y devuelve los valores por defecto, así que un store caído degrada el correo
+  en vez de romper el envío.
 
 ### 6.6 Notas del cierre de Fase 4 (`assess` high + 4R: `review-3809ee8ebebe3071`)
 

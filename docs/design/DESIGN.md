@@ -166,8 +166,9 @@ Los importes usan cifras tabulares (`font-variant-numeric: tabular-nums`).
 
 **Páginas públicas de autenticación:** referencia `docs/design/form-contrasena.jpeg`. La página
 `/cuenta/definir-contrasena` sigue ese modelo (barra superior con logo, nombre y «Portal de Tutores»,
-tarjeta con logo, nombre y lema, campos con íconos, medidor de fuerza, aviso ámbar y pie) y consume los
-tokens desde `resources/css/tokens.css`, porque no usa Tailwind.
+tarjeta con logo y saludo «Bienvenido» —sin repetir nombre ni lema porque el logo ya los incluye—,
+campos con íconos, medidor de fuerza, aviso ámbar y pie) y consume los tokens desde
+`resources/css/tokens.css`, porque no usa Tailwind.
 
 **Correo transaccional (desde F1):** referencia `docs/design/email.jpeg`. El logotipo de la clínica
 (`docs/design/logo.png`) ya contiene el nombre y el lema, así que el correo **no los repite** debajo del

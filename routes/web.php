@@ -10,7 +10,9 @@ Route::get('/', function () {
 });
 
 // BR-08: public page for a tutor to define their password. An owner never gets panel access.
+// The GET resolves the tutor account to decide the "Tutor registrado" badge, so it is throttled as well.
 Route::get('/cuenta/definir-contrasena/{token}', [OwnerPasswordSetupController::class, 'show'])
+    ->middleware('throttle:30,1')
     ->name('owner.password.reset');
 
 // The public form is unauthenticated, so it is throttled like any other password endpoint.

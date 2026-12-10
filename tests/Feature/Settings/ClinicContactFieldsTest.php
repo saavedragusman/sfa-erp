@@ -46,6 +46,30 @@ it('keeps the contact fields optional and empty is stored as null', function () 
         ->and(app(ClinicSettings::class)->website)->toBeNull();
 });
 
+it('stores and normalizes the clinic slogan through the action', function () {
+    $actor = userWithRole(RoleName::Admin);
+    $action = app(UpdateClinicSettingsAction::class);
+
+    $data = fn (?string $slogan): ClinicSettingsData => new ClinicSettingsData(
+        name: 'Clínica Nueva',
+        rif: null,
+        address: null,
+        phone: null,
+        primaryColor: '#4A749C',
+        timezone: 'America/Caracas',
+        logoPath: null,
+        slogan: $slogan,
+    );
+
+    $action->execute($actor, $data('Manos que sanan, Corazones que aman'));
+
+    expect(app(ClinicSettings::class)->slogan)->toBe('Manos que sanan, Corazones que aman');
+
+    $action->execute($actor, $data('   '));
+
+    expect(app(ClinicSettings::class)->slogan)->toBeNull();
+});
+
 it('rejects a malformed contact email or website', function (string $field, ?string $email, ?string $website) {
     expect(fn () => app(UpdateClinicSettingsAction::class)->execute(
         userWithRole(RoleName::Admin),
