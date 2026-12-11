@@ -625,7 +625,7 @@ Todas las migraciones son nuevas (nunca se editan migraciones aplicadas en `main
 
 ### Fase 4 · Tablero reactivo Filament 5 (`05`/`06`), `QueueCard` y toggle de aislamiento (`BR-04`, `BR-18`–`BR-22`, `wire:poll.5s.visible`) *(depende de Fases 1–3)*
 
-- [ ] **4.1 RED · Pantallas Filament/Livewire, polling acotado y seguridad UI:**
+- [x] **4.1 RED · Pantallas Filament/Livewire, polling acotado y seguridad UI:**
   - `it('BR-18 grants access to /vet/waiting-room only to staff with waiting_room.view permission')`
   - `it('BR-18 renders wire:poll.5s.visible only on WaitingRoomBoard and not on the full page or QuickCheckIn')`
   - `it('BR-19 creates a waiting room entry from QuickCheckIn and refreshes the board without N+1 queries')`
@@ -634,8 +634,8 @@ Todas las migraciones son nuevas (nunca se editan migraciones aplicadas en `main
   - `it('BR-22 lets doctor call next patient and complete consultation from Mi fila view')`
   - `it('BR-04 toggles doctor_patient_isolation from ManageClinicSettings and audits the change')`
   - Verificar `tests/Arch/ArchitectureTest.php` y `tests/Arch/NoRoleChecksTest.php` en verde (sin `hasRole` ni `DB::` en Filament/Livewire).
-- [ ] **4.2 GREEN · `App\Filament\Pages\WaitingRoom`, `App\Livewire\WaitingRoom\WaitingRoomBoard`, `App\Livewire\WaitingRoom\QuickCheckIn`, componente `<x-waiting-room.queue-card />`, estilos en `resources/css/filament/vet/theme.css` (usando tokens de `tokens.css`), toggle de `ClinicalSettings` en `ManageClinicSettings` y compilación `./vendor/bin/sail pnpm build`.**
-- [ ] **4.3 Cierre Fase 4:** `./vendor/bin/sail pnpm build` · `./vendor/bin/sail artisan test --filter="WaitingRoom|BR-04|BR-18|BR-19|BR-20|BR-21|BR-22"` · `./vendor/bin/sail artisan test` · `./vendor/bin/sail composer types:check` · `./vendor/bin/sail pint --test` · commit `feat(waiting-room): build reactive Filament waiting room board and doctor queue [BR-18][BR-20][BR-22]` · `assess`.
+- [x] **4.2 GREEN · `App\Filament\Pages\WaitingRoom`, `App\Livewire\WaitingRoom\WaitingRoomBoard`, `App\Livewire\WaitingRoom\QuickCheckIn`, componente `<x-waiting-room.queue-card />`, estilos en `resources/css/filament/vet/theme.css` (usando tokens de `tokens.css`), toggle de `ClinicalSettings` en `ManageClinicSettings` y compilación `./vendor/bin/sail pnpm build`.**
+- [x] **4.3 Cierre Fase 4:** `./vendor/bin/sail pnpm build` · `./vendor/bin/sail artisan test --filter="WaitingRoom|BR-04|BR-18|BR-19|BR-20|BR-21|BR-22"` · `./vendor/bin/sail artisan test` · `./vendor/bin/sail composer types:check` · `./vendor/bin/sail pint --test` · commit `feat(waiting-room): build reactive Filament waiting room board and doctor queue [BR-18][BR-20][BR-22]` · `assess`.
 
 ### Fase 5 · Prueba de carga `k6` (`p95 < 300 ms`) y criterios de salida de F1 *(depende de Fase 4)*
 
@@ -665,6 +665,6 @@ Todas las migraciones son nuevas (nunca se editan migraciones aplicadas en `main
 |---|---|---|---|
 | 1 · Permisos, `ClinicalSettings` y esquema `waiting_room_entries` | Fase 1: 25 passed (94 assertions) · suite: **352 passed / 1283 assertions** · `types:check`: 0 errores · `pint --test`: passed | `7794d01` | *Pendiente `assess` / 4R al cierre* |
 | 2 · Check-in, orden de fila y aislamiento `BR-04` | Fase 2: 16 passed (49 assertions) · suite: **368 passed / 1332 assertions** · `types:check`: 0 errores · `pint --test`: passed | `3608a77` | *Pendiente `assess` / 4R al cierre* |
-| 3 · Transiciones, llamada atómica y reasignación | Fase 3: 17 passed (59 assertions) · suite: **385 passed / 1391 assertions** · `types:check`: 0 errores · `pint --test`: passed | `Pendiente de hash en cierre` | *Pendiente `assess` / 4R al cierre* |
-| 4 · Tablero reactivo Filament 5 (`05`/`06`) y `wire:poll.5s.visible` | *Pendiente* | *Pendiente* | *Pendiente* |
+| 3 · Transiciones, llamada atómica y reasignación | Fase 3: 17 passed (59 assertions) · suite: **385 passed / 1391 assertions** · `types:check`: 0 errores · `pint --test`: passed | `df4d821` | *Pendiente `assess` / 4R al cierre* |
+| 4 · Tablero reactivo Filament 5 (`05`/`06`) y `wire:poll.5s.visible` | Fase 4: 58 passed (209 assertions) · `pnpm build`: passed (980 ms) · suite: **392 passed / 1431 assertions** · `types:check`: 0 errores · `pint --test`: passed | `Pendiente de hash en cierre` | *Pendiente `assess` al cierre* |
 | 5 · Carga `k6` (15 pantallas + check-ins, `p95 < 300 ms`) y salida F1 | *Pendiente* | *Pendiente* | *Pendiente* |
