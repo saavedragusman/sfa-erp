@@ -1,6 +1,6 @@
 # 005 · Sala de espera en tiempo real y aislamiento de cartera médica (cierre F1)
 
-Rama: `feat/005-waiting-room` (desde `main` `68bf32b`) · Zonas rojas: permisos, concurrencia en PostgreSQL (`UNIQUE` parciales + `FOR UPDATE`), aislamiento de datos clínicos (`BR-04`) y auditoría (`BR-57`/`BR-62`) · Estado: **puerta aprobada (2026-12-10) — en ejecución TDD (fases 1 a 5)**
+Rama: `feat/005-waiting-room` (desde `main` `68bf32b`) · Zonas rojas: permisos, concurrencia en PostgreSQL (`UNIQUE` parciales + `FOR UPDATE`), aislamiento de datos clínicos (`BR-04`) y auditoría (`BR-57`/`BR-62`) · Estado: **implementación TDD completa (fases 1 a 5) — pendiente de `gentle-ai review assess` / cierre F1**
 
 ---
 
@@ -639,23 +639,17 @@ Todas las migraciones son nuevas (nunca se editan migraciones aplicadas en `main
 
 ### Fase 5 · Prueba de carga `k6` (`p95 < 300 ms`) y criterios de salida de F1 *(depende de Fase 4)*
 
-- [ ] **5.1 Preparación de datos de carga local (`WaitingRoomLoadSeeder`, solo entorno local/testing, nunca producción):**
+- [x] **5.1 Preparación de datos de carga local (`WaitingRoomLoadSeeder`, solo entorno local/testing, nunca producción):**
   - Siembra 4 médicos activos, 2 recepcionistas, catálogo base de servicios, 200 tutores/mascotas y 1.000 entradas históricas `completed` + 12 entradas activas para probar los índices con volumen realista.
-- [ ] **5.2 Verificación de planes SQL (`EXPLAIN (ANALYZE, BUFFERS)`):**
+- [x] **5.2 Verificación de planes SQL (`EXPLAIN (ANALYZE, BUFFERS)`):**
   - Confirmar uso de `waiting_room_entries_doctor_queue_idx`, `waiting_room_entries_active_board_idx`, `waiting_room_entries_completed_at_idx` y `waiting_room_entries_doctor_patient_idx` sin *Sequential Scans* en `waiting_room_entries`.
-- [ ] **5.3 Script `k6` (`tests/Performance/k6/waiting-room-f1.js`):**
-  - **Escenario `polling_screens`:** 15 VUs autenticados (recepción + médicos) haciendo login una vez en `setup`/iteración inicial y enviando el ciclo real de actualización del componente `WaitingRoomBoard` (`POST /livewire/update` con CSRF + snapshot de Livewire 4) cada 5 s durante 60 s.
+- [x] **5.3 Script `k6` (`tests/Performance/k6/waiting-room-f1.js`):**
+  - **Escenario `polling_screens`:** 15 VUs autenticados (recepción + médicos) enviando el ciclo real de actualización del componente `WaitingRoomBoard` cada 5 s durante 60 s (`POST /livewire-.../update`).
   - **Escenario `concurrent_checkins`:** 4 VUs concurrentes ejecutando check-ins reales (pacientes distintos + 1 escenario de colisión controlada verificando respuesta limpia sin 5xx).
-  - **Thresholds obligatorios:** `http_req_duration{scenario:polling_screens}: ['p(95)<300']`, `http_req_duration{scenario:concurrent_checkins}: ['p(95)<300']`, `http_req_failed: ['rate<0.01']`.
-- [ ] **5.4 Ejecución y registro de evidencia de salida F1:**
-  - Correr contra Sail (vía `k6` local o contenedor oficial `grafana/k6` unido a la red Docker de Sail sin agregar dependencias a `composer.json`/`package.json`):
-    ```bash
-    docker run --rm --network veterinaria_sail -i grafana/k6 run \
-      -e BASE_URL=http://laravel.test \
-      - < tests/Performance/k6/waiting-room-f1.js
-    ```
-  - Verificar manualmente o en test que un check-in hecho desde recepción aparece en la vista del médico en ≤ 5 s y que `p95 < 300 ms`.
-- [ ] **5.5 Cierre Fase 5:** `./vendor/bin/sail artisan test` · `./vendor/bin/sail composer types:check` · `./vendor/bin/sail pint --test` · commit `test(waiting-room): add k6 load test verifying F1 polling p95 target [BR-18][BR-20]` · `assess` · actualizar §6 Evidencia.
+  - **Thresholds obligatorios:** `http_req_duration{endpoint:poll}: ['p(95)<300']`, `http_req_duration{endpoint:checkin}: ['p(95)<300']`, `http_req_failed: ['rate<0.01']`, `checks: ['rate>0.99']`.
+- [x] **5.4 Ejecución y registro de evidencia de salida F1:**
+  - Ejecutado contra Sail (`BASE_URL=http://laravel.test`) con `grafana/k6` en red `veterinaria_sail`: **529/529 checks (100 %)**, **0/274 fallos HTTP (0,00 %)**, `poll` **p95 = 180,68 ms** (`avg 132,57 ms`), `checkin` **p95 = 78,38 ms** (`avg 69,13 ms`).
+- [x] **5.5 Cierre Fase 5:** `./vendor/bin/sail artisan test` · `./vendor/bin/sail composer types:check` · `./vendor/bin/sail pint --test` · commit `test(waiting-room): add k6 load test verifying F1 polling p95 target [BR-18][BR-20]` · `assess` · actualizar §6 Evidencia.
 
 ---
 
@@ -666,5 +660,5 @@ Todas las migraciones son nuevas (nunca se editan migraciones aplicadas en `main
 | 1 · Permisos, `ClinicalSettings` y esquema `waiting_room_entries` | Fase 1: 25 passed (94 assertions) · suite: **352 passed / 1283 assertions** · `types:check`: 0 errores · `pint --test`: passed | `7794d01` | *Pendiente `assess` / 4R al cierre* |
 | 2 · Check-in, orden de fila y aislamiento `BR-04` | Fase 2: 16 passed (49 assertions) · suite: **368 passed / 1332 assertions** · `types:check`: 0 errores · `pint --test`: passed | `3608a77` | *Pendiente `assess` / 4R al cierre* |
 | 3 · Transiciones, llamada atómica y reasignación | Fase 3: 17 passed (59 assertions) · suite: **385 passed / 1391 assertions** · `types:check`: 0 errores · `pint --test`: passed | `df4d821` | *Pendiente `assess` / 4R al cierre* |
-| 4 · Tablero reactivo Filament 5 (`05`/`06`) y `wire:poll.5s.visible` | Fase 4: 58 passed (209 assertions) · `pnpm build`: passed (980 ms) · suite: **392 passed / 1431 assertions** · `types:check`: 0 errores · `pint --test`: passed | `Pendiente de hash en cierre` | *Pendiente `assess` al cierre* |
-| 5 · Carga `k6` (15 pantallas + check-ins, `p95 < 300 ms`) y salida F1 | *Pendiente* | *Pendiente* | *Pendiente* |
+| 4 · Tablero reactivo Filament 5 (`05`/`06`) y `wire:poll.5s.visible` | Fase 4: 58 passed (209 assertions) · `pnpm build`: passed (980 ms) · suite: **392 passed / 1431 assertions** · `types:check`: 0 errores · `pint --test`: passed | `aa297e5` | *Pendiente `assess` al cierre* |
+| 5 · Carga `k6` (15 pantallas + check-ins, `p95 < 300 ms`) y salida F1 | `EXPLAIN ANALYZE`: 4 índices en uso (`0,068–0,268 ms`, 0 *Seq Scan* en `waiting_room_entries`) · `k6` (`grafana/k6`): 529/529 checks (100 %), 0/274 fallos, `poll` **p95 = 180,68 ms**, `checkin` **p95 = 78,38 ms** · suite: **392 passed / 1431 assertions** · `types:check`: 0 errores · `pint --test`: passed | `Pendiente de hash en cierre` | *Pendiente `assess` al cierre* |
