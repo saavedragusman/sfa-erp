@@ -606,13 +606,13 @@ Todas las migraciones son nuevas (nunca se editan migraciones aplicadas en `main
 
 ### Fase 3 · Transiciones de estado, llamada atómica y reasignación (`BR-21`, `BR-22`, `BR-61`, `DEC-19`) *(zona roja: concurrencia y permisos; depende de Fase 2)*
 
-- [ ] **3.1 RED · `TransitionWaitingEntryAction` (`BR-21`):**
+- [x] **3.1 RED · `TransitionWaitingEntryAction` (`BR-21`):**
   - `it('BR-21 rejects transition from completed back to waiting')` *(test exacto del catálogo → `InvalidStateTransitionException`)*
   - `it('BR-21 rejects invalid transitions from cancelled, no_show and waiting to completed')`
   - `it('BR-21 allows waiting to cancelled and no_show for authorized staff and records cancelled_at')`
   - `it('BR-21 allows in_consultation to completed for assigned doctor and records completed_at')`
   - `it('BR-21 does not allow bypassing BR-22 busy doctor check via TransitionWaitingEntryAction')`
-- [ ] **3.2 RED · `CallPatientAction` y `ReassignWaitingEntryAction` (`BR-22`, `BR-61`, `DEC-19`):**
+- [x] **3.2 RED · `CallPatientAction` y `ReassignWaitingEntryAction` (`BR-22`, `BR-61`, `DEC-19`):**
   - `it('BR-22 prevents a doctor from having two patients in consultation')` *(test exacto del catálogo → `DoctorBusyException`)*
   - `it('BR-22 allows only the assigned doctor to call their waiting patient')`
   - `it('BR-22 atomically assigns an open urgency to the first doctor who calls it and rejects a second doctor')` *(incluye verificación de contención)*
@@ -620,8 +620,8 @@ Todas las migraciones son nuevas (nunca se editan migraciones aplicadas en `main
   - `it('BR-22 rejects reassigning an entry that is not in waiting status or to a deactivated doctor')`
   - `it('BR-22 forbids a doctor from reassigning another doctor waiting entry')`
   - `it('BR-22 denies all destructive abilities explicitly in WaitingRoomEntryPolicy')`
-- [ ] **3.3 GREEN · `WaitingRoomEntryPolicy` (8 habilidades estándar + `call`, `reassign`, `transition`), `InvalidStateTransitionException`, `DoctorBusyException`, DTOs, `CallPatientAction`, `TransitionWaitingEntryAction` y `ReassignWaitingEntryAction`.**
-- [ ] **3.4 Cierre Fase 3:** `./vendor/bin/sail artisan test --filter="BR-21|BR-22|BR-61"` · `./vendor/bin/sail artisan test` · `./vendor/bin/sail composer types:check` · `./vendor/bin/sail pint --test` · commit `feat(waiting-room): enforce state transitions, atomic patient calls and reassignment [BR-21][BR-22]` · `assess` + 4R.
+- [x] **3.3 GREEN · `WaitingRoomEntryPolicy` (8 habilidades estándar + `call`, `reassign`, `transition`), `InvalidStateTransitionException`, `DoctorBusyException`, DTOs, `CallPatientAction`, `TransitionWaitingEntryAction` y `ReassignWaitingEntryAction`.**
+- [x] **3.4 Cierre Fase 3:** `./vendor/bin/sail artisan test --filter="BR-21|BR-22|BR-61"` · `./vendor/bin/sail artisan test` · `./vendor/bin/sail composer types:check` · `./vendor/bin/sail pint --test` · commit `feat(waiting-room): enforce state transitions, atomic patient calls and reassignment [BR-21][BR-22]` · `assess` + 4R.
 
 ### Fase 4 · Tablero reactivo Filament 5 (`05`/`06`), `QueueCard` y toggle de aislamiento (`BR-04`, `BR-18`–`BR-22`, `wire:poll.5s.visible`) *(depende de Fases 1–3)*
 
@@ -664,7 +664,7 @@ Todas las migraciones son nuevas (nunca se editan migraciones aplicadas en `main
 | Fase | Test → resultado | Commit | Revisión (`assess` / 4R) |
 |---|---|---|---|
 | 1 · Permisos, `ClinicalSettings` y esquema `waiting_room_entries` | Fase 1: 25 passed (94 assertions) · suite: **352 passed / 1283 assertions** · `types:check`: 0 errores · `pint --test`: passed | `7794d01` | *Pendiente `assess` / 4R al cierre* |
-| 2 · Check-in, orden de fila y aislamiento `BR-04` | Fase 2: 16 passed (49 assertions) · suite: **368 passed / 1332 assertions** · `types:check`: 0 errores · `pint --test`: passed | `Pendiente de hash en cierre` | *Pendiente `assess` / 4R al cierre* |
-| 3 · Transiciones, llamada atómica y reasignación | *Pendiente* | *Pendiente* | *Pendiente* |
+| 2 · Check-in, orden de fila y aislamiento `BR-04` | Fase 2: 16 passed (49 assertions) · suite: **368 passed / 1332 assertions** · `types:check`: 0 errores · `pint --test`: passed | `3608a77` | *Pendiente `assess` / 4R al cierre* |
+| 3 · Transiciones, llamada atómica y reasignación | Fase 3: 17 passed (59 assertions) · suite: **385 passed / 1391 assertions** · `types:check`: 0 errores · `pint --test`: passed | `Pendiente de hash en cierre` | *Pendiente `assess` / 4R al cierre* |
 | 4 · Tablero reactivo Filament 5 (`05`/`06`) y `wire:poll.5s.visible` | *Pendiente* | *Pendiente* | *Pendiente* |
 | 5 · Carga `k6` (15 pantallas + check-ins, `p95 < 300 ms`) y salida F1 | *Pendiente* | *Pendiente* | *Pendiente* |
