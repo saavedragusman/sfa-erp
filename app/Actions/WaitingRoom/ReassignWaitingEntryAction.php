@@ -28,15 +28,7 @@ final class ReassignWaitingEntryAction
     {
         Gate::forUser($actor)->authorize('reassign', $entry);
 
-        $targetDoctor = User::query()->with('roles')->find($data->doctorId);
-
-        if (! $targetDoctor instanceof User || ! $this->eligibility->isActiveDoctor($targetDoctor)) {
-            throw ValidationException::withMessages([
-                'doctor_id' => 'El médico seleccionado no está activo o no tiene perfil médico.',
-            ]);
-        }
-
-        return DB::transaction(function () use ($entry, $targetDoctor): WaitingRoomEntry {
+        return DB::transaction(function () use ($entry, $data): WaitingRoomEntry {
             /** @var WaitingRoomEntry $locked */
             $locked = WaitingRoomEntry::query()
                 ->with('service')
@@ -51,6 +43,15 @@ final class ReassignWaitingEntryAction
             if ($locked->service->category === ServiceCategory::Grooming) {
                 throw ValidationException::withMessages([
                     'doctor_id' => 'Las entradas de peluquería no se reasignan a un médico.',
+                ]);
+            }
+
+            // Validate target doctor inside the transaction under row lock to prevent BR-61 TOCTOU.
+            $targetDoctor = User::query()->with('roles')->whereKey($data->doctorId)->lockForUpdate()->first();
+
+            if (! $targetDoctor instanceof User || ! $this->eligibility->isActiveDoctor($targetDoctor)) {
+                throw ValidationException::withMessages([
+                    'doctor_id' => 'El médico seleccionado no está activo o no tiene perfil médico.',
                 ]);
             }
 

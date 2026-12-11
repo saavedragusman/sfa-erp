@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Actions\Catalog\DeactivateServiceAction;
 use App\Actions\Catalog\UpsertServiceAction;
 use App\Actions\Directory\RegisterOwnerAction;
 use App\Actions\Directory\RegisterPatientAction;
@@ -9,11 +10,13 @@ use App\Actions\Settings\DeactivateStaffMemberAction;
 use App\Actions\WaitingRoom\CallPatientAction;
 use App\Actions\WaitingRoom\CheckInPatientAction;
 use App\Actions\WaitingRoom\ReassignWaitingEntryAction;
+use App\Actions\WaitingRoom\TransitionWaitingEntryAction;
 use App\DTOs\Catalog\ServiceData;
 use App\DTOs\Directory\OwnerData;
 use App\DTOs\Directory\PatientData;
 use App\DTOs\WaitingRoom\CheckInPatientData;
 use App\DTOs\WaitingRoom\ReassignWaitingEntryData;
+use App\DTOs\WaitingRoom\TransitionWaitingEntryData;
 use App\Enums\PatientSpecies;
 use App\Enums\RoleName;
 use App\Enums\ServiceCategory;
@@ -223,3 +226,72 @@ it('BR-22 denies all destructive abilities explicitly in WaitingRoomEntryPolicy'
         ->and(Gate::forUser($f['reception'])->allows($ability, $target))->toBeFalse()
         ->and(Gate::forUser($f['docA'])->allows($ability, $target))->toBeFalse();
 })->with(['update', 'delete', 'deleteAny', 'restore', 'forceDelete']);
+
+it('BR-22 calls and reassigns a waiting entry even after its catalog service was soft-deleted', function () {
+    $f = wrCallFixtures();
+    $p1 = wrCallPatient($f['owner'], 'Toby');
+
+    $entry = app(CheckInPatientAction::class)->execute($f['reception'], new CheckInPatientData(
+        $p1->getKey(),
+        $f['clinicalService']->getKey(),
+        1,
+        $f['docA']->getKey(),
+    ));
+
+    app(DeactivateServiceAction::class)->execute($f['admin'], $f['clinicalService']);
+
+    $reassigned = app(ReassignWaitingEntryAction::class)->execute(
+        $f['reception'],
+        $entry,
+        new ReassignWaitingEntryData($f['docB']->getKey()),
+    );
+
+    $called = app(CallPatientAction::class)->execute($f['docB'], $reassigned);
+    $completed = app(TransitionWaitingEntryAction::class)->execute(
+        $f['docB'],
+        $called,
+        new TransitionWaitingEntryData(WaitingRoomStatus::Completed),
+    );
+
+    expect($completed->status)->toBe(WaitingRoomStatus::Completed)
+        ->and($completed->doctor_id)->toBe($f['docB']->getKey());
+});
+
+it('BR-21 prevents bypassing BR-22 busy check when TransitionWaitingEntryAction receives a stale snapshot', function () {
+    $f = wrCallFixtures();
+    $otherService = app(UpsertServiceAction::class)->execute($f['admin'], new ServiceData(
+        name: 'Ecografía auxiliar',
+        category: ServiceCategory::Other,
+        priceUsd: '15.00',
+        durationMinutes: 20,
+    ));
+
+    $p1 = wrCallPatient($f['owner'], 'Max');
+    $p2 = wrCallPatient($f['owner'], 'Kira');
+
+    $checkIn = app(CheckInPatientAction::class);
+    $e1 = $checkIn->execute($f['reception'], new CheckInPatientData($p1->getKey(), $otherService->getKey(), 1, $f['docA']->getKey()));
+    $e2 = $checkIn->execute($f['reception'], new CheckInPatientData($p2->getKey(), $otherService->getKey(), 1, null));
+
+    app(CallPatientAction::class)->execute($f['docA'], $e1);
+
+    // Capture a stale snapshot before reassignment while doctor_id was still null.
+    $stale = WaitingRoomEntry::query()->findOrFail($e2->getKey());
+
+    app(ReassignWaitingEntryAction::class)->execute($f['reception'], $e2, new ReassignWaitingEntryData($f['docA']->getKey()));
+
+    expect(fn () => app(TransitionWaitingEntryAction::class)->execute(
+        $f['reception'],
+        $stale,
+        new TransitionWaitingEntryData(WaitingRoomStatus::InConsultation),
+    ))->toThrow(AuthorizationException::class);
+
+    expect(fn () => app(TransitionWaitingEntryAction::class)->execute(
+        $f['docA'],
+        $stale,
+        new TransitionWaitingEntryData(WaitingRoomStatus::InConsultation),
+    ))->toThrow(AuthorizationException::class);
+
+    expect($e2->fresh()?->status)->toBe(WaitingRoomStatus::Waiting)
+        ->and(WaitingRoomEntry::query()->where('doctor_id', $f['docA']->getKey())->where('status', WaitingRoomStatus::InConsultation->value)->count())->toBe(1);
+});

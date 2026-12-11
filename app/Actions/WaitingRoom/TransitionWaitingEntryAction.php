@@ -40,13 +40,20 @@ final class TransitionWaitingEntryAction
             return $this->callPatient->execute($actor, $entry);
         }
 
-        return DB::transaction(function () use ($entry, $data): WaitingRoomEntry {
+        return DB::transaction(function () use ($actor, $entry, $data): WaitingRoomEntry {
             /** @var WaitingRoomEntry $locked */
             $locked = WaitingRoomEntry::query()
                 ->with('service')
                 ->whereKey($entry->getKey())
                 ->lockForUpdate()
                 ->firstOrFail();
+
+            if (
+                $data->targetStatus === WaitingRoomStatus::InConsultation
+                && ($locked->doctor_id !== null || $locked->service->category === ServiceCategory::Clinical)
+            ) {
+                return $this->callPatient->execute($actor, $locked);
+            }
 
             if (! $locked->status->canTransitionTo($data->targetStatus)) {
                 throw InvalidStateTransitionException::between($locked->status, $data->targetStatus);

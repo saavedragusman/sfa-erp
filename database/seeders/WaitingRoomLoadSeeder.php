@@ -18,6 +18,7 @@ use App\Models\WaitingRoomEntry;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use RuntimeException;
 
 /**
  * Local/testing load seeder for F1 k6 benchmarks (never called from DatabaseSeeder).
@@ -26,6 +27,10 @@ class WaitingRoomLoadSeeder extends Seeder
 {
     public function run(): void
     {
+        if (! app()->environment(['local', 'testing'])) {
+            throw new RuntimeException('WaitingRoomLoadSeeder can only run in local or testing environments.');
+        }
+
         $this->call(RolesAndPermissionsSeeder::class);
 
         $passwordHash = Hash::make('password');
