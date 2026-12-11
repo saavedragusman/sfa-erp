@@ -10,6 +10,8 @@ use App\Filament\Resources\Directory\Pages\ListPatients;
 use App\Filament\Resources\Directory\Schemas\PatientForm;
 use App\Filament\Resources\Directory\Tables\PatientsTable;
 use App\Models\Patient;
+use App\Models\User;
+use App\Queries\Clinical\AccessiblePatientsQuery;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -43,6 +45,12 @@ class PatientResource extends Resource
      */
     public static function getEloquentQuery(): Builder
     {
+        $actor = auth()->user();
+
+        if ($actor instanceof User) {
+            return app(AccessiblePatientsQuery::class)->forUser($actor);
+        }
+
         return Patient::query()->with('owner');
     }
 

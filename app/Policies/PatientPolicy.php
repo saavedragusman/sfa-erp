@@ -8,11 +8,15 @@ use App\Enums\Permission;
 use App\Models\Owner;
 use App\Models\Patient;
 use App\Models\User;
+use App\Models\WaitingRoomEntry;
+use App\Queries\Clinical\AccessiblePatientsQuery;
+use App\Settings\ClinicalSettings;
 
 /**
- * BR-03 and BR-09: the staff reads and writes patients through the directory permissions, while an
- * owner only ever sees the patients of its own file. Ownership is resolved with a query against the
- * owner row, never with a role check and never by lazy loading a relation inside the policy.
+ * BR-03, BR-04 and BR-09: staff holding `patients.view_all` always read patients, staff with
+ * `patients.view` only respect `ClinicalSettings::$doctor_patient_isolation`, and owners see only
+ * their own file. Ownership and isolation are resolved with targeted existence queries, never
+ * role checks or lazy loading.
  *
  * Every standard ability is declared explicitly because Filament allows whatever a policy omits, and a
  * patient is never deleted: the clinical history and the audit trail point at that row forever.
@@ -26,8 +30,20 @@ final class PatientPolicy
 
     public function view(User $actor, Patient $patient): bool
     {
-        if ($this->canView($actor)) {
+        if ($actor->checkPermissionTo(Permission::PatientsViewAll->value)) {
             return true;
+        }
+
+        if ($this->canView($actor)) {
+            if (! app(ClinicalSettings::class)->doctor_patient_isolation) {
+                return true;
+            }
+
+            return WaitingRoomEntry::query()
+                ->where('patient_id', $patient->getKey())
+                ->where('doctor_id', $actor->getKey())
+                ->whereIn('status', AccessiblePatientsQuery::grantingStatuses())
+                ->exists();
         }
 
         return Owner::query()

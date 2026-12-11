@@ -583,7 +583,7 @@ Todas las migraciones son nuevas (nunca se editan migraciones aplicadas en `main
 
 ### Fase 2 · Check-in, ordenamiento de fila y aislamiento de cartera (`BR-18`, `BR-19`, `BR-20`, `BR-04`, `BR-61`) *(zona roja: permisos y aislamiento de datos; depende de Fase 1)*
 
-- [ ] **2.1 RED · `CheckInPatientAction` (`BR-18`, `BR-19`, `BR-61`):**
+- [x] **2.1 RED · `CheckInPatientAction` (`BR-18`, `BR-19`, `BR-61`):**
   - `it('BR-18 rejects a second active entry for the same patient')` *(test exacto del catálogo → `PatientAlreadyInWaitingRoomException`)*
   - `it('BR-18 forbids check-in without waiting_room.check_in permission')`
   - `it('BR-19 requires a doctor for clinical services and a groomer for grooming')` *(test exacto del catálogo → `ValidationException`)*
@@ -591,18 +591,18 @@ Todas las migraciones son nuevas (nunca se editan migraciones aplicadas en `main
   - `it('BR-19 allows optional doctor for other category services')`
   - `it('BR-19 rejects archived services and priorities outside 1..3')`
   - `it('BR-61 rejects assigning a deactivated doctor on check-in')`
-- [ ] **2.2 RED · `DoctorQueueQuery` y `WaitingRoomBoardQuery` (`BR-20`):**
+- [x] **2.2 RED · `DoctorQueueQuery` y `WaitingRoomBoardQuery` (`BR-20`):**
   - `it('BR-20 orders queue by priority desc then arrival asc')` *(test exacto del catálogo)*
   - `it('BR-20 excludes non-waiting entries and loads relations without N+1 queries')`
   - `it('BR-20 includes open urgencies in doctor queue when requested under DEC-19')`
-- [ ] **2.3 RED · `AccessiblePatientsQuery` y `PatientPolicy` (`BR-04`, `BR-03`):**
+- [x] **2.3 RED · `AccessiblePatientsQuery` y `PatientPolicy` (`BR-04`, `BR-03`):**
   - `it('BR-04 hides unassigned patients from doctor when isolation mode is on')` *(test exacto del catálogo)*
   - `it('BR-04 shows assigned patients in waiting, in_consultation and completed to doctor when isolation mode is on')` *(excluido `cancelled` y `no_show`)*
   - `it('BR-04 shows all patients to doctor when isolation mode is off')`
   - `it('BR-04 never hides patients from reception, manager or admin when isolation mode is on')`
   - `it('BR-04 enforces patient isolation in PatientPolicy view and PatientResource query while preserving BR-03 owner access')`
-- [ ] **2.4 GREEN · `DoctorEligibility`, `WaitingRoomConflict`, `PatientAlreadyInWaitingRoomException`, `CheckInPatientData`, `CheckInPatientAction`, `ActiveDoctorsQuery`, `DoctorQueueQuery`, `WaitingRoomBoardQuery`, `AccessiblePatientsQuery`, actualización de `PatientPolicy` y `PatientResource`.**
-- [ ] **2.5 Cierre Fase 2:** `./vendor/bin/sail artisan test --filter="BR-04|BR-18|BR-19|BR-20|BR-61"` · `./vendor/bin/sail artisan test` · `./vendor/bin/sail composer types:check` · `./vendor/bin/sail pint --test` · commit `feat(waiting-room): implement patient check-in, queue ordering and doctor isolation [BR-04][BR-18][BR-19][BR-20]` · `assess` + 4R.
+- [x] **2.4 GREEN · `DoctorEligibility`, `WaitingRoomConflict`, `PatientAlreadyInWaitingRoomException`, `CheckInPatientData`, `CheckInPatientAction`, `ActiveDoctorsQuery`, `DoctorQueueQuery`, `WaitingRoomBoardQuery`, `AccessiblePatientsQuery`, actualización de `PatientPolicy` y `PatientResource`.**
+- [x] **2.5 Cierre Fase 2:** `./vendor/bin/sail artisan test --filter="BR-04|BR-18|BR-19|BR-20|BR-61"` · `./vendor/bin/sail artisan test` · `./vendor/bin/sail composer types:check` · `./vendor/bin/sail pint --test` · commit `feat(waiting-room): implement patient check-in, queue ordering and doctor isolation [BR-04][BR-18][BR-19][BR-20]` · `assess` + 4R.
 
 ### Fase 3 · Transiciones de estado, llamada atómica y reasignación (`BR-21`, `BR-22`, `BR-61`, `DEC-19`) *(zona roja: concurrencia y permisos; depende de Fase 2)*
 
@@ -663,8 +663,8 @@ Todas las migraciones son nuevas (nunca se editan migraciones aplicadas en `main
 
 | Fase | Test → resultado | Commit | Revisión (`assess` / 4R) |
 |---|---|---|---|
-| 1 · Permisos, `ClinicalSettings` y esquema `waiting_room_entries` | Fase 1: 25 passed (94 assertions) · suite: **352 passed / 1283 assertions** · `types:check`: 0 errores · `pint --test`: passed | `Pendiente de hash en cierre` | *Pendiente `assess` / 4R al cierre* |
-| 2 · Check-in, orden de fila y aislamiento `BR-04` | *Pendiente* | *Pendiente* | *Pendiente* |
+| 1 · Permisos, `ClinicalSettings` y esquema `waiting_room_entries` | Fase 1: 25 passed (94 assertions) · suite: **352 passed / 1283 assertions** · `types:check`: 0 errores · `pint --test`: passed | `7794d01` | *Pendiente `assess` / 4R al cierre* |
+| 2 · Check-in, orden de fila y aislamiento `BR-04` | Fase 2: 16 passed (49 assertions) · suite: **368 passed / 1332 assertions** · `types:check`: 0 errores · `pint --test`: passed | `Pendiente de hash en cierre` | *Pendiente `assess` / 4R al cierre* |
 | 3 · Transiciones, llamada atómica y reasignación | *Pendiente* | *Pendiente* | *Pendiente* |
 | 4 · Tablero reactivo Filament 5 (`05`/`06`) y `wire:poll.5s.visible` | *Pendiente* | *Pendiente* | *Pendiente* |
 | 5 · Carga `k6` (15 pantallas + check-ins, `p95 < 300 ms`) y salida F1 | *Pendiente* | *Pendiente* | *Pendiente* |
