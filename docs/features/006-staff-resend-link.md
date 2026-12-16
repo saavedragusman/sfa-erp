@@ -1,6 +1,6 @@
 # 006 · Reenvío del enlace de contraseña al personal (BR-59)
 
-Rama: `feat/006-staff-resend-link` (desde `main`, `68bf32b`) · Zona roja: permisos y auditoría (proponer 4R al cerrar) · Estado: **puerta pendiente de aprobación**
+Rama: `feat/006-staff-resend-link` (desde `main`, con los fixes de QA de la F1 en la misma rama) · Zona roja: permisos y auditoría (proponer 4R al cerrar) · Estado: **puerta pendiente de aprobación**
 
 ## 1. Spec
 Pedido del usuario, literal:
@@ -80,4 +80,4 @@ Cada tarea sigue TDD estricto (RED → GREEN → refactor) con nombres que empie
 - [ ] 3.1 Un commit por fase con id de regla y tests; `gentle-ai review assess` sobre el rango; proponer 4R (zona roja) y esperar decisión.
 - [ ] 3.2 `mem_save` de las decisiones técnicas y actualizar este documento con evidencia (tests, commits, nivel).
 
-**Pendiente fuera de este documento.** La lista de issues a corregir que el usuario pidió en el mismo mensaje no se conoce todavía; si son hallazgos de la QA de 005 se corrigen en `feat/005-waiting-room` (sin mergear), no en esta rama.
+**Fixes de QA en esta misma rama.** El pedido original agrupaba los fixes y este reenvío en una sola rama: `b7fa2f2` (cabecera de la 005 marcada como mergeada en `main`) y `3fbce7f` (contraste de las etiquetas del sidebar y desactivación del modo oscuro en el panel). Siguen otros hallazgos de la QA a medida que aparezcan.
