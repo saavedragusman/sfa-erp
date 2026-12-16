@@ -41,3 +41,15 @@ it('BR-62 serves the panel theme built from the design tokens', function () {
 
     expect(panelHtml())->toContain((string) $manifest['resources/css/filament/vet/theme.css']['file']);
 });
+
+it('BR-62 keeps the panel in the light design palette without a dark mode switcher', function () {
+    expect(filament()->getPanel('vet')->hasDarkMode())->toBeFalse();
+});
+
+it('BR-62 styles sidebar labels with the brand calm token so they stay legible on ink', function () {
+    $theme = file_get_contents(resource_path('css/filament/vet/theme.css'));
+
+    expect($theme)
+        ->toContain(".fi-sidebar-item-label {\n    color: var(--brand-calm);")
+        ->toContain('.fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label');
+});

@@ -47,6 +47,11 @@ body {
     color: var(--brand-calm);
 }
 
+/* Filament paints the label with its own gray on top of the ink menu, so the token is set here too. */
+.fi-sidebar-item-label {
+    color: var(--brand-calm);
+}
+
 .fi-sidebar-item-btn > .fi-icon {
     color: color-mix(in srgb, var(--brand-calm) 82%, transparent);
 }
@@ -57,9 +62,19 @@ body {
     color: #fff;
 }
 
+.fi-sidebar-item-btn:hover .fi-sidebar-item-label,
+.fi-sidebar-item-btn:focus-visible .fi-sidebar-item-label {
+    color: #fff;
+}
+
 .fi-sidebar-item.fi-active > .fi-sidebar-item-btn,
 .fi-sidebar-item-active > .fi-sidebar-item-btn {
     background-color: var(--brand-primary);
+    color: #fff;
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label,
+.fi-sidebar-item-active > .fi-sidebar-item-btn > .fi-sidebar-item-label {
     color: #fff;
 }
 
