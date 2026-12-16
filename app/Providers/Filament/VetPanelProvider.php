@@ -35,6 +35,7 @@ class VetPanelProvider extends PanelProvider
             ->id(self::ID)
             ->path('vet')
             ->login()
+            ->darkMode(false)
             ->passwordReset(resetAction: ResetStaffPassword::class)
             ->brandName(fn (): string => app(ClinicBranding::class)->name())
             ->brandLogo(fn (): ?string => app(ClinicBranding::class)->logoUrl())
