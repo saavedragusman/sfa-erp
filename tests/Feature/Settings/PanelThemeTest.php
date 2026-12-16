@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Enums\RoleName;
 use App\Settings\ClinicSettings;
+use Filament\Support\Enums\Width;
 
 require_once __DIR__.'/StaffTestHelpers.php';
 
@@ -46,9 +47,9 @@ it('BR-62 keeps the panel in the light design palette without a dark mode switch
     expect(filament()->getPanel('vet')->hasDarkMode())->toBeFalse();
 });
 
-it('BR-62 lets the panel content use 90% of the available width like prototype 05', function () {
-    expect(filament()->getPanel('vet')->getMaxContentWidth())->toBe('fi-width-90')
-        ->and(panelHtml())->toContain('fi-width-90');
+it('BR-62 lets the panel content use the full available width like prototype 05', function () {
+    expect(filament()->getPanel('vet')->getMaxContentWidth())->toBe(Width::Full)
+        ->and(panelHtml())->toContain('fi-width-full');
 });
 
 it('BR-62 styles sidebar labels with the brand calm token so they stay legible on ink', function () {

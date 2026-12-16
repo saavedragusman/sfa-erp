@@ -13,6 +13,7 @@ use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
+use Filament\Support\Enums\Width;
 use Filament\View\PanelsRenderHook;
 use Filament\Widgets\AccountWidget;
 use Filament\Widgets\FilamentInfoWidget;
@@ -36,8 +37,8 @@ class VetPanelProvider extends PanelProvider
             ->path('vet')
             ->login()
             ->darkMode(false)
-            // DESIGN.md §5 (prototipo 05): el contenido ocupa casi todo el ancho útil, no los 1280 px por defecto.
-            ->maxContentWidth('fi-width-90')
+            // DESIGN.md §5 (prototipo 05): el contenido ocupa todo el ancho útil, no los 1280 px por defecto.
+            ->maxContentWidth(Width::Full)
             ->passwordReset(resetAction: ResetStaffPassword::class)
             ->brandName(fn (): string => app(ClinicBranding::class)->name())
             ->brandLogo(fn (): ?string => app(ClinicBranding::class)->logoUrl())
