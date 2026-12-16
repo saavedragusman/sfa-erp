@@ -87,6 +87,11 @@ body {
     color: color-mix(in srgb, var(--brand-calm) 72%, transparent);
 }
 
+/* Contenedor principal (§5, prototipo 05): ~90% del ancho útil, no el max-w-7xl que Filament aplica por defecto. */
+.fi-main.fi-width-90 {
+    max-width: 90%;
+}
+
 /* Cabecera (§3, §4) */
 .fi-topbar {
     background-color: var(--bg-card);

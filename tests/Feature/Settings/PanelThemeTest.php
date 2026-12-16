@@ -46,6 +46,11 @@ it('BR-62 keeps the panel in the light design palette without a dark mode switch
     expect(filament()->getPanel('vet')->hasDarkMode())->toBeFalse();
 });
 
+it('BR-62 lets the panel content use 90% of the available width like prototype 05', function () {
+    expect(filament()->getPanel('vet')->getMaxContentWidth())->toBe('fi-width-90')
+        ->and(panelHtml())->toContain('fi-width-90');
+});
+
 it('BR-62 styles sidebar labels with the brand calm token so they stay legible on ink', function () {
     $theme = file_get_contents(resource_path('css/filament/vet/theme.css'));
 
