@@ -22,7 +22,14 @@ enum Permission: string
     case OwnersCreate = 'owners.create';
     case OwnersUpdate = 'owners.update';
     case PatientsView = 'patients.view';
+    case PatientsViewAll = 'patients.view_all';
     case PatientsCreate = 'patients.create';
     case PatientsUpdate = 'patients.update';
     case CatalogManage = 'catalog.manage';
+    case WaitingRoomView = 'waiting_room.view';
+    case WaitingRoomViewAll = 'waiting_room.view_all';
+    case WaitingRoomCheckIn = 'waiting_room.check_in';
+    case WaitingRoomCall = 'waiting_room.call';
+    case WaitingRoomReassign = 'waiting_room.reassign';
+    case WaitingRoomManage = 'waiting_room.manage';
 }

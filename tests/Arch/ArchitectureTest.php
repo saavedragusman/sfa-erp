@@ -18,7 +18,7 @@ arch('DTOs are readonly')
     ->toBeReadonly();
 
 arch('the DB facade stays out of the UI and job layers')
-    ->expect(['App\Filament', 'App\Http\Controllers', 'App\Jobs'])
+    ->expect(['App\Filament', 'App\Livewire', 'App\Http\Controllers', 'App\Jobs'])
     ->not->toUse(['Illuminate\Support\Facades\DB']);
 
 arch('actions do not depend on the transport layer')

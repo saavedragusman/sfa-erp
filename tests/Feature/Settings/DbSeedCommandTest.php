@@ -42,6 +42,41 @@ it('BR-01 db:seed seeds all directory and catalog permissions on an empty databa
         ->and(seededPermissions(RoleName::Reception))->not->toContain(Permission::CatalogManage->value);
 });
 
+it('BR-01 db:seed seeds all waiting room permissions on an empty database', function () {
+    $waitingRoomPermissions = [
+        Permission::PatientsViewAll->value,
+        Permission::WaitingRoomView->value,
+        Permission::WaitingRoomViewAll->value,
+        Permission::WaitingRoomCheckIn->value,
+        Permission::WaitingRoomCall->value,
+        Permission::WaitingRoomReassign->value,
+        Permission::WaitingRoomManage->value,
+    ];
+
+    $this->artisan('db:seed')->assertSuccessful();
+
+    expect(PermissionModel::query()->whereIn('name', $waitingRoomPermissions)->count())->toBe(count($waitingRoomPermissions))
+        ->and(seededPermissions(RoleName::Reception))->toContain(
+            Permission::PatientsViewAll->value,
+            Permission::WaitingRoomView->value,
+            Permission::WaitingRoomViewAll->value,
+            Permission::WaitingRoomCheckIn->value,
+            Permission::WaitingRoomReassign->value,
+            Permission::WaitingRoomManage->value,
+        )
+        ->and(seededPermissions(RoleName::Doctor))->toContain(
+            Permission::WaitingRoomView->value,
+            Permission::WaitingRoomCall->value,
+            Permission::WaitingRoomReassign->value,
+        )
+        ->and(seededPermissions(RoleName::Doctor))->not->toContain(
+            Permission::PatientsViewAll->value,
+            Permission::WaitingRoomViewAll->value,
+            Permission::WaitingRoomCheckIn->value,
+            Permission::WaitingRoomManage->value,
+        );
+});
+
 it('BR-01 db:seed works from the artisan command on an empty database', function () {
     $this->artisan('db:seed')->assertSuccessful();
 

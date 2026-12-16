@@ -63,6 +63,62 @@ it('BR-63 seeds catalog.manage only to admin and manager', function () {
     }
 });
 
+it('BR-04 seeds patients.view_all to admin, manager and reception but not doctor', function () {
+    foreach ([RoleName::Admin, RoleName::Manager, RoleName::Reception] as $role) {
+        expect(permissionsOf($role))->toContain(Permission::PatientsViewAll->value);
+    }
+
+    foreach ([RoleName::Doctor, RoleName::Owner] as $role) {
+        expect(permissionsOf($role))->not->toContain(Permission::PatientsViewAll->value);
+    }
+});
+
+it('BR-18 seeds waiting room permissions to admin, manager, reception and doctor according to matrix', function () {
+    expect(permissionsOf(RoleName::Admin))->toContain(
+        Permission::WaitingRoomView->value,
+        Permission::WaitingRoomViewAll->value,
+        Permission::WaitingRoomCheckIn->value,
+        Permission::WaitingRoomCall->value,
+        Permission::WaitingRoomReassign->value,
+        Permission::WaitingRoomManage->value,
+    );
+
+    expect(permissionsOf(RoleName::Manager))->toContain(
+        Permission::WaitingRoomView->value,
+        Permission::WaitingRoomViewAll->value,
+        Permission::WaitingRoomCheckIn->value,
+        Permission::WaitingRoomReassign->value,
+        Permission::WaitingRoomManage->value,
+    )->not->toContain(Permission::WaitingRoomCall->value);
+
+    expect(permissionsOf(RoleName::Reception))->toContain(
+        Permission::WaitingRoomView->value,
+        Permission::WaitingRoomViewAll->value,
+        Permission::WaitingRoomCheckIn->value,
+        Permission::WaitingRoomReassign->value,
+        Permission::WaitingRoomManage->value,
+    )->not->toContain(Permission::WaitingRoomCall->value);
+
+    expect(permissionsOf(RoleName::Doctor))->toContain(
+        Permission::WaitingRoomView->value,
+        Permission::WaitingRoomCall->value,
+        Permission::WaitingRoomReassign->value,
+    )->not->toContain(
+        Permission::WaitingRoomViewAll->value,
+        Permission::WaitingRoomCheckIn->value,
+        Permission::WaitingRoomManage->value,
+    );
+
+    expect(array_intersect(permissionsOf(RoleName::Owner), [
+        Permission::WaitingRoomView->value,
+        Permission::WaitingRoomViewAll->value,
+        Permission::WaitingRoomCheckIn->value,
+        Permission::WaitingRoomCall->value,
+        Permission::WaitingRoomReassign->value,
+        Permission::WaitingRoomManage->value,
+    ]))->toBe([]);
+});
+
 it('BR-01 keeps the seeder idempotent', function () {
     $this->seed(RolesAndPermissionsSeeder::class);
 

@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace App\Filament\Pages;
 
+use App\Actions\Settings\UpdateClinicalSettingsAction;
 use App\Actions\Settings\UpdateClinicSettingsAction;
+use App\DTOs\Settings\ClinicalSettingsData;
 use App\DTOs\Settings\ClinicSettingsData;
 use App\Models\User;
+use App\Settings\ClinicalSettings;
 use App\Settings\ClinicSettings;
 use BackedEnum;
 use DateTimeZone;
@@ -16,8 +19,10 @@ use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Facades\Gate;
@@ -52,7 +57,10 @@ class ManageClinicSettings extends Page
 
     public function mount(): void
     {
-        $this->form->fill(app(ClinicSettings::class)->toArray());
+        $this->form->fill(array_merge(
+            app(ClinicSettings::class)->toArray(),
+            ['doctor_patient_isolation' => app(ClinicalSettings::class)->doctor_patient_isolation],
+        ));
     }
 
     public function form(Schema $schema): Schema
@@ -92,6 +100,13 @@ class ManageClinicSettings extends Page
                     ->options(array_combine($zones, $zones))
                     ->searchable()
                     ->required(),
+                Section::make('Clínica')
+                    ->description('Reglas operativas de visibilidad médica (BR-04).')
+                    ->schema([
+                        Toggle::make('doctor_patient_isolation')
+                            ->label('Aislamiento de cartera médica')
+                            ->helperText('Cuando está activo, cada médico solo ve los pacientes que tiene asignados en sala de espera.'),
+                    ]),
             ]);
     }
 
@@ -100,8 +115,16 @@ class ManageClinicSettings extends Page
         /** @var User $actor */
         $actor = auth()->user();
 
+        $state = $this->form->getState();
+        $clinicalSettings = app(ClinicalSettings::class);
+        $requestedIsolation = (bool) ($state['doctor_patient_isolation'] ?? $clinicalSettings->doctor_patient_isolation);
+
         try {
-            app(UpdateClinicSettingsAction::class)->execute($actor, ClinicSettingsData::fromForm($this->form->getState()));
+            app(UpdateClinicSettingsAction::class)->execute($actor, ClinicSettingsData::fromForm($state));
+
+            if ($requestedIsolation !== $clinicalSettings->doctor_patient_isolation) {
+                app(UpdateClinicalSettingsAction::class)->execute($actor, new ClinicalSettingsData($requestedIsolation));
+            }
         } catch (ValidationException $exception) {
             Notification::make()->danger()->title('No se guardó')->body(collect($exception->errors())->flatten()->implode(' '))->send();
 

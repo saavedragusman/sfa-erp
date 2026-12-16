@@ -572,6 +572,20 @@ Ninguna pantalla de `004-directory` tiene prototipo HTML propio en `docs/design/
 
 La rama `feat/004-directory` supera las 2.400 líneas autoradas repartidas en commits de fase de ~400–800 líneas; al abrir el PR conviene cortarla en slices de revisión por fase (1 · personal, 2 · servicios, 3 · tutores, 4 · mascotas, 5 · pantallas) en vez de un diff único. Ver `chained-pr`.
 
+Estado real: se entregó como **un solo PR #7** de 23 commits y ~7.825 líneas autoradas. El corte en slices no se hizo; cada fase quedó revisada por separado según la tabla de §6, pero el PR quedó muy por encima del slice de ~400 líneas del `chained-pr`.
+
+### 6.11 Entrega a `main` (integración de la F1 y merge de PR #7)
+
+Orden real de la entrega:
+
+1. **PR #6** (`fix/f0-branding`) mergeado a `main` como `f93f51c`.
+2. **`main` traído a `feat/004-directory`** con merge organizativo (no rebase), commit `0fc737a` (padres `ac10a52` + `f93f51c`). Único conflicto: `vite.config.js`, resuelto con la unión de las entradas de Vite (`resources/css/app.css`, `resources/css/tokens.css`, `resources/css/filament/vet/theme.css`, `resources/js/app.js`). `tokens.css` y `design-tokens.blade.php` auto-mergearon por ser idénticos en ambas ramas. `VetPanelProvider` quedó con `->viteTheme('resources/css/filament/vet/theme.css')` de #6 y los recursos de Directorio/Catálogo de #7; las migraciones de settings no colisionan (`2026_12_09_000000` de marca, `000100` de contacto y `000200` de slogan).
+3. **Verificación del bloque integrado:** `pnpm build` con `app.css`, `tokens.css` y `filament/vet/theme.css` en el manifest · suite **327 passed / 1189 assertions** · `types:check`: 0 errores · `pint --test`: passed.
+4. **4R del slice del merge** (`ac10a52..0fc737a`, 5 archivos / 184 líneas — no del diff acumulado de la rama, que excede el presupuesto de contexto de las lentes): lentes `risk` + `reliability`, lineage `review-6aebdd44547c65c8`, resultado **aprobado** con cuatro hallazgos no bloqueantes: R1-001 (escape del color en el parcial de tokens, no demostrado porque el parcial está fuera del candidato), R3-reliability-1 (`PanelThemeTest` puede pasar en vacío sin `public/build/manifest.json`), R3-reliability-2 (un manifest previo al cambio deja el panel sin CSS hasta reconstruir assets) y R3-reliability-3 (`down()` de la migración de marca no distingue un color elegido del default).
+5. **PR #7 mergeado** a `main` como `68bf32b` (2026-12-10). El árbol de `main` es idéntico al de `0fc737a`, así que los checks del punto 3 cubren exactamente lo que quedó en `main`.
+
+Deuda nueva de esta entrega: R3-reliability-1 y R3-reliability-2 (test del tema del panel que no puede fallar, y acoplamiento del CSS del panel al manifest de build en cada despliegue).
+
 ### 6.0 Pausa del 2026-12-08 (reanudación)
 
 Estado exacto al pausar:
