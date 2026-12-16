@@ -52,6 +52,10 @@ it('BR-62 lets the panel content use the full available width like prototype 05'
         ->and(panelHtml())->toContain('fi-width-full');
 });
 
+it('BR-62 keeps the sidebar at 300px to give the content more room', function () {
+    expect(filament()->getPanel('vet')->getSidebarWidth())->toBe('300px');
+});
+
 it('BR-62 styles sidebar labels with the brand calm token so they stay legible on ink', function () {
     $theme = file_get_contents(resource_path('css/filament/vet/theme.css'));
 
