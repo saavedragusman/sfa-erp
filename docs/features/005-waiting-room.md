@@ -1,6 +1,6 @@
 # 005 · Sala de espera en tiempo real y aislamiento de cartera médica (cierre F1)
 
-Rama: `feat/005-waiting-room` (desde `main` `68bf32b`) · Zonas rojas: permisos, concurrencia en PostgreSQL (`UNIQUE` parciales + `FOR UPDATE`), aislamiento de datos clínicos (`BR-04`) y auditoría (`BR-57`/`BR-62`) · Estado: **implementación TDD completa (fases 1 a 5) y revisión de cierre ejecutada (`assess` + 4R en las 4 fases que la exigían, todas aprobadas) — pendiente de push/PR y merge a `main`**
+Rama: `feat/005-waiting-room` (desde `main` `68bf32b`) · Zonas rojas: permisos, concurrencia en PostgreSQL (`UNIQUE` parciales + `FOR UPDATE`), aislamiento de datos clínicos (`BR-04`) y auditoría (`BR-57`/`BR-62`) · Estado: **cerrada — mergeada en `main` por el PR #8 (`d86d94a`) el 2026-12-16** (implementación TDD completa de fases 1 a 5 y revisión de cierre ejecutada: `assess` + 4R en las 4 fases que la exigían, todas aprobadas)
 
 ---
 
