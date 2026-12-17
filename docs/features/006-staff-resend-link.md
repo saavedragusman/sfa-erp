@@ -1,6 +1,6 @@
 # 006 · Reenvío del enlace de contraseña al personal (BR-59)
 
-Rama: `feat/006-staff-resend-link` (desde `main`, con los fixes de QA de la F1 en la misma rama) · Zona roja: permisos y auditoría (proponer 4R al cerrar) · Estado: **puerta pendiente de aprobación**
+Rama: `feat/006-staff-resend-link` (desde `main`, con los fixes de QA de la F1 en la misma rama) · Zona roja: permisos y auditoría (proponer 4R al cerrar) · Estado: **cerrada — mergeada en `main` por el PR #9 (`ffd4290`) el 2026-12-17** (24 commits; revisión nativa por rebanadas, ver §6)
 
 ## 1. Spec
 Pedido del usuario, literal:
@@ -81,3 +81,17 @@ Cada tarea sigue TDD estricto (RED → GREEN → refactor) con nombres que empie
 - [ ] 3.2 `mem_save` de las decisiones técnicas y actualizar este documento con evidencia (tests, commits, nivel).
 
 **Fixes de QA en esta misma rama.** El pedido original agrupaba los fixes y este reenvío en una sola rama: `b7fa2f2` (cabecera de la 005 marcada como mergeada en `main`) y `3fbce7f` (contraste de las etiquetas del sidebar y desactivación del modo oscuro en el panel). Siguen otros hallazgos de la QA a medida que aparezcan.
+
+## 6. Evidencia
+
+**Merge.** PR #9 → `main` `ffd4290` (2026-12-17), 24 commits desde `d86d94a`.
+
+**Revisión nativa (RDD, `gentle-review`):**
+- `a416f9e..1615b00` — shell del panel (marca en el sidebar, grupos de navegación, atajo de búsqueda, popover de notificaciones): **APPROVED**, tier `medium`, lentes `readability` + `reliability`; 1 WARNING (`globalSearchKeyBindings` con notación `command+k` / `ctrl+k` frente a `command.k` / `ctrl.k` de Filament) y 4 SUGGESTION, todos informativos.
+- `2738579..95d0e59` — auth/login (pantalla de acceso del personal y decoración de esquina): **APPROVED**, tier `high`, lentes `risk` + `readability` + `reliability`; 2 WARNING (mensaje de validación único en el banner, cobertura del test de render) y 6 SUGGESTION.
+- `49d6ae6` — corrige el WARNING del banner: cada campo muestra su propio mensaje (`#email-error` / `#password-error` con `aria-describedby` por campo) y `LoginPageTest` lo fija.
+- Rango completo de la rama contra `main` (31 archivos, ~9.7k líneas, con 3.9k de prototipos en `docs/design/`): el proveedor lo detiene en preflight con `lens_context_budget_exceeded`; se revisó por rebanadas.
+
+**Checks al cierre.** `LoginPageTest` + `PanelThemeTest`: 11 passed, 53 assertions · `composer types:check` (Larastan nivel 8): 0 errores · `pint --test`: passed · `pnpm build`: ok.
+
+**Pendiente, no bloqueante.** S2 (badges de la sala de espera) y `a416f9e` (tablero de sala de espera + `theme.css`) no tienen revisión nativa por sí solos; quedan abiertas las sugerencias R2-001 (cobertura del test de render) y R3-002 (clase muerta `auth-link`). Los checkboxes de §5 quedan como estaban: no se verificó tarea por tarea.
