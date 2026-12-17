@@ -1240,20 +1240,20 @@ body {
 .auth-decor {
     position: absolute;
     color: var(--brand-health);
-    opacity: 0.14;
+    opacity: 0.3;
     pointer-events: none;
     z-index: 0;
 }
 
-.auth-decor-top { top: 44px; right: -16px; width: 280px; height: 280px; }
+.auth-decor-top { top: 0; right: 0; width: 360px; height: 360px; }
 
-.auth-decor-bottom { bottom: -16px; left: -16px; width: 260px; height: 260px; }
+.auth-decor-bottom { bottom: 0; left: 0; width: 340px; height: 340px; }
 
 @media (max-width: 1023px) {
     .auth-topbar { padding: 14px 24px; }
     .auth-page { padding: 32px 24px 36px; }
-    .auth-decor-top { width: 210px; height: 210px; opacity: 0.11; }
-    .auth-decor-bottom { width: 190px; height: 190px; opacity: 0.11; }
+    .auth-decor-top { width: 250px; height: 250px; opacity: 0.26; }
+    .auth-decor-bottom { width: 230px; height: 230px; opacity: 0.26; }
 }
 
 @media (max-width: 639px) {
