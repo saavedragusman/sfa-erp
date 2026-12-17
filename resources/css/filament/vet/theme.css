@@ -3645,6 +3645,14 @@ body {
 
 .auth-control-error { border-color: var(--state-urgent-border); }
 
+.auth-error {
+    margin: 6px 0 0;
+    font-size: 12.5px;
+    line-height: 17px;
+    font-weight: 600;
+    color: var(--state-urgent-text);
+}
+
 .auth-control > svg { width: 18px; height: 18px; color: var(--text-muted); flex: none; }
 
 .auth-control input {
@@ -3744,13 +3752,6 @@ body {
 }
 
 .auth-banner svg { width: 18px; height: 18px; flex: none; margin-top: 1px; }
-
-.auth-alert {
-    margin: 0 0 18px;
-    background: var(--state-urgent-bg);
-    color: var(--state-urgent-text);
-    border: 1px solid var(--state-urgent-border);
-}
 
 .auth-notice {
     margin: 16px 0 0;

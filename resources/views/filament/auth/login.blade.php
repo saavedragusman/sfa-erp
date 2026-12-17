@@ -22,13 +22,6 @@
     <h1 class="auth-title" id="login-title">Inicia sesión</h1>
     <p class="auth-subtitle">Entra con tu correo y tu contraseña para abrir el panel de la clínica.</p>
 
-    @if ($errors->any())
-        <div class="auth-banner auth-alert" id="login-error" role="alert">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
-            <span>{{ $errors->first() }}</span>
-        </div>
-    @endif
-
     <form wire:submit="authenticate" class="auth-form" aria-labelledby="login-title">
         <div class="auth-field">
             <label class="auth-label" for="email">
@@ -40,8 +33,11 @@
                 <input id="email" name="email" type="email" wire:model="data.email" required
                        autocomplete="username" spellcheck="false" autocapitalize="none"
                        enterkeyhint="next" autofocus
-                       @if ($hasEmailError) aria-invalid="true" aria-describedby="login-error" @endif>
+                       @if ($hasEmailError) aria-invalid="true" aria-describedby="email-error" @endif>
             </div>
+            @if ($hasEmailError)
+                <p class="auth-error" id="email-error" role="alert">{{ $errors->first('data.email') }}</p>
+            @endif
         </div>
 
         <div class="auth-field">
@@ -58,7 +54,7 @@
                 <input id="password" name="password" type="password" wire:model="data.password" required
                        x-bind:type="show ? 'text' : 'password'"
                        autocomplete="current-password" enterkeyhint="done"
-                       @if ($hasPasswordError) aria-invalid="true" aria-describedby="login-error" @endif>
+                       @if ($hasPasswordError) aria-invalid="true" aria-describedby="password-error" @endif>
                 <button type="button" class="auth-toggle" x-on:click="show = ! show"
                         x-bind:aria-pressed="show.toString()"
                         x-bind:aria-label="show ? 'Ocultar contraseña' : 'Mostrar contraseña'"
@@ -67,6 +63,9 @@
                     <svg x-show="show" x-cloak viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.9 4.2A10.9 10.9 0 0 1 12 4c6.4 0 10 8 10 8a18.5 18.5 0 0 1-2.2 3.2"/><path d="M6.6 6.6A18.5 18.5 0 0 0 2 12s3.6 8 10 8a10.9 10.9 0 0 0 5.4-1.4"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2"/><path d="m2 2 20 20"/></svg>
                 </button>
             </div>
+            @if ($hasPasswordError)
+                <p class="auth-error" id="password-error" role="alert">{{ $errors->first('data.password') }}</p>
+            @endif
         </div>
 
         <label class="auth-remember" for="remember">

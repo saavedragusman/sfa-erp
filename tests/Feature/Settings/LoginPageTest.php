@@ -48,3 +48,15 @@ it('BR-01 reports failed credentials on the login form without signing in', func
 
     $this->assertGuest();
 });
+
+it('BR-01 shows the validation message under each login field that fails', function () {
+    Livewire::test(Login::class)
+        ->set('data.email', '')
+        ->set('data.password', '')
+        ->call('authenticate')
+        ->assertHasErrors(['data.email', 'data.password'])
+        ->assertSeeHtml('id="email-error"')
+        ->assertSeeHtml('id="password-error"')
+        ->assertSeeHtml('aria-describedby="email-error"')
+        ->assertSeeHtml('aria-describedby="password-error"');
+});
