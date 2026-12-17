@@ -16,6 +16,9 @@ use App\Enums\ServiceCategory;
 use App\Enums\WaitingRoomPriority;
 use App\Enums\WaitingRoomStatus;
 use App\Filament\Resources\Directory\PatientResource;
+use App\Filament\Resources\Directory\Pages\ListPatients;
+use Filament\Facades\Filament;
+use Livewire\Livewire;
 use App\Models\Patient;
 use App\Models\Service;
 use App\Models\User;
@@ -225,4 +228,14 @@ it('BR-04 enforces patient isolation in PatientPolicy view and PatientResource q
     $resourceNames = PatientResource::getEloquentQuery()->orderBy('name')->pluck('name')->all();
 
     expect($resourceNames)->toBe(['P-Completed', 'P-Consult', 'P-Waiting']);
+});
+
+it('BR-04 hides unassigned patients in the Mascotas table when isolation mode is on', function () {
+    $f = br04Fixtures();
+    app(UpdateClinicalSettingsAction::class)->execute($f['admin'], new ClinicalSettingsData(true));
+    Filament::setCurrentPanel('vet');
+
+    Livewire::actingAs($f['docA'])->test(ListPatients::class)
+        ->assertCanSeeTableRecords([$f['pWaiting'], $f['pInConsult'], $f['pCompleted']])
+        ->assertCanNotSeeTableRecords([$f['pCancelled'], $f['pNoShow'], $f['pOtherDoc'], $f['pNeverVisited']]);
 });
