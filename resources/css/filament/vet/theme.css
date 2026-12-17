@@ -211,7 +211,7 @@ body {
     min-width: 1.375rem;
     padding: 0.125rem 0.4375rem;
     border-radius: var(--radius-pill);
-    background-color: color-mix(in srgb, var(--brand-primary) 14%, transparent);
+    background-color: var(--brand-calm);
     color: var(--brand-primary-strong);
     font-size: 0.6875rem;
     font-weight: 700;
