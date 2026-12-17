@@ -21,6 +21,7 @@ use Illuminate\Auth\Access\Response;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Gate;
+use UnitEnum;
 
 /**
  * Screen over RegisterPatientAction / UpdatePatientAction (BR-09). The tutor is loaded with the row, so
@@ -39,6 +40,10 @@ class PatientResource extends Resource
     protected static ?string $recordTitleAttribute = 'name';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedHeart;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Operación Clínica';
+
+    protected static ?int $navigationSort = 3;
 
     /**
      * @return Builder<Patient>

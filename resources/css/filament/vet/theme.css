@@ -37,9 +37,114 @@ body {
     }
 }
 
-.fi-sidebar-header {
+.fi-sidebar-header,
+.fi-body-has-topbar .fi-sidebar-header {
     background-color: var(--brand-ink);
     border-bottom: 1px solid color-mix(in oklab, #fff 7%, transparent);
+    box-shadow: none;
+    --tw-ring-shadow: 0 0 #0000;
+    padding-inline: 1rem;
+}
+
+.fi-sidebar-header-logo-ctn {
+    min-width: 0;
+    width: 100%;
+}
+
+.fi-sidebar-header-logo-ctn > a {
+    display: block;
+    text-decoration: none;
+    border-radius: var(--radius-chip);
+}
+
+.fi-sidebar-header-logo-ctn > a:focus-visible {
+    outline: 2px solid var(--brand-health);
+    outline-offset: 3px;
+}
+
+.fi-vet-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+    width: 100%;
+}
+
+.fi-vet-brand__medallion {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border-radius: 12px;
+    padding: 1.5px;
+    background: linear-gradient(135deg, var(--brand-health), var(--brand-primary), var(--brand-affection));
+    box-shadow: 0 4px 14px color-mix(in oklab, var(--brand-health) 22%, transparent);
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition: transform 180ms ease;
+    }
+}
+
+.fi-sidebar-header-logo-ctn > a:hover .fi-vet-brand__medallion {
+    @media (prefers-reduced-motion: no-preference) {
+        transform: scale(1.04);
+    }
+}
+
+.fi-vet-brand__plate {
+    width: 100%;
+    height: 100%;
+    border-radius: 10.5px;
+    background-color: var(--brand-ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.fi-vet-brand__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.fi-vet-brand__svg {
+    width: 20px;
+    height: 20px;
+}
+
+.fi-vet-brand__text {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.fi-vet-brand__name {
+    font-family: var(--font-family-serif);
+    font-size: 0.72rem;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #fff;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.fi-vet-brand__sub {
+    margin-top: 2px;
+    font-family: var(--font-family);
+    font-size: 0.58rem;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brand-health);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .fi-sidebar .fi-logo {
@@ -51,6 +156,36 @@ body {
 .fi-sidebar img.fi-logo {
     border-radius: 10px;
     box-shadow: 0 4px 12px color-mix(in oklab, var(--brand-health) 20%, transparent);
+}
+
+@media (min-width: 1024px) {
+    .fi-body-has-topbar.fi-body-has-navigation:not(.fi-body-has-top-navigation) .fi-topbar-ctn {
+        margin-inline-start: var(--sidebar-width);
+    }
+
+    .fi-body-has-topbar.fi-body-has-navigation:not(.fi-body-has-top-navigation) .fi-topbar-start {
+        display: none;
+    }
+
+    .fi-body-has-topbar.fi-body-has-navigation:not(.fi-body-has-top-navigation) .fi-sidebar {
+        position: fixed;
+        inset-block: 0;
+        inset-inline-start: 0;
+        top: 0;
+        height: 100dvh;
+        width: var(--sidebar-width);
+        z-index: 35;
+    }
+
+    .fi-body-has-topbar.fi-body-has-navigation:not(.fi-body-has-top-navigation) .fi-sidebar-header {
+        display: flex;
+        align-items: center;
+        height: var(--topbar-height);
+    }
+
+    .fi-body-has-topbar.fi-body-has-navigation:not(.fi-body-has-top-navigation) .fi-main-ctn {
+        margin-inline-start: var(--sidebar-width);
+    }
 }
 
 .fi-sidebar-nav {
@@ -202,32 +337,15 @@ body {
     border-top-color: color-mix(in oklab, #fff 7%, transparent);
 }
 
-.fi-body-has-sidebar-collapsible-on-desktop .fi-sidebar:not(.fi-sidebar-open) .fi-sidebar-item-btn {
-    justify-content: center;
-}
-
-.fi-body-has-sidebar-collapsible-on-desktop .fi-sidebar:not(.fi-sidebar-open) .fi-sidebar-item.fi-active > .fi-sidebar-item-btn::before,
-.fi-body-has-sidebar-collapsible-on-desktop .fi-sidebar:not(.fi-sidebar-open) .fi-sidebar-item-active > .fi-sidebar-item-btn::before {
-    top: 6px;
-    bottom: 6px;
-    width: 3px;
-}
-
-.fi-body-has-sidebar-collapsible-on-desktop .fi-sidebar:not(.fi-sidebar-open) .fi-sidebar-group-dropdown-trigger-btn {
-    color: var(--brand-calm);
-}
-
-.fi-body-has-sidebar-collapsible-on-desktop .fi-sidebar:not(.fi-sidebar-open) .fi-sidebar-group-dropdown-trigger-btn:hover {
-    background-color: color-mix(in oklab, #fff 6%, transparent);
-    color: #fff;
-}
-
 /* Cabecera / Topbar (§3, §4 — cinta de marca + glassmorphism + buscador + perfil) */
 .fi-topbar-ctn::before {
     content: '';
-    display: block;
+    position: absolute;
+    top: 0;
+    inset-inline: 0;
     height: 2.5px;
-    width: 100%;
+    pointer-events: none;
+    z-index: 1;
     background: linear-gradient(90deg, var(--brand-primary), var(--brand-health), var(--brand-affection));
 }
 
@@ -312,6 +430,137 @@ body {
 .fi-breadcrumbs ol li:last-child {
     color: var(--text);
     font-weight: 700;
+}
+
+.fi-vet-notif {
+    display: inline-flex;
+    align-items: center;
+}
+
+.fi-vet-notif-btn {
+    anchor-name: --vet-notif-trigger;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: var(--radius-chip);
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.fi-vet-notif-btn:hover {
+    background-color: var(--bg-subtle);
+    color: var(--text);
+}
+
+.fi-vet-notif-btn:focus-visible {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 2px;
+}
+
+.fi-vet-notif-popover {
+    width: min(320px, calc(100vw - 1.5rem));
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background-color: var(--bg-card);
+    color: var(--text);
+    box-shadow: 0 20px 45px -12px color-mix(in oklab, var(--brand-ink) 18%, transparent);
+    overflow: hidden;
+}
+
+@supports (position-area: block-end) {
+    .fi-vet-notif-popover {
+        position-anchor: --vet-notif-trigger;
+        inset: auto;
+        margin: 0;
+        margin-block-start: 0.5rem;
+        position-area: block-end span-inline-start;
+        position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline;
+    }
+}
+
+@supports not (position-area: block-end) {
+    .fi-vet-notif-popover {
+        position: fixed;
+        inset: auto;
+        top: calc(var(--topbar-height) + 0.5rem);
+        inset-inline-end: 1rem;
+        margin: 0;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .fi-vet-notif-popover:popover-open {
+        animation: fiVetPopoverIn 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+}
+
+@keyframes fiVetPopoverIn {
+    0% {
+        opacity: 0;
+        translate: 0 -6px;
+        scale: 0.98;
+    }
+
+    100% {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+    }
+}
+
+.fi-vet-notif-popover__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--divider);
+}
+
+.fi-vet-notif-popover__title {
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.fi-vet-notif-popover__body {
+    padding: 1.5rem 1.25rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.fi-vet-notif-popover__icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background-color: var(--brand-calm);
+    color: var(--brand-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.75rem;
+}
+
+.fi-vet-notif-popover__empty-title {
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.fi-vet-notif-popover__empty-desc {
+    margin: 0.25rem 0 0;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--text-muted);
 }
 
 @media (forced-colors: active) {

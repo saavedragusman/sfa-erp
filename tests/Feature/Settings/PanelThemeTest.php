@@ -64,3 +64,24 @@ it('BR-62 styles sidebar labels with the brand calm token so they stay legible o
         ->toContain(".fi-sidebar-item-label {\n    color: var(--brand-calm);")
         ->toContain('.fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label');
 });
+
+it('BR-62 configures fixed sidebar with embedded brand, navigation groups, global search shortcut and notifications popover', function () {
+    $panel = filament()->getPanel('vet');
+
+    expect($panel->isSidebarCollapsibleOnDesktop())->toBeFalse()
+        ->and($panel->getGlobalSearchKeyBindings())->toContain('command+k', 'ctrl+k')
+        ->and($panel->getNavigationGroups())->toContain('Operación Clínica', 'Gestión', 'Sistema');
+
+    $html = panelHtml();
+
+    expect($html)
+        ->toContain('fi-vet-brand')
+        ->toContain('aria-label="Notificaciones"')
+        ->toContain('popovertarget="vet-notifications-popover"')
+        ->toContain('popover="auto"')
+        ->toContain('Sin notificaciones por ahora')
+        ->toContain('Operación Clínica')
+        ->toContain('Gestión')
+        ->toContain('Sistema')
+        ->not->toContain('<dialog');
+});
