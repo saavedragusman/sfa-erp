@@ -226,7 +226,25 @@ body {
 
 .wr-tab--active .wr-tab__count {
     background-color: var(--brand-primary-strong);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-primary) 22%, transparent);
+    animation: wr-tab-count-pulse 2s ease-out infinite;
+}
+
+@keyframes wr-tab-count-pulse {
+    0% {
+        box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand-primary) 55%, transparent);
+    }
+
+    70%,
+    100% {
+        box-shadow: 0 0 0 6px transparent;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wr-tab--active .wr-tab__count {
+        animation: none;
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-primary) 22%, transparent);
+    }
 }
 
 .wr-tab--active {
