@@ -70,3 +70,23 @@ it('BR-63 creates, edits and archives a service through Filament using the Actio
     expect(Service::query()->whereKey($service->getKey())->exists())->toBeFalse()
         ->and(Service::withTrashed()->whereKey($service->getKey())->exists())->toBeTrue();
 });
+
+it('BR-63 finds archived services under the Archivados filter and restores them', function () {
+    $manager = userWithRole(RoleName::Manager);
+    $archived = Service::query()->create([
+        'name' => 'Toma de muestra',
+        'category' => ServiceCategory::Other,
+        'price_usd' => '10.00',
+        'duration_minutes' => 15,
+    ]);
+    $archived->delete();
+
+    Livewire::actingAs($manager)->test(ListServices::class)
+        ->assertCanNotSeeTableRecords([$archived])
+        ->filterTable('trashed', false)
+        ->assertTableActionVisible('restore', $archived)
+        ->assertTableActionHidden('edit', $archived)
+        ->callTableAction('restore', $archived);
+
+    expect($archived->fresh()?->trashed())->toBeFalse();
+});

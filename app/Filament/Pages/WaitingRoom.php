@@ -9,6 +9,7 @@ use App\Models\User;
 use BackedEnum;
 use Filament\Pages\Page;
 use Filament\Support\Icons\Heroicon;
+use UnitEnum;
 
 /**
  * Screen 05 / 06 (BR-18 to BR-22): reactive waiting room page. Never polls at page level; only
@@ -24,7 +25,9 @@ class WaitingRoom extends Page
 
     protected static BackedEnum|string|null $navigationIcon = Heroicon::OutlinedQueueList;
 
-    protected static ?int $navigationSort = 2;
+    protected static string|UnitEnum|null $navigationGroup = 'Operación Clínica';
+
+    protected static ?int $navigationSort = 1;
 
     protected string $view = 'filament.pages.waiting-room';
 

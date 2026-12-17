@@ -21,6 +21,7 @@ use Illuminate\Auth\Access\Response;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Gate;
+use UnitEnum;
 
 /**
  * Screen over CreateStaffMemberAction / UpdateStaffMemberAction. The Actions stay the
@@ -39,6 +40,10 @@ class StaffResource extends Resource
     protected static ?string $recordTitleAttribute = 'name';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUserGroup;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Gestión';
+
+    protected static ?int $navigationSort = 2;
 
     /**
      * @return Builder<User>

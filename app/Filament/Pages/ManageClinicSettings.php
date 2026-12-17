@@ -27,6 +27,7 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
+use UnitEnum;
 
 /**
  * @property-read Schema $form
@@ -42,6 +43,10 @@ class ManageClinicSettings extends Page
     protected static ?string $navigationLabel = 'Ajustes';
 
     protected static BackedEnum|string|null $navigationIcon = Heroicon::OutlinedCog6Tooth;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Sistema';
+
+    protected static ?int $navigationSort = 1;
 
     protected string $view = 'filament.pages.manage-clinic-settings';
 

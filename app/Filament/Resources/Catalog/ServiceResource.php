@@ -18,6 +18,7 @@ use Filament\Tables\Table;
 use Illuminate\Auth\Access\Response;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Gate;
+use UnitEnum;
 
 /**
  * Screen over the catalog Actions (BR-63). The Actions stay the authority; the responses here only
@@ -38,6 +39,10 @@ class ServiceResource extends Resource
     protected static ?string $recordTitleAttribute = 'name';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedWrenchScrewdriver;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Gestión';
+
+    protected static ?int $navigationSort = 1;
 
     public static function getViewAnyAuthorizationResponse(): Response
     {

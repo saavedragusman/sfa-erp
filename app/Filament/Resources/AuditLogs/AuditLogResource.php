@@ -19,6 +19,7 @@ use Illuminate\Auth\Access\Response;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Gate;
+use UnitEnum;
 
 /**
  * Read-only screen over audit_logs (BR-56, BR-60). Filament allows any ability the policy does not
@@ -35,6 +36,10 @@ class AuditLogResource extends Resource
     protected static ?string $pluralModelLabel = 'Auditoría';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedShieldCheck;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Sistema';
+
+    protected static ?int $navigationSort = 2;
 
     /**
      * @return Builder<AuditLog>

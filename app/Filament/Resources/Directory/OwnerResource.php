@@ -21,6 +21,7 @@ use Illuminate\Auth\Access\Response;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Gate;
+use UnitEnum;
 
 /**
  * Screen over RegisterOwnerAction / UpdateOwnerAction (BR-06, BR-08). The Actions stay the authority;
@@ -40,6 +41,10 @@ class OwnerResource extends Resource
     protected static ?string $recordTitleAttribute = 'full_name';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUsers;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Operación Clínica';
+
+    protected static ?int $navigationSort = 2;
 
     /**
      * The patient count and the account are loaded with the row, so the table never lazy loads (BR-06).
