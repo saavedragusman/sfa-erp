@@ -39,7 +39,7 @@ class VetPanelProvider extends PanelProvider
             ->darkMode(false)
             // DESIGN.md §5 (prototipo 05): el contenido ocupa todo el ancho útil, no los 1280 px por defecto.
             ->maxContentWidth(Width::Full)
-            ->sidebarWidth('300px')
+            ->sidebarWidth('260px')
             ->passwordReset(resetAction: ResetStaffPassword::class)
             ->brandName(fn (): string => app(ClinicBranding::class)->name())
             ->brandLogo(fn (): ?string => app(ClinicBranding::class)->logoUrl())
