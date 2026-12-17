@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Providers\Filament;
 
+use App\Filament\Auth\Login;
 use App\Filament\Auth\ResetStaffPassword;
 use App\Support\Branding\ClinicBranding;
 use Filament\Http\Middleware\Authenticate;
@@ -35,7 +36,7 @@ class VetPanelProvider extends PanelProvider
             ->default()
             ->id(self::ID)
             ->path('vet')
-            ->login()
+            ->login(Login::class)
             ->darkMode(false)
             // DESIGN.md §5 (prototipo 05): el contenido ocupa todo el ancho útil, no los 1280 px por defecto.
             ->maxContentWidth(Width::Full)
