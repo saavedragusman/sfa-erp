@@ -145,7 +145,8 @@
                     wire:click="setFilter('all')"
                     @class(['wr-tab', 'wr-tab--active' => $filterAssignee === 'all'])
                 >
-                    Todos · {{ $counts['total'] }}
+                    <span>Todos</span>
+                    <span class="wr-tab__count">{{ $counts['total'] }}</span>
                 </button>
 
                 @foreach ($this->activeDoctors as $doc)
@@ -160,7 +161,8 @@
                         wire:click="setFilter('{{ $docFilter }}')"
                         @class(['wr-tab', 'wr-tab--active' => $filterAssignee === $docFilter])
                     >
-                        {{ $doc->name }} · {{ $docCount }}
+                        <span>{{ $doc->name }}</span>
+                        <span class="wr-tab__count">{{ $docCount }}</span>
                     </button>
                 @endforeach
 
@@ -171,7 +173,8 @@
                     wire:click="setFilter('grooming')"
                     @class(['wr-tab', 'wr-tab--active' => $filterAssignee === 'grooming'])
                 >
-                    Peluquería · {{ $counts['grooming'] }}
+                    <span>Peluquería</span>
+                    <span class="wr-tab__count">{{ $counts['grooming'] }}</span>
                 </button>
 
                 @if ($counts['open_urgencies'] > 0)
@@ -182,7 +185,8 @@
                         wire:click="setFilter('open_urgencies')"
                         @class(['wr-tab', 'wr-tab--active' => $filterAssignee === 'open_urgencies'])
                     >
-                        Urgencias sin asignar · {{ $counts['open_urgencies'] }}
+                        <span>Urgencias sin asignar</span>
+                        <span class="wr-tab__count">{{ $counts['open_urgencies'] }}</span>
                     </button>
                 @endif
             </div>

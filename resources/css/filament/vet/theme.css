@@ -192,6 +192,9 @@ body {
 }
 
 .wr-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     min-height: 44px;
     padding: 0 1rem;
     border: 0;
@@ -201,6 +204,20 @@ body {
     font-size: 0.8125rem;
     font-weight: 600;
     cursor: pointer;
+}
+
+/* Contador como píldora: se separa del nombre del doctor (DESIGN.md §4, StatusChip). */
+.wr-tab__count {
+    min-width: 1.375rem;
+    padding: 0.125rem 0.4375rem;
+    border-radius: var(--radius-pill);
+    background-color: color-mix(in srgb, var(--brand-primary) 14%, transparent);
+    color: var(--brand-primary-strong);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
 }
 
 .wr-tab--active {
