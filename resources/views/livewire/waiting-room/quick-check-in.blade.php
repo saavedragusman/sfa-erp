@@ -1,19 +1,27 @@
-<aside aria-label="Check-in rápido" class="wr-checkin">
-    <div>
-        <h2 class="wr-checkin__title">Check-in rápido</h2>
-        <p class="wr-muted-label">Ingreso a sala sin cita</p>
-    </div>
+<aside id="checkin-card" aria-label="Check-in rápido" class="wr-checkin">
+    <div class="wr-checkin__bar" aria-hidden="true"></div>
 
-    <form wire:submit="submit" class="wr-checkin__form">
-        <div class="wr-field">
-            <label for="wr-ci-search" class="wr-label">Tutor o mascota</label>
-            <input
-                id="wr-ci-search"
-                type="search"
-                wire:model.live.debounce.250ms="search"
-                placeholder="Buscar por mascota, tutor o cédula…"
-                class="wr-input"
-            >
+    <div class="wr-checkin__body">
+        <div>
+            <h2 class="wr-checkin__title">Check-in rápido</h2>
+            <p class="wr-muted-label">Ingreso a sala sin cita</p>
+        </div>
+
+        <form wire:submit="submit" class="wr-checkin__form">
+            <div class="wr-field">
+                <label for="wr-ci-search" class="wr-label">Tutor o mascota</label>
+                <div class="wr-input-wrap">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="wr-input-wrap__icon" aria-hidden="true">
+                        <path d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1 0 5.64 5.64a7.5 7.5 0 0 0 11.01 11.01z"></path>
+                    </svg>
+                    <input
+                        id="wr-ci-search"
+                        type="search"
+                        wire:model.live.debounce.250ms="search"
+                        placeholder="Buscar por mascota, tutor o cédula…"
+                        class="wr-input wr-input--with-icon"
+                    >
+                </div>
 
             <div class="wr-patient-list" role="listbox" aria-label="Resultados de mascotas">
                 @forelse ($this->matchingPatients as $patient)
@@ -137,13 +145,19 @@
         @endif
 
         <div class="wr-field">
-            <label for="wr-ci-notes" class="wr-label">Observación <span class="wr-optional">(opcional)</span></label>
+            <label for="wr-ci-notes" class="wr-label">
+                {{ $this->priority === \App\Enums\WaitingRoomPriority::Urgent->value ? 'Nota de triaje' : 'Observación' }}
+                <span class="wr-optional">(opcional)</span>
+            </label>
             <textarea
                 id="wr-ci-notes"
                 rows="2"
                 wire:model="notes"
-                placeholder="Ej.: viene en ayunas, mascota nerviosa"
-                class="wr-textarea"
+                placeholder="{{ $this->priority === \App\Enums\WaitingRoomPriority::Urgent->value ? 'Ej.: vómitos, fiebre, trauma' : 'Ej.: viene en ayunas, mascota nerviosa' }}"
+                @class([
+                    'wr-textarea',
+                    'wr-textarea--urgent' => $this->priority === \App\Enums\WaitingRoomPriority::Urgent->value,
+                ])
             ></textarea>
             @error('notes')
                 <p class="wr-error">{{ $message }}</p>
@@ -151,7 +165,11 @@
         </div>
 
         <button type="submit" class="wr-btn wr-btn--submit">
-            Ingresar a sala
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 4v16m8-8H4"></path>
+            </svg>
+            <span>Ingresar a sala</span>
         </button>
-    </form>
+        </form>
+    </div>
 </aside>

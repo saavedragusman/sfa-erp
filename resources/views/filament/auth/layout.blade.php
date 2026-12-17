@@ -9,8 +9,6 @@
 
 <x-filament-panels::layout.base :livewire="$livewire">
     <div class="auth-shell">
-        @include('partials.auth-decoration', ['prefix' => 'auth-'])
-
         <header class="auth-topbar">
             <div class="auth-brand">
                 @if ($logoUrl !== null)
@@ -36,13 +34,17 @@
             </div>
         </header>
 
-        <main class="auth-page">
-            {{ $slot }}
-        </main>
+        <div class="auth-stage">
+            @include('partials.auth-decoration', ['prefix' => 'auth-'])
 
-        <footer class="auth-footer">
-            <div class="auth-footer-mark" aria-hidden="true"></div>
-            <p style="margin:0;">&copy; {{ now()->year }} {{ $clinicName }}. Todos los derechos reservados.</p>
-        </footer>
+            <main class="auth-page">
+                {{ $slot }}
+            </main>
+
+            <footer class="auth-footer">
+                <div class="auth-footer-mark" aria-hidden="true"></div>
+                <p style="margin:0;">&copy; {{ now()->year }} {{ $clinicName }}. Todos los derechos reservados.</p>
+            </footer>
+        </div>
     </div>
 </x-filament-panels::layout.base>

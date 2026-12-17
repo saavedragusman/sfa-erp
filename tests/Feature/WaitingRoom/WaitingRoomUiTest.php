@@ -206,3 +206,114 @@ it('BR-04 toggles doctor_patient_isolation from ManageClinicSettings and audits 
     expect($audit->before['doctor_patient_isolation'])->toBeFalse()
         ->and($audit->after['doctor_patient_isolation'])->toBeTrue();
 });
+
+it('BR-20 renders doctor bento KPIs, reactive urgency alert state, active consultation details and no demo controls', function () {
+    $f = wrUiFixtures();
+    $checkIn = app(CheckInPatientAction::class);
+
+    $normalEntry = $checkIn->execute($f['reception'], new CheckInPatientData(
+        $f['patientA']->getKey(),
+        $f['clinicalService']->getKey(),
+        WaitingRoomPriority::Normal->value,
+        $f['docA']->getKey(),
+    ));
+
+    Livewire::actingAs($f['docA'])
+        ->test(WaitingRoomBoard::class, ['mode' => 'doctor'])
+        ->assertSee('En espera')
+        ->assertSee('Atendidos hoy')
+        ->assertSee('Urgencias abiertas')
+        ->assertSee('Todo bajo control')
+        ->assertSee('Sin emergencias en fila')
+        ->assertSee('Consultorio disponible')
+        ->assertSee('Sin paciente en consulta')
+        ->assertSee('Tiempo máx:')
+        ->assertDontSee('Simular urgencia')
+        ->assertDontSee('Simular llegada');
+
+    $assignedUrgency = $checkIn->execute($f['reception'], new CheckInPatientData(
+        $f['patientB']->getKey(),
+        $f['clinicalService']->getKey(),
+        WaitingRoomPriority::Urgent->value,
+        $f['docA']->getKey(),
+    ));
+
+    Livewire::actingAs($f['docA'])
+        ->test(WaitingRoomBoard::class, ['mode' => 'doctor'])
+        ->assertSeeHtml('wr-doc-kpi--urgent-active')
+        ->assertSee('Atención prioritaria')
+        ->assertSee('1 urgencia esperando llamado');
+
+    $patientC = app(RegisterPatientAction::class)->execute($f['admin'], new PatientData($f['owner']->getKey(), 'Toby', PatientSpecies::Dog));
+    $openUrgency = $checkIn->execute($f['reception'], new CheckInPatientData(
+        $patientC->getKey(),
+        $f['clinicalService']->getKey(),
+        WaitingRoomPriority::Urgent->value,
+        null,
+    ));
+
+    Livewire::actingAs($f['docA'])
+        ->test(WaitingRoomBoard::class, ['mode' => 'doctor'])
+        ->assertSeeHtml('wr-doc-kpi--urgent-active')
+        ->assertSee('Atención prioritaria')
+        ->assertSee('2 urgencias esperando llamado')
+        ->assertSee('Urgencia sin asignar')
+        ->call('callEntry', $normalEntry->getKey())
+        ->assertSee('EN CONSULTA')
+        ->assertSee($f['clinicalService']->name)
+        ->assertSee('Finalizar atención')
+        ->assertDontSee('Consultorio disponible');
+
+    expect($assignedUrgency->fresh()?->status)->toBe(WaitingRoomStatus::Waiting)
+        ->and($openUrgency->fresh()?->status)->toBe(WaitingRoomStatus::Waiting);
+});
+
+it('BR-18 renders general board 4 KPIs, dual urgency alert, Kanban columns, inline reassign and mobile FAB without demo controls', function () {
+    $f = wrUiFixtures();
+    $checkIn = app(CheckInPatientAction::class);
+
+    Livewire::actingAs($f['reception'])
+        ->test(WaitingRoomBoard::class, ['mode' => 'board'])
+        ->assertSee('En espera')
+        ->assertSee('Urgencias activas')
+        ->assertSee('En consulta')
+        ->assertSee('Atendidos hoy')
+        ->assertSee('Todo bajo control')
+        ->assertSee('Sin espera')
+        ->assertDontSee('Reiniciar demo');
+
+    $normal = $checkIn->execute($f['reception'], new CheckInPatientData(
+        $f['patientA']->getKey(),
+        $f['clinicalService']->getKey(),
+        WaitingRoomPriority::Normal->value,
+        $f['docA']->getKey(),
+    ));
+
+    $urgent = $checkIn->execute($f['reception'], new CheckInPatientData(
+        $f['patientB']->getKey(),
+        $f['clinicalService']->getKey(),
+        WaitingRoomPriority::Urgent->value,
+        $f['docB']->getKey(),
+        notes: 'Disnea aguda',
+    ));
+
+    Livewire::actingAs($f['reception'])
+        ->test(WaitingRoomBoard::class, ['mode' => 'board'])
+        ->assertSeeHtml('wr-gen-kpi--urgent')
+        ->assertSee('Atención prioritaria')
+        ->assertSee('Máx.')
+        ->assertSee('Reasignar')
+        ->assertSee('No asistió')
+        ->assertSee('Cancelar')
+        ->assertSee('Disnea aguda');
+
+    $this->actingAs($f['reception'])
+        ->get('/vet/waiting-room')
+        ->assertOk()
+        ->assertSee('id="checkin-rapido"', false)
+        ->assertSee('wr-fab', false)
+        ->assertDontSee('Reiniciar demo');
+
+    expect($normal->fresh()?->status)->toBe(WaitingRoomStatus::Waiting)
+        ->and($urgent->fresh()?->status)->toBe(WaitingRoomStatus::Waiting);
+});

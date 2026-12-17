@@ -445,23 +445,38 @@
             background: var(--border-strong);
         }
 
-        .decor {
-            position: absolute;
-            color: var(--brand-health);
-            opacity: 0.3;
-            pointer-events: none;
-            z-index: 0;
+        .stage {
+            position: relative;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
         }
 
-        .decor-top { top: 0; right: 0; width: 360px; height: 360px; }
+        .decor {
+            position: absolute;
+            display: block;
+            color: var(--brand-health);
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: 0;
+            max-width: none;
+        }
 
-        .decor-bottom { bottom: 0; left: 0; width: 340px; height: 340px; }
+        .decor-top { top: 0; right: 0; width: 360px; height: 446px; }
+
+        .decor-bottom { bottom: 0; left: 0; width: 360px; height: 446px; }
+
+        @media (max-width: 1279px) {
+            .decor-top { width: 270px; height: 334px; opacity: 0.34; }
+            .decor-bottom { width: 270px; height: 334px; opacity: 0.34; }
+        }
 
         @media (max-width: 1023px) {
             .topbar { padding: 14px 24px; }
             .page { padding: 32px 24px 36px; }
-            .decor-top { width: 250px; height: 250px; opacity: 0.26; }
-            .decor-bottom { width: 230px; height: 230px; opacity: 0.26; }
+            .decor-top { width: 210px; height: 260px; opacity: 0.26; }
+            .decor-bottom { width: 210px; height: 260px; opacity: 0.26; }
         }
 
         @media (max-width: 639px) {
@@ -491,8 +506,6 @@
 </head>
 <body>
 <div class="shell">
-    @include('partials.auth-decoration', ['prefix' => ''])
-
     <header class="topbar">
         <div class="brand">
             @if ($logoUrl !== null)
@@ -518,7 +531,10 @@
         </div>
     </header>
 
-    <main class="page">
+    <div class="stage">
+        @include('partials.auth-decoration', ['prefix' => ''])
+
+        <main class="page">
         <div class="card">
             @if ($logoUrl !== null)
                 <img class="card-logo" src="{{ $logoUrl }}" alt="{{ $clinicName }}">
@@ -631,6 +647,7 @@
         <div class="footer-mark" aria-hidden="true"></div>
         <p style="margin:0;">&copy; {{ now()->year }} {{ $clinicName }}. Todos los derechos reservados.</p>
     </footer>
+    </div>
 </div>
 
 <script>
