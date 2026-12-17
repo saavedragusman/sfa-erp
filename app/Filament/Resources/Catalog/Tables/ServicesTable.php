@@ -15,6 +15,7 @@ use Filament\Actions\Action;
 use Filament\Actions\EditAction;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Enums\FiltersLayout;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
 
@@ -43,11 +44,18 @@ class ServicesTable
                     ->formatStateUsing(fn (mixed $state): string => (int) $state.' min')
                     ->alignEnd(),
             ])
+            // BR-63: "Desactivar" is a soft delete; the filter uses the product word (archivados)
+            // and sits above the table so archived services and their Restaurar action are reachable.
             ->filters([
-                TrashedFilter::make(),
-            ])
+                TrashedFilter::make()
+                    ->label('Archivados')
+                    ->placeholder('Activos')
+                    ->trueLabel('Con archivados')
+                    ->falseLabel('Solo archivados'),
+            ], layout: FiltersLayout::AboveContent)
             ->recordActions([
-                EditAction::make(),
+                EditAction::make()
+                    ->visible(fn (Service $record): bool => ! $record->trashed()),
                 Action::make('deactivate')
                     ->label('Desactivar')
                     ->icon(Heroicon::OutlinedNoSymbol)
