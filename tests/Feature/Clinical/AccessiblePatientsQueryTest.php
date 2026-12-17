@@ -15,16 +15,16 @@ use App\Enums\RoleName;
 use App\Enums\ServiceCategory;
 use App\Enums\WaitingRoomPriority;
 use App\Enums\WaitingRoomStatus;
-use App\Filament\Resources\Directory\PatientResource;
 use App\Filament\Resources\Directory\Pages\ListPatients;
-use Filament\Facades\Filament;
-use Livewire\Livewire;
+use App\Filament\Resources\Directory\PatientResource;
 use App\Models\Patient;
 use App\Models\Service;
 use App\Models\User;
 use App\Models\WaitingRoomEntry;
 use App\Queries\Clinical\AccessiblePatientsQuery;
+use Filament\Facades\Filament;
 use Illuminate\Support\Facades\Gate;
+use Livewire\Livewire;
 
 require_once dirname(__DIR__).'/Settings/StaffTestHelpers.php';
 
